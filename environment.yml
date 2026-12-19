@@ -1,0 +1,24 @@
+name: window
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - xarray=2025.9.0
+  - xesmf=0.8.10
+  - xarray-regrid=0.4.1
+  - xeofs=3.0.4
+  - xskillscore=0.0.24
+  - pandas=2.3
+  - scipy
+  - dask
+  - netcdf4
+  - cfgrib
+  - eccodes
+  - matplotlib-base
+  - cartopy
+  - bottleneck
+  - scikit-learn
+  - statsmodels
+  - ipython
+  - setuptools<81  # xskillscore 0.0.24 needs pkg_resources

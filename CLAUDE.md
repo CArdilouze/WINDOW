@@ -11,7 +11,11 @@ Models are S2S re-forecast centres, named by ECMWF/S2S origin code: `ecmf` (ECMW
 ## Running
 
 - There is no build, test suite, linter, or CLI. Each script is a standalone top-level Python script, run as `python SCRIPTS/<script>.py` or interactively in ipython. Parameters (variable `t2m`/`z500`, model list, init selection, box) are changed by editing the assignments at the top of each script. Often a variable is assigned twice in a row and the second assignment wins.
-- `python` is not on PATH by default on this ECMWF host. Load a module or conda env first.
+- Python environment: conda env at `$PERM/conda/window` (`/perm/tow/conda/window`), defined in `environment.yml`. Activate with `module load conda && conda activate $PERM/conda/window`, or call `$PERM/conda/window/bin/python` directly. `python` is not on PATH otherwise.
+  - It is a trimmed version of the user's CNRM env (`env_python_DEFAULT.txt`), with the versions that matter for results kept the same: Python 3.11, numpy 1.26, pandas 2.3, xarray 2025.9.0, xesmf 0.8.10, xarray-regrid 0.4.1, xeofs 3.0.4, xskillscore 0.0.24. The Météo-France pip packages (epygram…) are left out.
+  - Keep `setuptools<81`: xskillscore 0.0.24 imports `pkg_resources`.
+  - Don't put conda envs on `$HPCPERM`. It's Lustre, and from login nodes imports there are very slow (xskillscore took more than 400 s, against 5 s on `$PERM`).
+  - The package cache can stay there: set `CONDA_PKGS_DIRS=$HPCPERM/conda/pkgs` before installing, to keep it out of `$HOME`. A fully pinned solve hangs; pin only what affects results.
 - The helper modules are in `SCRIPTS/tools/`. Each script adds that folder to its import path with `sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")` just before importing them. Any new script needs that line too.
   - `readnc_tools` (`rd`): only `rd.read_ref(idir, [var], 'era5')` is used. It loads the daily ERA5 files from `idir/<var>/`, joins 1979–1992 with 1993–2018, renames lat/lon, converts `z` → `z500` in metres (÷ 9.81), and regrids everything onto a global 1° grid with xesmf.
   - `plot_tools` (`pt`): only `pt.polarCentral_set_latlim` is used, for circular polar maps.
