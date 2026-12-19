@@ -45,7 +45,13 @@ Les jobs Slurm **30916793** (t2m) et **30916794** (z500) font tourner `compute_w
 - **Suivi des jobs :** `squeue -u $USER`, puis `sacct -j 30916793,30916794 -X --format=JobID,JobName%15,State,Elapsed,MaxRSS`.
 - **Journaux :** `$SCRATCH/TEST_ENV/logs/gridpoint_{t2m,z500}.<jobid>.log`. **Sorties :** `$SCRATCH/TEST_ENV/data/{t2m,z500}_{corr,statsig}_<mod>.nc`.
 
+### Résultat (ajouté après ton départ)
+Les deux jobs ont fini sans erreur : 17 min 38 s pour t2m, 20 min 28 s pour z500. Avec le `.load()`, la mémoire tient dans 64 Go. La comparaison a été faite avec `$SCRATCH/TEST_ENV/scripts/compare_gridpoint.py`.
+- **`*_corr_*.nc` :** les 8 fichiers sont identiques. L'écart est nul pour t2m, et inférieur à 1e-15 pour z500.
+- **`t2m_statsig_*.nc` :** la part de points significatifs est la même qu'avant, à 0,1 % près (lfpw 43,0 %, ecmf 44,4 %, ammc 35,5 %, rums 33,6 %). Le verdict « significatif ou non » est le même sur 96,4 à 96,8 % des points. Les écarts restants viennent du tirage aléatoire du bootstrap, aux points proches du seuil.
+- **`z500_statsig_*.nc` :** il n'y a pas de référence. Ces fichiers sont nouveaux, avec 23 à 34 % de points significatifs selon le modèle.
+
 ## Prochaines étapes
-1. Quand les jobs sont finis, comparer `*_corr_*.nc` avec `DATA/RAW` (on attend des fichiers identiques). Pour `*_statsig_*.nc`, mesurer la part de points significatifs en commun : le bootstrap est aléatoire, donc on attend un résultat proche mais pas identique. Il n'y a pas de référence `z500_statsig_*`.
-2. Si tout correspond, appliquer le `.load()` à `SCRIPTS/PREPARE_DATA/compute_weekly_corr_by_gridpoint.py`, puis commit.
+1. Appliquer le `.load()` à `SCRIPTS/PREPARE_DATA/compute_weekly_corr_by_gridpoint.py`, puis commit. Ce n'est **pas encore fait**, il faut ton accord.
+   - Les fichiers `z500_statsig_*.nc` produits pendant le test peuvent être copiés dans `DATA/RAW` si tu veux les garder.
 3. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
