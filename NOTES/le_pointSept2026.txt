@@ -1,0 +1,3 @@
+
+Jouer avec le script PREPARE_DATA/compute_CCA_analysis.py notamment sur la sélection des initialistions (en l'état mauvais résultats avec lfpw)
+
