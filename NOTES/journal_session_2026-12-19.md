@@ -6,9 +6,9 @@ Portage du projet WINDOW de l'environnement CNRM vers ECMWF (`ac6`), avec Claude
 
 ### Dépôt et chemins (commits `7b427a1`, `31049ab`)
 - `CLAUDE.md` créé : contexte scientifique, chaîne de traitement, convention `(year, init_in_year)`, environnement.
-- Chemins des scripts : `pathin` et `dirout` → `/home/tow/WINDOW/DATA/RAW/` (`DATA` est un lien vers `$SCRATCH/DATA`), `pathplot` → `/home/tow/WINDOW/PLOTS/`.
+- Chemins des scripts : `pathin` et `dirout` → `/home/tow/WINDOW/DATA/RAW/` (`DATA` est un lien vers `$PERM/DATA`, déplacé depuis `$SCRATCH` le 19/12/2026), `pathplot` → `/home/tow/WINDOW/PLOTS/`.
 - Modules d'aide déplacés dans `SCRIPTS/tools/` (`readnc_tools`, `readnc2_tools`, `plot_tools`, `myfunc`). Chaque script les trouve grâce à `sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")`.
-- Indices NOAA (AO, NAO, ENSO) rangés dans `$SCRATCH/DATA/RAW/NOAA_INDICES/`.
+- Indices NOAA (AO, NAO, ENSO) rangés dans `DATA/RAW/NOAA_INDICES/`.
 - **Toujours absents** : l'ERA5 journalier (`pathobs`, encore sur `/cnrm/...`) et les GRIB S2S bruts. Ils ne servent qu'à refaire le prétraitement et aux scripts `decorrelation_time_*`, dont les résultats sont déjà en cache dans `SCRIPTS/*.npy`. On travaille sur l'ERA5 prétraité de `DATA/RAW`.
 
 ### Environnement Python (commit `3d0c446`)
@@ -43,7 +43,7 @@ Les tests ont tourné sur des copies des scripts, qui écrivent dans `$SCRATCH/T
 - **Mémoire :** les premiers essais (jobs 30915487 et 30915488, 48 Go) ont été tués vers 55 Go, parce que dask calculait les 48 bootstraps d'un coup à l'écriture de `*_statsig_*.nc`. Avec `.load()` à chaque date, le pic mesuré est de 3 à 6 Go. Correction appliquée au script d'origine.
 - **`*_corr_*.nc` :** les 8 fichiers sont identiques aux références (écart nul pour t2m, < 1e-15 pour z500).
 - **`t2m_statsig_*.nc` :** même proportion de points significatifs (à 0,03 point près), et 96,4 à 96,8 % des points classés pareil. Le reste vient du bootstrap, tiré sans graine fixe.
-- **`z500_statsig_*.nc` :** pas de référence. Les nouveaux fichiers sont dans `$SCRATCH/TEST_ENV/data/`, pas dans `DATA/RAW`.
+- **`z500_statsig_*.nc` :** pas de référence. Les nouveaux fichiers, produits le 19/12/2026, ont été copiés dans `DATA/RAW`.
 
 ## Prochaines étapes
 1. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
