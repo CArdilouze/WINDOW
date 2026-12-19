@@ -46,15 +46,16 @@ for mod in model:
 # Un peu alambiqué ci-dessous mais on ne calcule les anomalies que pour les températures, pas pour les indices NAO qui sont déjà des anomalies en soi 
  climatology=ds['t2m'].groupby('init_in_year').mean(dim='year')
  anom=ds['t2m'].groupby('init_in_year')-climatology
- anom=xr.concat([anom.sel(real=['previ','obs']),ds['AO_index_rolling'].sel(real='AO')],dim='real',coords='minimal')
+ # xr.concat de deux DataArray renvoie un DataArray (dd['t2m'] impossible): on garde les deux series separees
+ anom_t2m=anom.sel(real=['previ','obs'])
+ ao_da=ds['AO_index_rolling'].sel(real='AO')
 
 #Ci dessous on correle les anom de temperatures en semaines 3+4 avec l'indice AO moyenné sur les semaines (-1 et -2), pour les 48 dates initiales. Pas ouf
 
  cor=[]
  for i in range(0,n_init_in_year):
-     dd=anom.isel(init_in_year=i)
-     cor.append(xr.corr(dd[var].sel(real='obs'), dd['AO_index_rolling'].sel(real='AO'),dim='year'))
-     #cor.append(xr.corr(dd[var].sel(real='obs'), np.abs(dd['AO_index_rolling']).sel(real='AO'),dim='year'))
+     cor.append(xr.corr(anom_t2m.isel(init_in_year=i).sel(real='obs'), ao_da.isel(init_in_year=i),dim='year').rename(var))
+     #cor.append(xr.corr(anom_t2m.isel(init_in_year=i).sel(real='obs'), np.abs(ao_da.isel(init_in_year=i)),dim='year').rename(var))
  cor=xr.concat(cor,dim='init_in_year')
  cor.to_netcdf(pathin+variables[0]+mod+'_corr_obs_AO.nc')
  #cor.to_netcdf(pathin+variables[0]+mod+'_corr_obs_absoluAO.nc')
