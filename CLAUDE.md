@@ -25,12 +25,9 @@ Models are S2S re-forecast centres, named by ECMWF/S2S origin code: `ecmf` (ECMW
 - The scripts also need the third-party packages xarray, xarray_regrid, xesmf, xeofs, xskillscore and cartopy.
 - Paths are hardcoded absolute strings at the top of each script. `pathin` (also `pathin2` and `dirout`) points to `/home/tow/WINDOW/DATA/RAW/`. `DATA` is a symlink to `/perm/tow/DATA` (`$PERM/DATA`), and `/home/tow/WINDOW` is the same directory as this repo. `pathplot` points to `/home/tow/WINDOW/PLOTS/`. `DATA/` and `PLOTS/` are git-ignored.
 - The daily NOAA indices are in `DATA/RAW/NOAA_INDICES/`: AO (1950–2023-03) and NAO (1950–2020-11) as `date value` text files, and ENSO as seasonal values (`SEASYEAR TEMP ANOM`, through 2025).
-- Daily ERA5 (`pathobs=/cnrm/pastel/DATA/REF/era5/ncdf/daily/`, read through `rd.read_ref`) is **not on this machine**. Work from the already-processed ERA5 files in `DATA/RAW/` (`<var>_<MM>_<mod>_era5.nc`). Only these need daily ERA5:
-  - re-running `prepare_data_model_era5.py`;
-  - re-running either `decorrelation_time_*` script. Their results are already cached in `SCRIPTS/*.npy` and `PLOTS/`;
-  - any new diagnostic that needs daily data or a variable other than t2m/z500.
-
-  Don't redo this processing unless asked.
+- Daily ERA5 is in `DATA/ERA5_daily/{t2m,z500}/` (`pathobs`, read through `rd.read_ref`): one file per year, 1979–2018, global 1°. It is extracted from MARS by `PREPARE_DATA/download_era5_mars.sh` (Slurm array, safe to re-run: existing years are skipped). The definitions match the user's CNRM files, so keep them: **t2m is a daily mean, z500 is the 00 UTC value** (stored as geopotential `z`; `read_ref` divides by 9.81).
+  - For other variables (snow, soil moisture, …), MARS works directly from this machine: ERA5 is `class=ea`.
+  - The raw S2S GRIB files are not on this machine, so `prepare_data_model_era5.py` can't run. Work from the processed files in `DATA/RAW/`, and don't redo that processing unless asked.
 
 ## Data pipeline
 

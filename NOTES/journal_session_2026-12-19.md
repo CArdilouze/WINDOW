@@ -9,7 +9,7 @@ Portage du projet WINDOW de l'environnement CNRM vers ECMWF (`ac6`), avec Claude
 - Chemins des scripts : `pathin` et `dirout` → `/home/tow/WINDOW/DATA/RAW/` (`DATA` est un lien vers `$PERM/DATA`, déplacé depuis `$SCRATCH` le 19/12/2026), `pathplot` → `/home/tow/WINDOW/PLOTS/`.
 - Modules d'aide déplacés dans `SCRIPTS/tools/` (`readnc_tools`, `readnc2_tools`, `plot_tools`, `myfunc`). Chaque script les trouve grâce à `sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")`.
 - Indices NOAA (AO, NAO, ENSO) rangés dans `DATA/RAW/NOAA_INDICES/`.
-- **Toujours absents** : l'ERA5 journalier (`pathobs`, encore sur `/cnrm/...`) et les GRIB S2S bruts. Ils ne servent qu'à refaire le prétraitement et aux scripts `decorrelation_time_*`, dont les résultats sont déjà en cache dans `SCRIPTS/*.npy`. On travaille sur l'ERA5 prétraité de `DATA/RAW`.
+- **Toujours absents** : les GRIB S2S bruts, qui ne servent qu'à refaire le prétraitement. On travaille sur les fichiers prétraités de `DATA/RAW`.
 
 ### Environnement Python (commit `3d0c446`)
 - Environnement conda dans **`$PERM/conda/window`**, défini par `environment.yml`. C'est une version allégée de `env_python_DEFAULT.txt`.
@@ -45,5 +45,15 @@ Les tests ont tourné sur des copies des scripts, qui écrivent dans `$SCRATCH/T
 - **`t2m_statsig_*.nc` :** même proportion de points significatifs (à 0,03 point près), et 96,4 à 96,8 % des points classés pareil. Le reste vient du bootstrap, tiré sans graine fixe.
 - **`z500_statsig_*.nc` :** pas de référence. Les nouveaux fichiers, produits le 19/12/2026, ont été copiés dans `DATA/RAW`.
 
+## ERA5 journalier depuis MARS (en cours au moment de partir)
+
+- **Extraction :** job Slurm 30923609 (1979-2018, une année par tâche), avec `SCRIPTS/PREPARE_DATA/download_era5_mars.{py,sh}`. Sorties dans `DATA/ERA5_daily/{t2m,z500}/` (environ 3,3 Go au total), journaux dans `$SCRATCH/era5_mars_*.log`.
+- **Définitions retrouvées en comparant à l'ERA5 prétraité :** t2m est une moyenne journalière, z500 est la valeur de 00 UTC.
+- **Année pilote 2010, validée sur 44 dates :** sur la moyenne de la boîte, écart maximal de 0,04 °C (t2m) et 0,5 m (z500).
+- **Scripts :** `pathobs` pointe vers `DATA/ERA5_daily/` dans les trois scripts concernés.
+- **Vérification automatique :** un job `check_era5` démarre après l'extraction. Il contrôle que les 40 années sont complètes, refait les temps de décorrélation sur des copies et les compare aux `SCRIPTS/*.npy`. Résultat dans `$SCRATCH/TEST_ENV/logs/check_era5.log`.
+- **S'il manque des années :** relancer `sbatch SCRIPTS/PREPARE_DATA/download_era5_mars.sh`, qui saute celles déjà extraites.
+
 ## Prochaines étapes
-1. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
+1. Lire `$SCRATCH/TEST_ENV/logs/check_era5.log` pour valider l'ERA5 journalier.
+2. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.

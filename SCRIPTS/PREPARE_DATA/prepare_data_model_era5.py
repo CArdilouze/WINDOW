@@ -18,7 +18,7 @@ import readnc2_tools as rd2
 import plot_tools as pt
 
 pathin="/home/tow/WINDOW/DATA/RAW/"
-pathobs="/cnrm/pastel/DATA/REF/era5/ncdf/daily/"
+pathobs="/home/tow/WINDOW/DATA/ERA5_daily/"
 ref='era5'
 z500={'varname':'z500', 'vartodrop':'isobaricInhPa','grib_pattern':'pl' }
 t2m={'varname':'t2m', 'vartodrop':'heightAboveGround','grib_pattern':'sfc'}

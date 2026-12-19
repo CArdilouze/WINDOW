@@ -18,7 +18,7 @@ import plot_tools as pt
 from scipy.signal import correlate
 
 pathin="/home/tow/WINDOW/DATA/RAW/"
-pathobs="/cnrm/pastel/DATA/REF/era5/ncdf/daily/"
+pathobs="/home/tow/WINDOW/DATA/ERA5_daily/"
 pathplot="/home/tow/WINDOW/PLOTS/"
 ref='era5'
 z500={'varname':'z500', 'vartodrop':'isobaricInhPa','grib_pattern':'pl' }
