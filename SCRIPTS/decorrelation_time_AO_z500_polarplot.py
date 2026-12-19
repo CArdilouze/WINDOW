@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import xarray_regrid
 import xarray as xr
 import xesmf as xe
+import sys; sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")
 import readnc_tools as rd
 import readnc2_tools as rd2
 import plot_tools as pt
@@ -18,8 +19,8 @@ from scipy.signal import correlate
 
 pathin="/cnrm/pastel/USERS/ardilouzec/obs/NOAA_INDICES/"
 pathobs="/cnrm/pastel/DATA/REF/era5/ncdf/daily/"
-pathin2="/cnrm/pastel/USERS/ardilouzec/ncdf/S2S/"
-pathplot="/cnrm/pastel/USERS/ardilouzec/PLOTS/WINDOW/"
+pathin2="/home/tow/WINDOW/DATA/RAW/"
+pathplot="/home/tow/WINDOW/PLOTS/"
 ref='era5'
 z500={'varname':'z500', 'vartodrop':'isobaricInhPa','grib_pattern':'pl' }
 t2m={'varname':'t2m', 'vartodrop':'heightAboveGround','grib_pattern':'sfc'}

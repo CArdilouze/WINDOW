@@ -12,12 +12,13 @@ import xarray_regrid
 import xarray as xr
 import xesmf as xe
 import xskillscore as xs
+import sys; sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")
 import readnc_tools as rd
 import readnc2_tools as rd2
 import plot_tools as pt
 from myfunc import bootstrap1
 
-pathin="/cnrm/pastel/USERS/ardilouzec/ncdf/S2S/"
+pathin="/home/tow/WINDOW/DATA/RAW/"
 ref='era5'
 variables=['z500']
 variables=['t2m']

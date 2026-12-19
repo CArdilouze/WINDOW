@@ -2,7 +2,7 @@ import pandas as pd
 import xarray as xr
 
 dirin='/cnrm/pastel/USERS/ardilouzec/obs/NOAA_INDICES/'
-dirout='/cnrm/pastel/USERS/ardilouzec/ncdf/S2S/'
+dirout='/home/tow/WINDOW/DATA/RAW/'
 
 df=pd.read_csv(dirin+'NOAA_AO_index_1950_2023.txt', sep=' ',names=['date','AO index'],parse_dates=[0])
 # Calculer la moyenne glissante sur 14 jours

@@ -12,11 +12,12 @@ import matplotlib.pyplot as plt
 import xarray_regrid
 import xarray as xr
 import xesmf as xe
+import sys; sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")
 import readnc_tools as rd
 import readnc2_tools as rd2
 import plot_tools as pt
 
-pathin="/cnrm/pastel/USERS/ardilouzec/ncdf/S2S/"
+pathin="/home/tow/WINDOW/DATA/RAW/"
 pathobs="/cnrm/pastel/DATA/REF/era5/ncdf/daily/"
 ref='era5'
 z500={'varname':'z500', 'vartodrop':'isobaricInhPa','grib_pattern':'pl' }

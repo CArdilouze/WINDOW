@@ -15,13 +15,14 @@ import cartopy.crs as ccrs
 import xarray_regrid
 import xarray as xr
 import xesmf as xe
+import sys; sys.path.insert(0, "/home/tow/WINDOW/SCRIPTS/tools")
 import readnc_tools as rd
 import readnc2_tools as rd2
 import plot_tools as pt
 from functools import reduce
 
-pathin="/cnrm/pastel/USERS/ardilouzec/ncdf/S2S/"
-pathplot="/cnrm/pastel/USERS/ardilouzec/PLOTS/WINDOW/"
+pathin="/home/tow/WINDOW/DATA/RAW/"
+pathplot="/home/tow/WINDOW/PLOTS/"
 ref='era5'
 variables=['z500']
 #variables=['t2m']
