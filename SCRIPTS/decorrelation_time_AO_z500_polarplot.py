@@ -17,7 +17,7 @@ import readnc2_tools as rd2
 import plot_tools as pt
 from scipy.signal import correlate
 
-pathin="/cnrm/pastel/USERS/ardilouzec/obs/NOAA_INDICES/"
+pathin="/home/tow/WINDOW/DATA/RAW/NOAA_INDICES/"
 pathobs="/cnrm/pastel/DATA/REF/era5/ncdf/daily/"
 pathin2="/home/tow/WINDOW/DATA/RAW/"
 pathplot="/home/tow/WINDOW/PLOTS/"

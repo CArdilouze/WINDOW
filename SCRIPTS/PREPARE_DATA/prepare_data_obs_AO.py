@@ -1,7 +1,7 @@
 import pandas as pd
 import xarray as xr
 
-dirin='/cnrm/pastel/USERS/ardilouzec/obs/NOAA_INDICES/'
+dirin='/home/tow/WINDOW/DATA/RAW/NOAA_INDICES/'
 dirout='/home/tow/WINDOW/DATA/RAW/'
 
 df=pd.read_csv(dirin+'NOAA_AO_index_1950_2023.txt', sep=' ',names=['date','AO index'],parse_dates=[0])

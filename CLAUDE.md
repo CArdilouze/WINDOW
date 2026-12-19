@@ -20,7 +20,13 @@ Models are S2S re-forecast centres, named by ECMWF/S2S origin code: `ecmf` (ECMW
   - `myfunc`: only `bootstrap1(ds, var, Niter)` is used, by `compute_weekly_corr_by_gridpoint.py` and `compute_CCA_analysis.py`. It expects a dataset with a `real` dim (`'previ'`/`'obs'`) and a `year` dim. It resamples years with replacement using xskillscore, and returns the 2.5% and 97.5% quantiles of the Pearson r. A correlation counts as significant when that interval excludes 0.
 - The scripts also need the third-party packages xarray, xarray_regrid, xesmf, xeofs, xskillscore and cartopy.
 - Paths are hardcoded absolute strings at the top of each script. `pathin` (also `pathin2` and `dirout`) points to `/home/tow/WINDOW/DATA/RAW/`. `DATA` is a symlink to `/ec/res4/scratch/tow/DATA`, and `/home/tow/WINDOW` is the same directory as this repo. `pathplot` points to `/home/tow/WINDOW/PLOTS/`. `DATA/` and `PLOTS/` are git-ignored.
-- Two raw inputs still point to the CNRM filesystem and don't exist on this machine: the daily ERA5 files (`pathobs=/cnrm/pastel/DATA/REF/era5/ncdf/daily/`, read through `rd.read_ref`) and the NOAA AO index text file (`.../obs/NOAA_INDICES/`). So `prepare_data_model_era5.py`, `prepare_data_obs_AO.py` and both `decorrelation_time_*` scripts can't run here. The downstream scripts run on the files already in `DATA/RAW/`.
+- The daily NOAA indices are in `DATA/RAW/NOAA_INDICES/`: AO (1950–2023-03) and NAO (1950–2020-11) as `date value` text files, and ENSO as seasonal values (`SEASYEAR TEMP ANOM`, through 2025).
+- Daily ERA5 (`pathobs=/cnrm/pastel/DATA/REF/era5/ncdf/daily/`, read through `rd.read_ref`) is **not on this machine**. Work from the already-processed ERA5 files in `DATA/RAW/` (`<var>_<MM>_<mod>_era5.nc`). Only these need daily ERA5:
+  - re-running `prepare_data_model_era5.py`;
+  - re-running either `decorrelation_time_*` script. Their results are already cached in `SCRIPTS/*.npy` and `PLOTS/`;
+  - any new diagnostic that needs daily data or a variable other than t2m/z500.
+
+  Don't redo this processing unless asked.
 
 ## Data pipeline
 
