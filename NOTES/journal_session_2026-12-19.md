@@ -45,15 +45,19 @@ Les tests ont tourné sur des copies des scripts, qui écrivent dans `$SCRATCH/T
 - **`t2m_statsig_*.nc` :** même proportion de points significatifs (à 0,03 point près), et 96,4 à 96,8 % des points classés pareil. Le reste vient du bootstrap, tiré sans graine fixe.
 - **`z500_statsig_*.nc` :** pas de référence. Les nouveaux fichiers, produits le 19/12/2026, ont été copiés dans `DATA/RAW`.
 
-## ERA5 journalier depuis MARS (en cours au moment de partir)
+## ERA5 journalier depuis MARS : terminé et vérifié
 
 - **Extraction :** job Slurm 30923609 (1979-2018, une année par tâche), avec `SCRIPTS/PREPARE_DATA/download_era5_mars.{py,sh}`. Sorties dans `DATA/ERA5_daily/{t2m,z500}/` (environ 3,3 Go au total), journaux dans `$SCRATCH/era5_mars_*.log`.
 - **Définitions retrouvées en comparant à l'ERA5 prétraité :** t2m est une moyenne journalière, z500 est la valeur de 00 UTC.
 - **Année pilote 2010, validée sur 44 dates :** sur la moyenne de la boîte, écart maximal de 0,04 °C (t2m) et 0,5 m (z500).
 - **Scripts :** `pathobs` pointe vers `DATA/ERA5_daily/` dans les trois scripts concernés.
-- **Vérification automatique :** un job `check_era5` démarre après l'extraction. Il contrôle que les 40 années sont complètes, refait les temps de décorrélation sur des copies et les compare aux `SCRIPTS/*.npy`. Résultat dans `$SCRATCH/TEST_ENV/logs/check_era5.log`.
-- **S'il manque des années :** relancer `sbatch SCRIPTS/PREPARE_DATA/download_era5_mars.sh`, qui saute celles déjà extraites.
+- **Extraction complète :** 40 années sur 40 pour les deux variables (14610 jours chacune), 3,2 Go.
+- **Temps de décorrélation recalculés (job 30924302), comparés aux `SCRIPTS/*.npy` :**
+  - AO : identique.
+  - z500 : identique pour 98 % des jours, écart maximal de 1 jour.
+  - t2m : identique pour 79 % des jours, à 1 jour près pour 95 %. 17 jours diffèrent davantage, jusqu'à 34 jours, surtout en juin-juillet. C'est un effet de seuil : la corrélation y passe tout près de 1/e = 0,368 (à 0,024 au plus), donc un petit écart de données déplace beaucoup le premier franchissement. Moyenne du 1er au 15 mars : 24,4 jours contre 24,6.
+- **Mémoire :** `read_ref` charge le globe entier et dépasse les 8 Go d'une session interactive. Lancer les scripts `decorrelation_time_*` en batch (48 Go demandés pour le test ; les trois calculs ont pris moins de 5 min).
+- Les `.npy` et les figures d'origine n'ont pas été remplacés.
 
 ## Prochaines étapes
-1. Lire `$SCRATCH/TEST_ENV/logs/check_era5.log` pour valider l'ERA5 journalier.
-2. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
+1. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
