@@ -51,7 +51,7 @@ for init in [10,11] :
   dsig=xr.open_dataset(pathin+variables[0]+'_statsig_'+model[i]+'.nc').sel(lat=slice(25,90),lon=slice(70,180),init_in_year=init)[var]
   mask=dsig.notnull().astype(int)
   p=ds.plot(ax=ax,x='lon',y='lat',cmap='viridis',robust=True,levels=levels, transform=ccrs.PlateCarree(),cbar_kwargs={'label':''})
-  c=ax.contourf(mask.lon,mask.lat,mask,colors='None',levels=[0.5,1.5],hatches=['////'])  # pas d'alpha=0: depuis matplotlib 3.10 il masque aussi les hachures
+  c=ax.contourf(mask.lon,mask.lat,mask,colors='None',levels=[0.5,1.5],hatches=['////'])  # pas d'alpha=0: avec matplotlib 3.11 il masque aussi les hachures
   ax.set_extent([70,180,25,90],crs=ccrs.PlateCarree())
   ax.coastlines()
   ax.set_title(model[i])

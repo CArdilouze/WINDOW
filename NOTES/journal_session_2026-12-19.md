@@ -30,28 +30,20 @@ Les tests ont tourné sur des copies des scripts, qui écrivent dans `$SCRATCH/T
 | `compute_weekly_corr_regional.py` (t2m, z500) | 8 fichiers identiques (écarts de l'ordre de 1e-16) |
 | `AO_t2m_regression.py` | plantait (`KeyError: 't2m'`, bug du script) ; une fois corrigé, `t2mlfpw_corr_obs_AO.nc` est identique |
 | `corr_analysis_maps.py`, `year_round_skill_over_box.py`, `compute_CCA_analysis.py` | 38 figures quasi identiques (0,2 à 2,4 % de pixels différents, à cause du rendu) |
-| `corr_analysis_maps_early_march.py` | hachures de significativité absentes avec matplotlib ≥ 3.10 ; corrigé |
-| `compute_weekly_corr_by_gridpoint.py` | `*_corr_lfpw.nc` identiques ; le calcul de `statsig` manque de mémoire → **en cours**, voir plus bas |
+| `corr_analysis_maps_early_march.py` | hachures de significativité absentes avec matplotlib 3.11 (présentes au CNRM, en 3.10.3) ; corrigé |
+| `compute_weekly_corr_by_gridpoint.py` | `*_corr_*.nc` identiques, `t2m_statsig_*.nc` très proches (bootstrap aléatoire) ; problème de mémoire corrigé, voir plus bas |
 
 ### Corrections des scripts (commit `9d7d442`)
 - `AO_t2m_regression.py` : `xr.concat` de deux DataArray renvoie un DataArray, donc `dd['t2m']` échouait. Le script corrèle maintenant directement `anom_t2m` (obs) avec `ao_da`.
-- `corr_analysis_maps_early_march.py` : `alpha=0` retiré de `contourf`, car depuis matplotlib 3.10 il masque aussi les hachures.
+- `corr_analysis_maps_early_march.py` : `alpha=0` retiré de `contourf`, car avec matplotlib 3.11 il masque aussi les hachures.
 
-## En cours au moment de partir
+## Calcul point par point : validé
 
-Les jobs Slurm **30916793** (t2m) et **30916794** (z500) font tourner `compute_weekly_corr_by_gridpoint.py` sur les 4 modèles (QOS `nf`, 8 CPU, 64 Go, 12 h maximum).
-- **Pourquoi :** les premiers essais (jobs 30915487 et 30915488, avec 48 Go) ont été tués par manque de mémoire (MEMKILL vers 55 Go). Le script laisse dask calculer les 48 bootstraps d'un coup au moment d'écrire `*_statsig_*.nc`.
-- **Ce qui a changé, seulement dans la copie de test :** `sig.append(rr.where((q2>0)|(q97<0)).load())`, qui calcule chaque date tout de suite.
-- **Suivi des jobs :** `squeue -u $USER`, puis `sacct -j 30916793,30916794 -X --format=JobID,JobName%15,State,Elapsed,MaxRSS`.
-- **Journaux :** `$SCRATCH/TEST_ENV/logs/gridpoint_{t2m,z500}.<jobid>.log`. **Sorties :** `$SCRATCH/TEST_ENV/data/{t2m,z500}_{corr,statsig}_<mod>.nc`.
-
-### Résultat (ajouté après ton départ)
-Les deux jobs ont fini sans erreur : 17 min 38 s pour t2m, 20 min 28 s pour z500. Avec le `.load()`, la mémoire tient dans 64 Go. La comparaison a été faite avec `$SCRATCH/TEST_ENV/scripts/compare_gridpoint.py`.
-- **`*_corr_*.nc` :** les 8 fichiers sont identiques. L'écart est nul pour t2m, et inférieur à 1e-15 pour z500.
-- **`t2m_statsig_*.nc` :** la part de points significatifs est la même qu'avant, à 0,1 % près (lfpw 43,0 %, ecmf 44,4 %, ammc 35,5 %, rums 33,6 %). Le verdict « significatif ou non » est le même sur 96,4 à 96,8 % des points. Les écarts restants viennent du tirage aléatoire du bootstrap, aux points proches du seuil.
-- **`z500_statsig_*.nc` :** il n'y a pas de référence. Ces fichiers sont nouveaux, avec 23 à 34 % de points significatifs selon le modèle.
+`compute_weekly_corr_by_gridpoint.py` a tourné en batch sur les 4 modèles (QOS `nf`, 8 CPU, 64 Go demandés) : jobs 30916793 (t2m, 18 min) et 30916794 (z500, 20 min).
+- **Mémoire :** les premiers essais (jobs 30915487 et 30915488, 48 Go) ont été tués vers 55 Go, parce que dask calculait les 48 bootstraps d'un coup à l'écriture de `*_statsig_*.nc`. Avec `.load()` à chaque date, le pic mesuré est de 3 à 6 Go. Correction appliquée au script d'origine.
+- **`*_corr_*.nc` :** les 8 fichiers sont identiques aux références (écart nul pour t2m, < 1e-15 pour z500).
+- **`t2m_statsig_*.nc` :** même proportion de points significatifs (à 0,03 point près), et 96,4 à 96,8 % des points classés pareil. Le reste vient du bootstrap, tiré sans graine fixe.
+- **`z500_statsig_*.nc` :** pas de référence. Les nouveaux fichiers sont dans `$SCRATCH/TEST_ENV/data/`, pas dans `DATA/RAW`.
 
 ## Prochaines étapes
-1. Appliquer le `.load()` à `SCRIPTS/PREPARE_DATA/compute_weekly_corr_by_gridpoint.py`, puis commit. Ce n'est **pas encore fait**, il faut ton accord.
-   - Les fichiers `z500_statsig_*.nc` produits pendant le test peuvent être copiés dans `DATA/RAW` si tu veux les garder.
-3. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
+1. Reprendre le travail scientifique, en suivant `le_pointSept2026.txt` : sélection des initialisations dans `compute_CCA_analysis.py`, qui donne de mauvais résultats pour lfpw, et recherche d'un driver du pic de prévisibilité de début mars sur la boîte Chine.
