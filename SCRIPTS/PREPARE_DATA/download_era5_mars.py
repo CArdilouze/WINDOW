@@ -5,6 +5,8 @@
 # Memes definitions que les donnees du CNRM (verifie sur fevrier 2010):
 #   t2m : moyenne journaliere (8 valeurs par jour, pas de 3h), en K
 #   z500: valeur instantanee de 00 UTC, PAS une moyenne journaliere
+# Ajoute ensuite (pas de reference CNRM):
+#   sd  : epaisseur de neige en equivalent en eau (m), valeur de 00 UTC
 # Les fichiers sont au format attendu par rd.read_ref: <dirout>/<var>/<var>_era5_daily_<annee>.nc,
 # avec z500 stocke en geopotentiel (variable 'z', m2 s-2): read_ref divise par 9.81.
 import os
@@ -21,6 +23,7 @@ year=int(sys.argv[1])
 champs={
  't2m' :{'nom':'t2m','mars':'levtype=sfc, param=167.128, time=00/to/21/by/3','npj':8,'bornes':(170,345)},
  'z500':{'nom':'z',  'mars':'levtype=pl, levelist=500, param=129.128, time=00','npj':1,'bornes':(40000,61000)},
+ 'sd'  :{'nom':'sd', 'mars':'levtype=sfc, param=141.128, time=00','npj':1,'bornes':(-0.001,20)},
 }
 jours=pd.date_range(f'{year}-01-01',f'{year}-12-31',freq='D')
 
