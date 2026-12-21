@@ -156,3 +156,25 @@ La chute commence vers le 17/03 pour rums, vers le 24/03-07/04 pour ecmf et ammc
 - **Interprétation :** le plateau de skill correspond à la saison où t2m sur la boîte est surtout pilotée par la circulation à grande échelle (SH et AO, deux composantes indépendantes). La chute correspond à la fin de ce régime, quand ces deux empreintes s'effacent ensemble. Ça explique pourquoi l'AO seule ne rendait pas compte de toute la chute : SH était la composante manquante.
 - **Pas encore testé côté modèles :** les fichiers de prévision n'ont pas la pression au niveau de la mer. Il faudrait la pression prévue en semaines 3+4 (S2S, MARS `class=s2`), pour vérifier que le skill passe bien par la prévision de SH et qu'il chute avec son empreinte.
 - **Limite :** SH est en partie thermique (air froid → pression haute). Le lien SH-t2m n'est donc pas purement dynamique, comme pour z500 sur la boîte, mais en sens inverse.
+
+## Côté modèles : le skill ne passe pas par la prévision de l'anticyclone de Sibérie (sauf rums début mars)
+- **Données :** pression au niveau de la mer des re-prévisions S2S (MARS `class=s2`, `stream=enfh`), semaines 3+4 (steps 456-744 h, comme `prepare_data_model_era5.py`), moyenne d'ensemble cf + pf, inits janvier-mai 1996-2013 (les mêmes que `DATA/RAW`), domaine 20-80N, 0-200E, grille 1,5°. Fichiers `$PERM/TEST_S2S_MSL/msl_s34_<modèle>.nc`, script `s2s_mars.py`, job 31481133.
+  - Versions : ecmf date=2016-MM-JJ (11 membres) ; rums date=2022-MM-JJ (10) ; lfpw date=2019-07-01 (10) ; ammc date=2014-01-01 (33).
+  - Validation sur z500 (une init de mars 2005 par modèle) : corrélation spatiale de 0,998 à 0,9998 avec `DATA/RAW`, rms de 6 à 15 m. Les écarts viennent sans doute du nombre de membres : on prend tous les membres, l'article en garde 10.
+- **Analyse :** `sh_models.py <modèle>`, sorties `sh_<modèle>.txt`. Comme pour `ao500.py` : régression en VC, obs sur obs et prévision sur prévision.
+
+| Plateau (moyenne des inits janvier - mi-mars) puis mi-avril | ecmf | lfpw | ammc | rums |
+|---|---|---|---|---|
+| Skill de SH en sem. 3+4 | 0,14 à 0,41 | 0,19 à 0,46 | 0,03 à 0,21 | 0,10 à 0,39 |
+| Lien SH → t2m dans les prévisions | -0,45 à -0,78 | -0,25 à -0,65 | -0,16 à -0,58 | -0,41 à -0,80 |
+| Skill t2m brut, début mars | 0,66 | 0,61 | 0,53 | 0,65 |
+| Skill t2m sans SH, début mars | 0,68 | 0,62 | 0,67 | 0,43 |
+| Skill t2m sans AO+SH, début mars | 0,49 | 0,61 | 0,33 | 0,27 |
+| Skill de la seule part AO+SH prévue, début mars | 0,39 | 0,37 | 0,21 | 0,54 |
+| Skill t2m sans AO+SH, mi-mars → mi-avril | 0,60 → 0,09 | 0,69 → 0,35 | 0,44 → 0,12 | 0,29 → 0,05 |
+
+- **Les modèles reproduisent bien le lien SH → t2m, mais prévoient mal SH en semaines 3+4** : skill de 0,1 à 0,4, sans plateau net.
+- **Retirer SH ne fait pas baisser le skill de t2m** pendant le plateau, pour ecmf, lfpw et ammc (il monte même parfois). **Seul rums tire une bonne part de son skill de début mars de SH et de l'AO** (0,65 → 0,27 ; part circulation seule 0,54). C'est cohérent avec le pic propre à rums.
+- **Le plateau et la chute se retrouvent dans le skill hors AO et SH** (ecmf, lfpw, ammc). La composante prévisible de t2m pendant le plateau n'est donc pas, pour l'essentiel, celle pilotée par la circulation simultanée (AO, SH), même si cette circulation explique environ la moitié de la variance de t2m dans les obs.
+- **Ça corrige l'interprétation précédente** : la disparition de l'empreinte AO+SH au printemps coïncide avec la chute du skill, mais elle n'en est pas la cause principale pour 3 modèles sur 4. Elle n'explique que la partie « rums » du signal.
+- **À chercher : la source de la part prévisible hors AO et SH**, qui décline aussi au printemps. Candidat évident, peu coûteux à tester : **ENSO**, dont l'influence hivernale sur l'Asie de l'Est (anticyclone du Pacifique Nord-Ouest) est forte en hiver et s'estompe au printemps. L'indice est déjà dans `DATA/RAW/NOAA_INDICES`. Autres pistes : d'autres structures de circulation (thalweg d'Asie de l'Est, blocage de l'Oural), la neige et la surface.
