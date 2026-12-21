@@ -79,3 +79,25 @@ p : probabilité qu'un retrait de prédicteurs au hasard fasse baisser le skill 
 
 ## Bilan de la journée
 Aucun driver propre à début mars n'est trouvé. On écarte l'état initial local (t2m, z500, AO, neige sur la boîte), la neige sur l'ouest de la Russie (non robuste hors échantillon) et l'AO en semaines 3+4 (canal partiel, mais pas spécifique à mars). Une question est à trancher avant d'aller plus loin : **le pic de début mars est-il lui-même robuste**, ou est-ce une fluctuation d'échantillonnage sur 18 ans ? Par exemple, son intervalle de confiance par bootstrap sur les années comparé aux fenêtres voisines, ou sa présence dans d'autres jeux de re-prévisions plus longs.
+
+## Le pic de début mars est-il robuste ? Le skill élevé l'est, le « pic » beaucoup moins
+- **Script :** `$PERM/TEST_PIC/pic.py` (hors dépôt). Sorties `pic.txt` et `profil_annuel.txt`. Bootstrap sur les 18 années (5000 tirages, mêmes tirages pour toutes les fenêtres et tous les modèles). Multimodèle (MM) : moyenne des 4 prévisions normalisées, contre la moyenne des 4 obs. Fenêtres de 3 inits, tendance retirée.
+
+| Début mars (inits 8-10), IC 95 % | Skill | Écart à la moyenne janv-avr | Écart aux fenêtres voisines (3 à 5 inits) | Max janv-mai en inits 8-10 |
+|---|---|---|---|---|
+| ecmf | 0,66 [0,38 ; 0,82] | +0,31 [+0,05 ; +0,50] | +0,25 [0,00 ; +0,45] | 54 % des tirages |
+| lfpw | 0,61 [0,32 ; 0,79] | +0,13 [-0,11 ; +0,31] | +0,11 [-0,11 ; +0,29] | 35 % |
+| ammc | 0,53 [0,18 ; 0,75] | +0,32 [-0,05 ; +0,60] | +0,14 [-0,19 ; +0,40] | 68 % |
+| rums | 0,65 [0,39 ; 0,82] | +0,42 [+0,14 ; +0,65] | +0,44 [+0,15 ; +0,69] | 91 % |
+| MM | 0,71 [0,41 ; 0,86] | +0,30 [+0,02 ; +0,50] | +0,22 [-0,03 ; +0,42] | 48 % |
+
+- **Le skill de début mars est robuste** : il est nettement positif pour tous les modèles (borne basse de 0,18 à 0,41), et aucune année ne le porte à elle seule. Retirer une année le change de 0,10 au plus ; 2008 et 1999 sont celles qui le soutiennent le plus.
+- **Le pic, au-dessus des dates voisines, ne l'est que pour rums**, de justesse pour ecmf. Pour MM, lfpw et ammc, l'écart aux fenêtres voisines n'est pas significatif.
+- **Le profil MM est plutôt un plateau qu'un pic** : environ 0,6 de début janvier à mi-mars (0,71 début mars), puis une chute fin mars (0,46 ; 0,37 ; 0,24…), et presque 0 en mai-juin. L'écart « début mars - moyenne janv-avr » vient surtout de cette chute d'avril.
+- **Sur l'année entière**, le skill MM vaut aussi 0,6-0,7 en juillet (fenêtres centrées sur les inits 28-29) et 0,4-0,6 d'octobre à décembre. Début mars n'est pas un maximum unique de l'année.
+- **Les 4 modèles sont vérifiés sur les mêmes 18 années d'obs.** Leur accord ne vaut donc pas 4 confirmations indépendantes : une particularité de l'échantillon d'obs se retrouverait chez les 4.
+- **Cohérence avec le couplage AO-t2m** (couplage_era5, 40 ans) : il vaut environ 0,4-0,5 de janvier à mi-mars, puis tombe à 0,05-0,20 fin mars. La chute du skill fin mars coïncide avec cette chute du couplage. C'est une coïncidence de calendrier, pas une preuve.
+
+### Conséquence pour la question scientifique
+« Pourquoi un pic début mars ? » est probablement mal posé, sauf pour rums (et ecmf). La question robuste est : **pourquoi le skill de t2m en semaines 3+4 sur la boîte est-il élevé jusqu'à mi-mars, et pourquoi s'effondre-t-il fin mars ?** Les pistes qui suivent de là : la fin du régime hivernal du couplage AO-t2m, et la fonte des neiges (transition du printemps).
+- **Pour confirmer avec des années indépendantes :** les re-prévisions S2S d'ECMWF d'autres cycles (environ 20 ans, jusqu'aux années 2020) sont dans MARS (`class=s2`). Elles permettraient de vérifier le plateau et la chute fin mars sur d'autres années.
