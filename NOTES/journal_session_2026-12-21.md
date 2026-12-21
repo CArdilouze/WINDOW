@@ -53,3 +53,29 @@ p : probabilité qu'un retrait de prédicteurs au hasard fasse baisser le skill 
 - **Explication alternative, non testable ici :** une relation non stationnaire, présente seulement sur 1996-2013, ou une neige ERA5 moins fiable avant les années 2000 (moins d'observations assimilées). On ne peut pas vérifier le skill des modèles hors 1996-2013.
 - **Lien avec l'AO, robuste :** l'AO pendant les semaines 3+4 est liée à t2m de la boîte (r = +0,47 sur 40 ans, +0,31 sur les années indépendantes). La neige WR ne prévoit pas cette AO future (r = -0,20 sur 40 ans, +0,03 sur les années indépendantes).
 - **Piste suivante :** le skill de début mars passe-t-il par la prévision de la circulation de type AO en semaines 3+4 (indice AO/NAM sur z500 prévu, dans `DATA/RAW`) ?
+
+## Le skill passe-t-il par la prévision de l'AO en semaines 3+4 ? En partie, mais ça n'explique pas le pic de début mars
+- **Scripts :** dans `$PERM/TEST_AO/` (hors dépôt).
+  - `ao500.py motif` : indice AO500 = EOF1 de z500 ERA5 journalier (moyennes 14 j, janvier-avril 1979-2018, au nord de 20N). 13 % de variance, r = 0,81 avec l'AO NOAA.
+  - `ao500.py <modèle>` : projette les z500 semaines 3+4 prévus et ERA5 sur ce motif (fichiers `DATA/RAW`), plus z500 moyen sur la boîte. Sorties `ao500_<modèle>.txt` et `prof_<modèle>.npy`.
+  - `couplage_era5.py` : couplage AO-t2m sur 40 ans, sortie `couplage_era5.txt`.
+- **Méthode :** retrait de la t2m expliquée par la circulation des semaines 3+4 (AO500 et/ou z500 boîte), chacun dans son propre jeu (obs ou prévision), en VC. Nul : mêmes régresseurs permutés entre années.
+
+| Début mars (inits 8-10) | ecmf | lfpw | ammc | rums |
+|---|---|---|---|---|
+| Skill t2m brut | 0,66 | 0,61 | 0,53 | 0,65 |
+| Skill de l'AO500 en sem. 3+4 | 0,46 | 0,28 | 0,16 | 0,24 |
+| AO500 obs ↔ t2m obs | 0,61 | 0,56 | 0,62 | 0,59 |
+| Skill t2m sans l'AO500 | 0,48 (p = 0,008) | 0,64 (p = 0,95) | 0,31 (p = 0,001) | 0,43 (p = 0,001) |
+| Skill t2m sans le z500 boîte | 0,58 (p = 0,11) | 0,25 (p = 0,001) | 0,33 (p = 0,01) | 0,42 (p = 0,002) |
+| Skill de la seule part « AO » de la prévision | 0,43 | 0,19 | 0,25 | 0,44 |
+
+- **Une partie du skill passe par l'AO** pour ecmf, rums et ammc (baisse de 0,2 environ, significative). Pour lfpw, elle passe par le z500 régional (boîte), pas par l'AO.
+- **Le skill de l'AO en semaines 3+4 ne culmine pas début mars** (0,16 à 0,46, comparable à janvier). Ce n'est donc pas une meilleure prévision de l'AO qui crée le pic.
+- **Le couplage AO-t2m observé paraît maximal début mars en 1996-2013** (0,6 contre 0,2 en janvier), **mais pas sur 40 ans.** Dans ERA5 1979-2018 (AO NOAA, inits hebdomadaires), r vaut 0,37 en janvier, 0,44 de fin février à mi-mars et 0,26 en avril. Sur les 22 années indépendantes, il vaut 0,44 en janvier et 0,33 début mars. La différence mars - janvier n'est significative dans aucun des cas. Le « pic » de 1996-2013 vient surtout d'un couplage faible en janvier sur ces années-là.
+- **Conclusion :** l'AO est un canal du skill pour 3 modèles sur 4, mais ni sa prévisibilité ni son couplage avec t2m ne sont propres à début mars. Elle n'explique pas la fenêtre.
+- **Limite :** le z500 moyen sur la boîte n'est pas une mesure propre de la circulation. Il contient aussi le signal thermique de la colonne (épaisseur), donc le retrait « z500 boîte » enlève aussi une partie de la température.
+- **Observation à creuser :** pour ecmf, une fois AO500 et z500 boîte retirés, il reste un skill de 0,59 début mars, contre 0,2 à 0,4 aux autres dates. Une source non dynamique (surface, rayonnement) ? Ou un artefact du petit échantillon ?
+
+## Bilan de la journée
+Aucun driver propre à début mars n'est trouvé. On écarte l'état initial local (t2m, z500, AO, neige sur la boîte), la neige sur l'ouest de la Russie (non robuste hors échantillon) et l'AO en semaines 3+4 (canal partiel, mais pas spécifique à mars). Une question est à trancher avant d'aller plus loin : **le pic de début mars est-il lui-même robuste**, ou est-ce une fluctuation d'échantillonnage sur 18 ans ? Par exemple, son intervalle de confiance par bootstrap sur les années comparé aux fenêtres voisines, ou sa présence dans d'autres jeux de re-prévisions plus longs.
