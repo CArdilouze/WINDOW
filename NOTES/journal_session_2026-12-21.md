@@ -101,3 +101,37 @@ Aucun driver propre à début mars n'est trouvé. On écarte l'état initial loc
 ### Conséquence pour la question scientifique
 « Pourquoi un pic début mars ? » est probablement mal posé, sauf pour rums (et ecmf). La question robuste est : **pourquoi le skill de t2m en semaines 3+4 sur la boîte est-il élevé jusqu'à mi-mars, et pourquoi s'effondre-t-il fin mars ?** Les pistes qui suivent de là : la fin du régime hivernal du couplage AO-t2m, et la fonte des neiges (transition du printemps).
 - **Pour confirmer avec des années indépendantes :** les re-prévisions S2S d'ECMWF d'autres cycles (environ 20 ans, jusqu'aux années 2020) sont dans MARS (`class=s2`). Elles permettraient de vérifier le plateau et la chute fin mars sur d'autres années.
+
+## Plateau de skill (janvier - mi-mars) et chute : premier diagnostic
+- **Question recentrée** (décidée avec l'utilisateur le 21/12/2026) : pourquoi le skill de t2m en semaines 3+4 sur la boîte est-il élevé jusqu'à mi-mars, et pourquoi chute-t-il ensuite ? On travaille d'abord avec les re-prévisions disponibles. La vérification sur des re-prévisions plus récentes sera décidée ensuite.
+- **Script :** `$PERM/TEST_PLATEAU/plateau.py` (hors dépôt), sortie `plateau.txt`. Partie 1 : modèles 1996-2013, fenêtres de 3 inits. Partie 2 : ERA5 1979-2018, inits hebdomadaires, semaines 3+4 = init+19..31.
+- **Attention au calendrier :** une init du 24/03 est vérifiée du 12 au 24/04 environ. La chute du skill concerne des périodes vérifiées de mi-avril à mai.
+
+### Quand le skill chute-t-il ?
+| Init centrale (environ) | 03/03 | 17/03 | 24/03 | 07/04 | 14/04 | 21/04 |
+|---|---|---|---|---|---|---|
+| ecmf | 0,66 | 0,51 | 0,45 | 0,35 | 0,20 | 0,07 |
+| lfpw | 0,61 | 0,59 | 0,62 | 0,59 | 0,46 | 0,45 |
+| ammc | 0,53 | 0,54 | 0,44 | 0,35 | 0,22 | -0,04 |
+| rums | 0,65 | 0,40 | 0,13 | -0,02 | 0,06 | 0,15 |
+
+La chute commence vers le 17/03 pour rums, vers le 24/03-07/04 pour ecmf et ammc, et vers le 11/04 pour lfpw. Pour rums et ammc, elle commence au nord de la boîte (au-dessus de 47N), là où la neige fond. Pour ecmf et lfpw, le nord et le sud baissent ensemble.
+
+### ERA5 1979-2018 : ce qui change au même moment (robuste, 40 ans)
+| Init centrale | 15/01 | 12/02 | 05/03 | 19/03 | 26/03 | 02/04 | 16/04 |
+|---|---|---|---|---|---|---|---|
+| Écart-type t2m sem. 3+4 (K) | 2,0 | 1,7 | 1,65 | 1,34 | 1,14 | 0,90 | 0,73 |
+| Écart-type AO sem. 3+4 | 1,54 | 1,59 | 1,36 | 1,09 | 0,98 | 0,97 | 0,96 |
+| Effet de l'AO sur t2m (K par unité d'AO) | 0,47 | 0,41 | 0,59 | 0,30 | 0,08 | 0,07 | 0,19 |
+| Part de variance de t2m due à l'AO | 13 % | 15 % | 24 % | 6 % | 0 % | 1 % | 6 % |
+| Persistance t2m (7 j avant → sem. 3+4) | 0,31 | 0,37 | 0,24 | 0,37 | 0,36 | 0,30 | 0,26 |
+| Couverture neigeuse nord, sem. 3+4 | 0,81 | 0,75 | 0,61 | 0,50 | 0,44 | 0,38 | 0,24 |
+| Variabilité interannuelle de cette couverture | 0,03 | 0,06 | 0,08 | 0,08 | 0,07 | 0,06 | 0,05 |
+
+- **L'empreinte de l'AO sur la boîte disparaît pour les inits de fin mars** (vérifiées de mi- à fin avril). La variabilité de l'AO baisse d'un tiers, et son effet sur t2m (K par unité d'AO) tombe presque à zéro. C'est le même calendrier que la chute du skill.
+- **La variance de t2m en semaines 3+4 est divisée par 4 environ entre janvier et mi-avril.** L'amplitude du signal prévu (écart-type de la moyenne d'ensemble) baisse comme elle : ecmf 1,0 → 0,4 K, rums 1,2 → 0,4 K. Le signal prévisible diminue plus vite que le bruit.
+- **La persistance de t2m ne change pas jusqu'à fin avril.** Elle n'explique pas la chute.
+- **La neige :** fonte au nord de la boîte en avril, et la variabilité interannuelle de la couverture culmine pour les inits de début à mi-mars (vérifiées début-mi avril). Elle coïncide avec la chute, mais aucun test causal n'a été fait.
+- **Interprétation provisoire :** le plateau correspond au régime hivernal, où la circulation à grande échelle (AO, et probablement l'anticyclone de Sibérie) produit de fortes anomalies de t2m sur la boîte, en partie prévisibles. Au printemps, cette empreinte dynamique disparaît, et la variabilité qui reste (fonte, processus locaux) est moins prévisible.
+- **Mais l'AO ne rend pas compte de toute la chute :** pour ecmf et rums, le skill « sans AO » chute aussi (ecmf 0,58 → 0,10 de mi-mars à mi-avril ; rums 0,30 → 0,04 dès fin mars). Une autre composante de circulation, non mesurée par l'AO, est candidate : l'anticyclone de Sibérie ou le thalweg d'Asie de l'Est (pression au niveau de la mer non encore extraite).
+- **Re-prévisions plus récentes :** les diagnostics ERA5 ci-dessus portent sur 40 ans, mais le plateau et la chute du skill eux-mêmes ne sont mesurés que sur 1996-2013.
