@@ -135,3 +135,24 @@ La chute commence vers le 17/03 pour rums, vers le 24/03-07/04 pour ecmf et ammc
 - **Interprétation provisoire :** le plateau correspond au régime hivernal, où la circulation à grande échelle (AO, et probablement l'anticyclone de Sibérie) produit de fortes anomalies de t2m sur la boîte, en partie prévisibles. Au printemps, cette empreinte dynamique disparaît, et la variabilité qui reste (fonte, processus locaux) est moins prévisible.
 - **Mais l'AO ne rend pas compte de toute la chute :** pour ecmf et rums, le skill « sans AO » chute aussi (ecmf 0,58 → 0,10 de mi-mars à mi-avril ; rums 0,30 → 0,04 dès fin mars). Une autre composante de circulation, non mesurée par l'AO, est candidate : l'anticyclone de Sibérie ou le thalweg d'Asie de l'Est (pression au niveau de la mer non encore extraite).
 - **Re-prévisions plus récentes :** les diagnostics ERA5 ci-dessus portent sur 40 ans, mais le plateau et la chute du skill eux-mêmes ne sont mesurés que sur 1996-2013.
+
+## Anticyclone de Sibérie : l'essentiel de l'empreinte dynamique hivernale, qui disparaît au printemps
+- **Données :** pression au niveau de la mer ERA5 `msl` 1979-2018, moyenne journalière (00, 06, 12, 18 UTC), dans `DATA/ERA5_daily/msl/` (job 31476345, 40 années sur 40). Entrée `msl` ajoutée à `download_era5_mars.py`.
+- **Script :** `$PERM/TEST_PLATEAU/siberie.py`, sortie `siberie.txt`. Indices en semaines 3+4 : anticyclone de Sibérie SH (pression 40-65N, 80-120E, Wu et Wang 2002), dépression des Aléoutiennes AL (40-60N, 160E-160W), SH-AL, AO NOAA. Inits hebdomadaires, tendance retirée.
+
+| ERA5 1979-2018, init centrale | 15/01 | 12/02 | 05/03 | 12/03 | 19/03 | 26/03 | 02/04 | 16/04 | 30/04 |
+|---|---|---|---|---|---|---|---|---|---|
+| Écart-type SH (hPa) | 4,4 | 3,4 | 2,8 | 2,7 | 2,6 | 2,4 | 2,2 | 2,0 | 1,9 |
+| r SH → t2m boîte | -0,71 | -0,54 | -0,61 | -0,65 | -0,62 | -0,54 | -0,46 | -0,36 | -0,33 |
+| Effet de SH sur t2m (K par hPa) | -0,33 | -0,27 | -0,36 | -0,36 | -0,32 | -0,26 | -0,19 | -0,13 | -0,13 |
+| r SH ↔ AO | -0,19 | +0,04 | -0,12 | -0,11 | -0,07 | +0,13 | +0,13 | +0,07 | -0,11 |
+| Variance de t2m expliquée par AO+SH+AL | 57 % | 48 % | 55 % | 54 % | 44 % | 32 % | 23 % | 21 % | 20 % |
+| Idem, années indépendantes (22) | 55 % | 60 % | 64 % | 55 % | 48 % | 24 % | 21 % | 18 % | 23 % |
+
+- **SH est le premier facteur dynamique de t2m sur la boîte en hiver** : r d'environ -0,55 à -0,73 jusqu'à mi-mars, bien plus que l'AO. Il est indépendant de l'AO (r ≈ 0), et la corrélation partielle sachant l'AO ne change pas. AL n'apporte rien.
+- **Au printemps, l'empreinte de SH s'effondre** : sa variabilité est divisée par 2, et son effet sur t2m par 2 à 3. La variance de t2m d'origine SH baisse d'environ un facteur 8 entre début mars et mi-avril.
+- **Avec l'AO, la circulation explique environ 55 % de la variance de t2m en semaines 3+4 jusqu'à mi-mars, puis environ 20 %** pour les inits à partir du 02/04. La transition a lieu pour les inits du 19/03 au 02/04, vérifiées de mi- à fin avril. C'est robuste : on la retrouve sur 40 ans et sur les 22 années indépendantes.
+- **SH n'est pas persistant** : SH dans les 7 jours avant l'init n'est pas corrélé à SH en semaines 3+4 (r ≈ 0). Le skill ne vient donc pas de la persistance de SH, mais de la capacité à prévoir la circulation des semaines 3+4 (ou ses forçages).
+- **Interprétation :** le plateau de skill correspond à la saison où t2m sur la boîte est surtout pilotée par la circulation à grande échelle (SH et AO, deux composantes indépendantes). La chute correspond à la fin de ce régime, quand ces deux empreintes s'effacent ensemble. Ça explique pourquoi l'AO seule ne rendait pas compte de toute la chute : SH était la composante manquante.
+- **Pas encore testé côté modèles :** les fichiers de prévision n'ont pas la pression au niveau de la mer. Il faudrait la pression prévue en semaines 3+4 (S2S, MARS `class=s2`), pour vérifier que le skill passe bien par la prévision de SH et qu'il chute avec son empreinte.
+- **Limite :** SH est en partie thermique (air froid → pression haute). Le lien SH-t2m n'est donc pas purement dynamique, comme pour z500 sur la boîte, mais en sens inverse.
