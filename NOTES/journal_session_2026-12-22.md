@@ -101,3 +101,36 @@ L'étude porte désormais sur deux questions :
 - **Printemps :** lfpw sur l'Eurasie est robuste (0,64 → 0,57 sans les 3 meilleures années). Pour ecmf et ammc, le skill est faible et dispersé.
 - **État à l'init des années dominantes :** en 2002, 2008 et 2010, l'AO à l'init était déjà marquée et du même signe que l'anomalie qui a suivi (+1,1, +0,7, -1,6 écart-type). La stratosphère et ENSO ne sont pas cohérents d'une année à l'autre (2008 : vortex fort et La Niña ; 2002 : vortex faible et ENSO neutre). Avec 3 cas, c'est anecdotique, et la régression linéaire sur l'AO à l'init n'emportait que peu de skill.
 - **Pour l'article :** donner un intervalle de confiance sur l'ACC (bootstrap par années, `myfunc.bootstrap1`), et montrer que les mêmes hivers portent le skill de tous les modèles.
+
+## Test de recalibration (Q2) : la persistance excessive coûte du skill au printemps, mais n'explique qu'une petite partie de la chute
+- **Script :** `$PERM/TEST_RECAL/recal.py`, sortie `recal.txt`. Cible : t2m de la boîte en semaines 3+4, 1996-2013, inits poolées (plateau 10/01-10/03, printemps 01/04-20/05) et profil par fenêtres de 3 inits.
+  - **Découplage :** on retire de la prévision seule la part liée à un prédicteur, avec le coefficient du modèle (`p' = p − b_mod·X`, en validation croisée), puis on compare corr(o, p') à corr(o, p). Si le modèle sur-couple, le skill doit monter.
+  - **MOS en validation croisée :** o ~ a·p + Σ c·X.
+  - Prédicteurs : t2m Mongolie et Sibérie occidentale prévues en semaine 3, persistance (anomalie de t2m de la boîte sur 30 j avant l'init), z50 calotte sur 30 j.
+- **Contrôle sur le plateau :** découpler fait *baisser* le skill (Mongolie : ecmf 0,54 → 0,39 ; tout : → 0,32). En hiver, les couplages sont réels et utiles.
+- **Printemps :**
+
+| | ecmf | lfpw | ammc | rums |
+|---|---|---|---|---|
+| Skill brut | 0,19 | 0,42 | -0,05 | 0,15 |
+| Persistance 30 j découplée | **0,30** | **0,47** | **-0,01** | **0,25** |
+| Mongolie S3 découplée | 0,24 | 0,27 | -0,16 | 0,19 |
+| Tout découplé | 0,32 | 0,36 | -0,12 | 0,27 |
+| MOS p + 4 prédicteurs | 0,28 | 0,45 | -0,01 | 0,16 |
+| r(persistance → prévision / → obs) | 0,46 / -0,17 | 0,27 / -0,10 | 0,38 / -0,11 | 0,42 / -0,17 |
+
+- **La persistance excessive est un défaut démontré et commun aux 4 modèles :** au printemps, la t2m prévue reste liée à l'anomalie des 30 jours précédents (r = 0,27 à 0,46), alors que la t2m observée lui est légèrement anti-corrélée (-0,10 à -0,17). La découpler fait monter le skill pour les 4 modèles (+0,04 à +0,11). Chaque gain pris seul n'est pas significatif avec 18 ans, mais le signe est le même partout.
+- **Le couplage amont (Mongolie) n'est pas un défaut net :** le découpler aide un peu ecmf et rums, mais dégrade lfpw et ammc (chez lfpw, le lien observé reste à 0,37 au printemps).
+- **Ordre de grandeur :** le skill récupéré (ecmf 0,19 → 0,30) reste loin du niveau d'hiver (≈ 0,55). **La chute du printemps vient donc surtout d'une perte de prévisibilité dans la réalité** (la part de la variance de t2m expliquée par la circulation passe de 55 % à 20 %, session du 21/12). La persistance excessive des modèles n'en est qu'une cause secondaire.
+
+## Re-prévisions S2S plus récentes : ce qui existe dans MARS (class=s2, versions 2024)
+| Centre | Années de re-prévision | Membres (cf + pf) | Dates de version |
+|---|---|---|---|
+| ecmf | 2004-2023 (20 ans) | 11 | lundi et jeudi |
+| rums | 1991-2020 (30 ans) | 11 | jeudi |
+| cwao | 2001-2020 | 4 | lundi, jeudi |
+| babj | 2009-2023 | 4 | lundi, jeudi |
+| egrr | 1993-2016 | 7 | tous les jours |
+| lfpw | aucune version postérieure à 2019-07-01 (celle déjà utilisée) | | |
+| ammc, kwbc | rien après 2019 | | |
+| rjtd | versions fixes jusqu'au 2022-09-30 (à vérifier : années, membres) | | |
