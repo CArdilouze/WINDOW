@@ -141,3 +141,30 @@ L'étude porte désormais sur deux questions :
 - **Cycles ECMWF :** l'IFS 50r1 est opérationnel depuis le 12/05/2026, et ses premières re-prévisions sous-saisonnières correspondent à la date de version du 21/05/2026. Les dates de version de janvier à mai 2025 relèvent donc toutes du cycle précédent (49r1, à confirmer) : c'est un ensemble homogène sur 2005-2024.
 - **Multimodèle récent possible : ecmf + lfpw sur 2005-2024** (20 ans, 11 membres chacun, une seule version chacun). rums, rjtd ou rksl pourraient s'ajouter sur 2005-2020 ou 2005-2022, ce qui réduit la période commune.
 - **Prolongement d'ERA5 à 2019-2024 lancé** (toutes les variables ; `download_era5_mars.sh`, indices de tableau 119-124).
+
+## Re-prévisions récentes : extraction lancée
+- **Script :** `$PERM/TEST_ADVECTION/s2s_t2m_recent.py <modèle>`, job 31805254 (`run_recent.sh`, tableau ecmf/lfpw/rums). Sorties `s2s_t2m_<modèle>_v2025.nc` (init, day 1-32, lat, lon ; moyenne d'ensemble sur 11 membres, contrôle compris ; domaine 20-80N, 0-200E, 1,5°). Inits de janvier à mai, 4 par mois :
+  - ecmf : dates de version 2025 (49r1), 4 premiers lundis de chaque mois, années 2005-2024 ;
+  - lfpw : version 2025-06-01, inits les 1, 9, 17 et 25, années 1999-2024 ;
+  - rums : dates de version 2025, 4 premiers jeudis de chaque mois, années 1991-2020.
+- Le script vérifie qu'il y a 11 membres, aucune valeur manquante et toutes les inits attendues. Il n'y a pas de fichier `DATA/RAW` de référence pour ces versions : vérifier les ordres de grandeur dans les logs `job_rec.31805254_*.log`.
+- **ERA5 prolongé à 2019-2024** pour toutes les variables (job 31804340) : vérifier que `DATA/ERA5_daily/*/` contient bien 1979-2024 et qu'aucun log `era5_mars_*.31804340.log` ne signale d'erreur.
+
+## Bilan de la session
+- **Retrait conjoint de tous les prédicteurs :** le plateau reste pour ecmf, lfpw et ammc. Seul le pic de rums disparaît.
+- **Écartés :** MJO et SST à l'init (pas de lien robuste dans les obs).
+- **Précurseur :** une anomalie de t2m eurasienne se forme après l'init (de J+7 à J+20). Les modèles la prévoient, et une bonne part de leur skill sur la boîte passe par elle (résultat en partie circulaire).
+- **Cible :** en hiver, le skill d'une grande cible eurasienne égale celui de la boîte, mais seule la boîte chute au printemps. **L'étude est reformulée en deux questions** (Q1 : prévisibilité eurasienne d'hiver ; Q2 : chute de la boîte au printemps).
+- **Stratosphère :** z50 sur la calotte polaire (30 j avant l'init) est le meilleur prédicteur à l'init pour l'Eurasie. Elle explique une partie du skill eurasien de mi-mars à début avril, pas celui de janvier-février ni celui de la boîte.
+- **Contributions par année :** 2002 et 2008 dominent, mais avec la concentration attendue pour 18 ans.
+- **Recalibration :** la persistance excessive des modèles au printemps est démontrée (+0,04 à +0,11 de skill pour les 4 modèles une fois retirée), mais la chute vient surtout d'une perte de prévisibilité dans la réalité.
+- Membre de contrôle et nombre de membres : à harmoniser au moment de finaliser (11 membres visés).
+
+## Pour la prochaine session (décidé avec l'utilisateur le 22/12/2026)
+1. **Analyser les re-prévisions récentes** (ecmf 2005-2024, lfpw 1999-2024, rums 1991-2020) avec ERA5 jusqu'en 2024 :
+   - profils de skill sur la boîte et sur l'Eurasie : le plateau et la chute propre à la boîte se retrouvent-ils ? Comparer les années communes (2005-2013) avec les anciennes versions, puis les années nouvelles ;
+   - rums sur 30 ans : son pic de début mars tient-il ?
+   - multimodèle ecmf + lfpw sur 2005-2024 (20 ans) ;
+   - diagnostics clés : précurseur de semaine 3, stratosphère (z50), persistance et recalibration de printemps ; intervalles de confiance par bootstrap sur les années.
+   - Adapter `precurseur_models.py`, `profil_regions.py`, `strat_models.py` et `recal.py` : ils supposent 18 ans et lisent `s2s_t2m_<mod>.nc` ; les nouvelles versions ont un autre nombre d'années (20, 26 ou 30) et d'autres dates d'init.
+2. **Faire le point sur une storyline d'article :** identifier les questions non résolues, et dire pour chacune si elle est critique pour un article ou non.
