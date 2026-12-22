@@ -65,3 +65,12 @@ L'étude porte désormais sur deux questions :
 - **rums n'a presque pas de skill de grande échelle :** sur l'Eurasie, 0,06-0,37 en hiver, puis négatif au printemps ; sur la Sibérie, ≤ 0,34. Son skill est concentré sur la boîte (0,63 début mars) et passe par l'AO et l'anticyclone de Sibérie (session du 21/12).
 - Il prévoit mal le précurseur de semaine 3 (Sibérie occidentale 0,1-0,5, Mongolie 0,2-0,3). Retirer les 3 précurseurs fait baisser son skill début mars (0,65 → 0,21) et en janvier (≈ 0), moins en février.
 - **Pour la question 1 :** la prévisibilité de grande échelle sur l'Eurasie en hiver concerne ecmf et lfpw (ammc à vérifier), pas rums.
+
+## ammc : même comportement qu'ecmf et lfpw
+- Contrôle de l'extraction MARS (33 membres) : corrélation des anomalies 0,9985 avec `DATA/RAW`.
+- **Skill de grande échelle :** sur l'Eurasie, 0,40-0,58 de février à début mars, puis il reste à 0,24-0,43 au printemps. Sur la boîte, il tombe de 0,62 à -0,25.
+- **Précurseur :** retirer la Sibérie occidentale en semaine 3 fait passer le skill de début mars de 0,61 à 0,30 (0,24 sans les 3 précurseurs).
+- **Couplage de printemps excessif,** encore plus net que chez ecmf : r(Mongolie en semaine 3 → boîte) reste à 0,75-0,86 dans les prévisions d'avril-mai, contre 0,18-0,27 dans les obs. Ça explique sans doute en partie son skill négatif en mai.
+- **Bilan sur les 4 modèles :**
+  - Q1 (prévisibilité eurasienne d'hiver) : ecmf, lfpw et ammc l'ont, rums ne l'a pas.
+  - Q2 (chute propre à la boîte) : la boîte chute pour tous les modèles alors que l'Eurasie tient (sauf rums). Les modèles gardent au printemps un couplage amont → boîte que les obs perdent.
