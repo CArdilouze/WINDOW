@@ -144,7 +144,7 @@ L'étude porte désormais sur deux questions :
 
 ## Re-prévisions récentes : extraction lancée
 - **Script :** `$PERM/TEST_ADVECTION/s2s_t2m_recent.py <modèle>`, job 31805254 (`run_recent.sh`, tableau ecmf/lfpw/rums). Sorties `s2s_t2m_<modèle>_v2025.nc` (init, day 1-32, lat, lon ; moyenne d'ensemble sur 11 membres, contrôle compris ; domaine 20-80N, 0-200E, 1,5°). Inits de janvier à mai, 4 par mois :
-  - ecmf : dates de version 2025 (49r1), 4 premiers lundis de chaque mois, années 2005-2024 ;
+  - ecmf : dates de version 2025 (49r1), années 2005-2024. En 2025, les dates de version reviennent tous les deux jours (01, 03, 05…), pas le lundi : le premier essai (lundis) a échoué. Relancé (job 31805765) avec les dates les plus proches des 1, 9, 17 et 25 de chaque mois (`dates_ecmf_2025.txt`), comme lfpw ;
   - lfpw : version 2025-06-01, inits les 1, 9, 17 et 25, années 1999-2024 ;
   - rums : dates de version 2025, 4 premiers jeudis de chaque mois, années 1991-2020.
 - Le script vérifie qu'il y a 11 membres, aucune valeur manquante et toutes les inits attendues. Il n'y a pas de fichier `DATA/RAW` de référence pour ces versions : vérifier les ordres de grandeur dans les logs `job_rec.31805254_*.log`.
