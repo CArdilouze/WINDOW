@@ -74,3 +74,22 @@ L'étude porte désormais sur deux questions :
 - **Bilan sur les 4 modèles :**
   - Q1 (prévisibilité eurasienne d'hiver) : ecmf, lfpw et ammc l'ont, rums ne l'a pas.
   - Q2 (chute propre à la boîte) : la boîte chute pour tous les modèles alors que l'Eurasie tient (sauf rums). Les modèles gardent au printemps un couplage amont → boîte que les obs perdent.
+
+## Circulation et stratosphère avant l'init
+- **Données ajoutées :** ERA5 `z50` (géopotentiel à 50 hPa, 00 UTC) et `u10hpa` (vent zonal à 10 hPa, 00 UTC), 1979-2018, dans `DATA/ERA5_daily/` (job 31789352).
+- **Littérature :** le lien vortex polaire → t2m eurasienne est connu (Baldwin & Dunkerton 2001 ; Thompson et al. 2002 ; Kolstad et al. 2010 ; Kretschmer et al. 2018). Le plus proche de nous : Domeisen et al. 2020 (JGR, partie 2), qui trouve dans les modèles S2S un gain de skill de surface après un vortex faible sur la Russie, mais pas sur l'Europe. À lire aussi : une étude de 2026 (Science China Earth Sciences) sur les fenêtres de skill des vagues de froid en Asie de l'Est, précédées d'un dipôle de SST dans le Pacifique Nord. Ici, on ne redémontre pas ce lien : on teste s'il explique nos deux questions.
+
+### Cartes décalées z500 et msl (ERA5 1979-2018), `$PERM/TEST_CIRC/lag_circ.py`
+- Pendant le plateau, l'anomalie chaude de t2m sur l'Eurasie en semaines 3+4 va avec une structure de type AO+ : z500 haut sur l'Eurasie des latitudes moyennes, bas sur l'Arctique. **Elle se forme à partir de J+7** (même résultat sur les années indépendantes). À l'init, on ne voit que des traces faibles (r ≈ 0,2-0,3 sur l'Europe et l'Atlantique Nord, et sur la calotte polaire). Même chose pour msl. Au printemps, la structure se réduit à un dipôle régional.
+- Remarque : le seuil par point (2/√N) est trop strict pour un échantillon poolé, et le nul par permutation vaut presque toujours 0. Les p-valeurs de champ de ce script sont donc peu informatives.
+
+### Indices à l'init (ERA5 1980-2018), `indices_init.py`, sortie `indices_init.txt`
+- **Cible Eurasie :** la **calotte polaire à 50 hPa (moyenne sur 30 j avant l'init) est le meilleur prédicteur à l'init trouvé jusqu'ici.** Un vortex fort (calotte basse) va avec une Eurasie chaude en semaines 3+4 : r = -0,2 à -0,42 de février à début avril sur 1980-2018, et -0,4 à -0,52 en janvier-février sur les années indépendantes. Le lien disparaît à partir de mi-avril (réchauffement final). L'AO sur 7 j : +0,25 à +0,36 de janvier à début avril. u10 à 60N sur 30 j : +0,2 à +0,4, surtout en mars.
+- **Cible boîte :** liens plus faibles (|r| ≤ 0,3) qui changent de signe d'un échantillon à l'autre.
+
+### Côté modèles (1996-2013), `strat_models.py <modèle>`, sorties `strat_<modèle>.txt`
+- **Sur 1996-2013, le lien observé stratosphère → Eurasie se trouve en mi-mars - début avril** (r = -0,4 à -0,57). En janvier, il est même de signe opposé (+0,2 à +0,4). C'est encore une particularité de l'échantillon.
+- **Les modèles ont un lien stratosphère → t2m eurasienne fort et durable :** r(z50 → prévision) = -0,4 à -0,67 de février à mi-avril pour ecmf, et pareil pour ammc et lfpw en mars-avril. Ce lien dure jusqu'à mi-avril, alors qu'il disparaît dans les obs (ecmf, inits du 07 au 14/04 : -0,67 dans le modèle contre -0,07 à -0,30 dans les obs). C'est encore un **couplage excessif au printemps**.
+- **Retirer z50 fait baisser le skill sur l'Eurasie de mi-mars à début avril** : ecmf 0,52 → 0,34 (24/03) ; lfpw 0,48 → 0,30 (28/03) ; ammc 0,46 → 0,26 (01/04). **En janvier-février, rien ne baisse** (le skill monte même). rums : rien.
+- **Cible boîte :** retirer la stratosphère ne change rien, quel que soit le modèle.
+- **Conclusion :** la stratosphère explique une partie du skill eurasien de fin d'hiver (mi-mars - début avril) chez ecmf, lfpw et ammc, ce qui est cohérent avec la littérature. Elle n'explique ni le plateau de janvier-février sur l'Eurasie, ni le skill de la boîte. Un modèle statistique z50 + AO, en validation croisée, atteint 0,2 à 0,57 sur l'Eurasie de janvier à mars : c'est comparable au skill de rums, mais en dessous de celui d'ecmf, lfpw et ammc.

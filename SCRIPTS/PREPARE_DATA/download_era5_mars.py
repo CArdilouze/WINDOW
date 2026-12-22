@@ -10,6 +10,8 @@
 #   msl : pression au niveau de la mer (Pa), moyenne journaliere (00, 06, 12, 18 UTC)
 #   t850: temperature a 850 hPa (K, variable 't'), moyenne journaliere (00, 06, 12, 18 UTC)
 #   sst : temperature de surface de la mer (K), valeur de 00 UTC, manquante sur les continents
+#   z50 : geopotentiel a 50 hPa (m2 s-2, variable 'z'), valeur de 00 UTC
+#   u10hpa: vent zonal a 10 hPa (m/s, variable 'u'), valeur de 00 UTC
 # Les fichiers sont au format attendu par rd.read_ref: <dirout>/<var>/<var>_era5_daily_<annee>.nc,
 # avec z500 stocke en geopotentiel (variable 'z', m2 s-2): read_ref divise par 9.81.
 import os
@@ -30,6 +32,8 @@ champs={
  'msl' :{'nom':'msl','mars':'levtype=sfc, param=151.128, time=00/06/12/18','npj':4,'bornes':(80000,112000)},
  't850':{'nom':'t',  'mars':'levtype=pl, levelist=850, param=130.128, time=00/06/12/18','npj':4,'bornes':(190,330)},
  'sst' :{'nom':'sst','mars':'levtype=sfc, param=34.128, time=00','npj':1,'bornes':(265,320),'terre_nan':True},
+ 'z50' :{'nom':'z',  'mars':'levtype=pl, levelist=50, param=129.128, time=00','npj':1,'bornes':(170000,220000)},
+ 'u10hpa':{'nom':'u','mars':'levtype=pl, levelist=10, param=131.128, time=00','npj':1,'bornes':(-150,200)},
 }
 jours=pd.date_range(f'{year}-01-01',f'{year}-12-31',freq='D')
 
