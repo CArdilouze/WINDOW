@@ -9,6 +9,7 @@
 #   sd  : epaisseur de neige en equivalent en eau (m), valeur de 00 UTC
 #   msl : pression au niveau de la mer (Pa), moyenne journaliere (00, 06, 12, 18 UTC)
 #   t850: temperature a 850 hPa (K, variable 't'), moyenne journaliere (00, 06, 12, 18 UTC)
+#   sst : temperature de surface de la mer (K), valeur de 00 UTC, manquante sur les continents
 # Les fichiers sont au format attendu par rd.read_ref: <dirout>/<var>/<var>_era5_daily_<annee>.nc,
 # avec z500 stocke en geopotentiel (variable 'z', m2 s-2): read_ref divise par 9.81.
 import os
@@ -28,6 +29,7 @@ champs={
  'sd'  :{'nom':'sd', 'mars':'levtype=sfc, param=141.128, time=00','npj':1,'bornes':(-0.001,20)},
  'msl' :{'nom':'msl','mars':'levtype=sfc, param=151.128, time=00/06/12/18','npj':4,'bornes':(80000,112000)},
  't850':{'nom':'t',  'mars':'levtype=pl, levelist=850, param=130.128, time=00/06/12/18','npj':4,'bornes':(190,330)},
+ 'sst' :{'nom':'sst','mars':'levtype=sfc, param=34.128, time=00','npj':1,'bornes':(265,320),'terre_nan':True},
 }
 jours=pd.date_range(f'{year}-01-01',f'{year}-12-31',freq='D')
 
@@ -51,7 +53,9 @@ for var,c in champs.items():
   da=ds[c['nom']].astype('float32')
   # Controles avant ecriture
   vmin,vmax=float(da.min()),float(da.max())
-  if not (da.time.values==jours.values).all() or bool(da.isnull().any()) or vmin<c['bornes'][0] or vmax>c['bornes'][1]:
+  # sst: valeurs manquantes sur les continents, mais le masque doit etre le meme tous les jours et couvrir les oceans
+  manq=bool(da.isnull().any()) if not c.get('terre_nan') else bool((da.isnull().any('time')!=da.isnull().all('time')).any()) or float(da.isel(time=0).notnull().mean())<0.5
+  if not (da.time.values==jours.values).all() or manq or vmin<c['bornes'][0] or vmax>c['bornes'][1]:
    sys.exit(f'{var} {year}: dates, valeurs manquantes ou bornes suspectes ({vmin}, {vmax})')
   da.attrs={'units':attrs.get('units',''),'long_name':attrs.get('long_name','')}
   ds=da.to_dataset(name=c['nom'])

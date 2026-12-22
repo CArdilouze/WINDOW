@@ -52,3 +52,16 @@ L'étude porte désormais sur deux questions :
 1. **Pourquoi t2m est-elle prévisible à grande échelle sur l'Eurasie en hiver ?** Cible large, sans choix de zone a posteriori. Point de départ : le précurseur eurasien de t2m en semaines 2-3, que les modèles prévoient, et par lequel passe une bonne part de leur skill sur la boîte.
 2. **Pourquoi ce skill disparaît-il au printemps sur la Chine du Nord et la Mongolie, mais pas ailleurs ?** Éléments déjà réunis : fin de l'empreinte AO + anticyclone de Sibérie, persistance excessive des modèles, couplage amont → boîte que les modèles gardent au printemps alors que les obs le perdent.
 - Le « pic » de début mars sur la boîte n'est plus l'objet principal : il n'est significatif que pour rums.
+
+## SST à l'init : aucun lien robuste avec t2m en semaines 3+4 (boîte ou Eurasie), piste écartée côté obs
+- **Données :** ERA5 `sst` 1979-2018, valeur de 00 UTC, dans `DATA/ERA5_daily/sst` (ajoutée à `download_era5_mars.py`, job 31784733 ; NaN sur les continents, masque contrôlé).
+- **Scripts :** `$PERM/TEST_SST/sst_maps.py` (cartes `sst_boite.png`, `sst_Eurasie.png`) et `sst_signif.py`. SST moyennée de J-7 à J-1 (2°), corrélée avec t2m en semaines 3+4 de la boîte et de l'Eurasie (40-70N, 40-150E) ; échantillon poolé années × inits hebdomadaires, plateau (14/01-11/03) et printemps (01/04-06/05) ; 1979-2018, 1996-2013, années indépendantes.
+- **Significativité de champ** (fraction de l'océan où |r| > 2/√N, comparée à des années permutées) : 0 à 1 % de l'océan, rien au-dessus du hasard, sauf Eurasie / plateau / 1979-2018 (1 %, p = 0,04).
+- **Zones :** tout reste sous |r| = 0,25 et change de signe d'un échantillon à l'autre (Niño 3.4, Pacifique Nord, Méditerranée). Seul signal un peu cohérent : **Atlantique nord-ouest (Gulf Stream) → Eurasie pendant le plateau**, r = +0,21 sur 1979-2018, +0,10 sur 1996-2013 et +0,21 sur les années indépendantes. Ça ne fait qu'environ 4 % de variance, trop peu pour expliquer un skill de 0,6.
+- **Conclusion :** les SST à l'init n'ont pas de lien linéaire utile avec t2m en semaines 3+4, ni sur la boîte ni sur l'Eurasie, en hiver comme au printemps. Pas de test côté modèles, faute de signal dans les obs. Limite : ce test est linéaire, sur l'état initial des SST ; il ne dit rien d'un effet de l'évolution des SST pendant la prévision.
+
+## rums : précurseur et profils régionaux
+- Contrôle de l'extraction MARS : corrélation des anomalies 0,9997 avec `DATA/RAW`.
+- **rums n'a presque pas de skill de grande échelle :** sur l'Eurasie, 0,06-0,37 en hiver, puis négatif au printemps ; sur la Sibérie, ≤ 0,34. Son skill est concentré sur la boîte (0,63 début mars) et passe par l'AO et l'anticyclone de Sibérie (session du 21/12).
+- Il prévoit mal le précurseur de semaine 3 (Sibérie occidentale 0,1-0,5, Mongolie 0,2-0,3). Retirer les 3 précurseurs fait baisser son skill début mars (0,65 → 0,21) et en janvier (≈ 0), moins en février.
+- **Pour la question 1 :** la prévisibilité de grande échelle sur l'Eurasie en hiver concerne ecmf et lfpw (ammc à vérifier), pas rums.
