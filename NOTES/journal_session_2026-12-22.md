@@ -123,14 +123,21 @@ L'étude porte désormais sur deux questions :
 - **Le couplage amont (Mongolie) n'est pas un défaut net :** le découpler aide un peu ecmf et rums, mais dégrade lfpw et ammc (chez lfpw, le lien observé reste à 0,37 au printemps).
 - **Ordre de grandeur :** le skill récupéré (ecmf 0,19 → 0,30) reste loin du niveau d'hiver (≈ 0,55). **La chute du printemps vient donc surtout d'une perte de prévisibilité dans la réalité** (la part de la variance de t2m expliquée par la circulation passe de 55 % à 20 %, session du 21/12). La persistance excessive des modèles n'en est qu'une cause secondaire.
 
-## Re-prévisions S2S plus récentes : ce qui existe dans MARS (class=s2, versions 2024)
-| Centre | Années de re-prévision | Membres (cf + pf) | Dates de version |
-|---|---|---|---|
-| ecmf | 2004-2023 (20 ans) | 11 | lundi et jeudi |
-| rums | 1991-2020 (30 ans) | 11 | jeudi |
-| cwao | 2001-2020 | 4 | lundi, jeudi |
-| babj | 2009-2023 | 4 | lundi, jeudi |
-| egrr | 1993-2016 | 7 | tous les jours |
-| lfpw | aucune version postérieure à 2019-07-01 (celle déjà utilisée) | | |
-| ammc, kwbc | rien après 2019 | | |
-| rjtd | versions fixes jusqu'au 2022-09-30 (à vérifier : années, membres) | | |
+## Re-prévisions S2S plus récentes : ce qui existe dans MARS (class=s2)
+- **Correction :** un premier inventaire, limité aux dates de version 2024 et au seul membre de contrôle, avait manqué la nouvelle version de lfpw (signalée par l'utilisateur). Inventaire refait sur les dates de version 2019-2026.
+
+| Centre | Version la plus récente | Années de re-prévision | Membres (cf + pf) | Inits |
+|---|---|---|---|---|
+| **ecmf** | 2025-2026, calculées à la volée | **2005-2024** pour les dates de version 2025 (20 ans) | 11 | lundi et jeudi |
+| **lfpw** | **2025-06-01 (fixe)** | **1999-2024 (26 ans)** | **11** | 1, 9, 17, 25 de chaque mois |
+| rums | 2025-2026, à la volée | 1991-2020 (30 ans) | 11 | jeudi |
+| rjtd | 2026-01-31 (fixe) | 1991-2020 (30 ans) | 14 (13 pf) | 721 dates |
+| rksl | 2025-2026, à la volée | 1993-2022 (30 ans) | 8 | |
+| egrr | 2025-2026, à la volée | 1993-2016 | 7 | |
+| cwao | 2025-2026 | 2001-2020 | 4 | |
+| babj | 2025 | 2008-2024 | 4 | |
+| ammc, kwbc, isac | rien de récent | | | |
+
+- **Cycles ECMWF :** l'IFS 50r1 est opérationnel depuis le 12/05/2026, et ses premières re-prévisions sous-saisonnières correspondent à la date de version du 21/05/2026. Les dates de version de janvier à mai 2025 relèvent donc toutes du cycle précédent (49r1, à confirmer) : c'est un ensemble homogène sur 2005-2024.
+- **Multimodèle récent possible : ecmf + lfpw sur 2005-2024** (20 ans, 11 membres chacun, une seule version chacun). rums, rjtd ou rksl pourraient s'ajouter sur 2005-2020 ou 2005-2022, ce qui réduit la période commune.
+- **Prolongement d'ERA5 à 2019-2024 lancé** (toutes les variables ; `download_era5_mars.sh`, indices de tableau 119-124).
