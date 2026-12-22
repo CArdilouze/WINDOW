@@ -40,3 +40,15 @@
 - **Au printemps, il n'y a pas de précurseur :** r ≈ 0-0,15 en amont à tous les décalages, et en semaines 3+4 la Sibérie occidentale est de signe opposé à la boîte (dipôle, déjà vu sur les cartes z500). Le lien avec l'amont disparaît, en même temps que le skill.
 - **Vitesse :** le signal met environ 1 à 2 semaines pour passer de l'Europe et la Sibérie occidentale à la boîte. C'est bien plus lent que l'advection par le vent (3 à 8 jours) : ça évoque plutôt une anomalie de grande échelle qui dérive lentement vers l'est (onde planétaire, masse d'air arctique qui se forme puis se vide).
 - **Suite :** (1) T850 (extraction ERA5 en cours, job 31769749) pour confirmer avec une variable moins liée à la surface ; (2) côté modèles, il faut t2m prévue en semaines 1-3 sur l'Eurasie (MARS `class=s2`, comme pour msl) : les modèles prévoient-ils le précurseur de Sibérie occidentale en semaines 2-3, et leur skill sur la boîte passe-t-il par là ?
+
+## La cible : le skill d'hiver est de grande échelle, la chute du printemps est propre à la boîte
+- **Scripts :** `$PERM/TEST_CIBLE/cartes_skill.py` (cartes de skill point par point à partir de `t2m_corr_<mod>.nc`, figure `cartes_skill.png`) et `profil_regions.py <modèle>` (ACC de la moyenne régionale de t2m en semaines 3+4, à partir des prévisions journalières extraites de MARS ; ecmf et lfpw pour l'instant).
+- **Point par point,** le skill du plateau forme une large bande sur l'Eurasie des latitudes moyennes, avec un maximum sur le nord de la Chine et la Mongolie (moyenne des 4 modèles : 0,40 dans la boîte, 0,27 sur la Sibérie 50-70N, 60-140E).
+- **En moyenne régionale, une grande cible fait aussi bien que la boîte en hiver :** ecmf début mars, 0,67 sur l'Eurasie (40-70N, 40-150E) contre 0,66 sur la boîte ; lfpw, 0,64 contre 0,62.
+- **Mais elle ne chute pas au printemps :** sur l'Eurasie, le skill remonte à 0,31-0,46 en mai (ecmf), et reste à environ 0,6 tout le printemps (lfpw). Sur la boîte, il tombe à 0,12-0,21 (ecmf). La chute est propre à la boîte et à ses environs (ainsi qu'à l'Asie centrale).
+
+## Reformulation de l'étude (décidée avec l'utilisateur le 22/12/2026)
+L'étude porte désormais sur deux questions :
+1. **Pourquoi t2m est-elle prévisible à grande échelle sur l'Eurasie en hiver ?** Cible large, sans choix de zone a posteriori. Point de départ : le précurseur eurasien de t2m en semaines 2-3, que les modèles prévoient, et par lequel passe une bonne part de leur skill sur la boîte.
+2. **Pourquoi ce skill disparaît-il au printemps sur la Chine du Nord et la Mongolie, mais pas ailleurs ?** Éléments déjà réunis : fin de l'empreinte AO + anticyclone de Sibérie, persistance excessive des modèles, couplage amont → boîte que les modèles gardent au printemps alors que les obs le perdent.
+- Le « pic » de début mars sur la boîte n'est plus l'objet principal : il n'est significatif que pour rums.
