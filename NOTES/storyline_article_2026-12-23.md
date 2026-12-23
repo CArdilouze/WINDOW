@@ -31,6 +31,9 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - **Prévisibilité potentielle (C1) :** sur la boîte, elle ne baisse que de 0,12-0,13 entre hiver et printemps, contre 0,53 (ecmf) et 0,29 (lfpw) pour le skill réel. Au printemps, les trois modèles sont nettement sous leur potentiel (-0,22 à -0,31, significatif).
 - **Solidité : bonne sur le constat. L'interprétation reste ouverte :** skill accessible mais manqué, ou prévisibilité exagérée par les modèles.
 
+- **Mécanisme observé (C3, ERA5) :** en hiver, une Sibérie occidentale chaude réchauffe la boîte par deux voies (circulation +0,29, reste +0,53). Au printemps, elles s'opposent (-0,16 et +0,38), à cause d'un creux en aval. **Solidité : moyenne** (absent en 1980-1990).
+- **Côté modèles (C3) :** les trois ratent ce creux, mais le corriger ne rend pas de skill. L'écart entre potentiel et réel tient surtout à la part de t2m non liée à la circulation, trop variable dans les membres (+34 à +48 %). Piste : la surface.
+
 ### 4. Ailleurs en Eurasie, les modèles divergent au printemps
 - ecmf 0,44, lfpw 0,18, rums 0,26. lfpw a perdu ce skill en changeant de version (0,61 → 0,21 sur les mêmes années), rums en a gagné (-0,13 → 0,29).
 - **Solidité : le constat est net, la cause est inconnue.** À garder en discussion.
@@ -44,6 +47,7 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - « Le lien disparaît au printemps » : il s'affaiblit fortement.
 - « Skill maximal en hiver » : non démontré. Sur 1996-2013, l'hiver ne dépasse pas nettement les autres saisons sur l'Eurasie.
 - « La chute vient d'une perte de prévisibilité réelle » : non confirmé (C1).
+- « Les modèles perdent leur skill parce qu'ils ratent le creux de printemps » : non, le corriger ne change rien (C3).
 
 ## Questions ouvertes
 

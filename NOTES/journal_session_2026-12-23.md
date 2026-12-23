@@ -185,3 +185,23 @@ Critères de l'utilisateur : éditeur non américain si possible, bon compromis 
 - **t2m de la boîte reste liée à la circulation au printemps** (53 % contre 63 %). Le « 55 % → 20 % » du 21/12 ne valait que pour l'AO et l'anticyclone de Sibérie : c'est le *type* de circulation qui change.
 - **Limites :** liens statistiques. Le résidu est compatible avec l'advection d'air dans les basses couches, sans la démontrer. Saison de printemps définie par la date du précurseur (16/04-04/06).
 - **Suite :** voir si les modèles prévoient ce régime de printemps (crête en Sibérie, creux sur la boîte). Il faut z500 des versions 2025, non extrait.
+
+## C3 (3) : les modèles au printemps. Un creux manquant commun, mais qui n'explique pas la perte de skill
+- **Données :** z500 des versions 2025, membres individuels, 00 UTC, `/hpcperm/tow/S2S_MEMBRES/z500_*` (scripts `s2s_z500_membres*.py`, `$PERM/TEST_ADVECTION`). Contrôle à l'init contre ERA5 : r des anomalies ≥ 0,99. lfpw n'a pas l'échéance 0 dans MARS (jours J+1 à J+31).
+- **Scripts :** `$PERM/TEST_C3/circ_mod.py` (`cm_0..2.txt`), `circ_verif.py` (`cv_0..2.txt`). t2m de la boîte en semaines 3+4 = part z500 (opérateur appris sur ERA5, identique pour obs et membres) + résidu. SO = Sibérie occidentale à J+12..18.
+
+| Printemps | ecmf | lfpw | rums |
+|---|---|---|---|
+| SO → z500 de la boîte, obs / membres | -0,31 / 0,00 | -0,24 / +0,03 | -0,24 / -0,01 |
+| SO → part z500, obs / membres | -0,27 / +0,02 | -0,23 / +0,03 | -0,20 / -0,01 |
+| SO → résidu, obs / membres | 0,29 / 0,27 | 0,31 / 0,30 | 0,37 / 0,47 |
+| Skill part z500, réel / potentiel | 0,04 / 0,13 | 0,05 / 0,20 | 0,11 / 0,26 |
+| Skill résidu, réel / potentiel | 0,27 / 0,47 | 0,18 / 0,55 | 0,26 / 0,56 |
+| Variance du résidu, membres / obs (hiver) | 1,44 (0,95) | 1,34 (1,08) | 1,48 (1,12) |
+
+- **Défaut commun :** aucun des trois modèles ne met de creux sur la boîte après une Sibérie chaude, alors qu'en hiver ils reproduisent bien les liens. Écart significatif pour les trois.
+- **Solidité moyenne :** sur ERA5 1980-2024, le lien SO → z500 de la boîte vaut -0,17 [-0,28 -0,06], et aucun des 33 membres n'est aussi négatif. Mais il n'apparaît pas en 1980-1990 (+0,06) et se renforce ensuite (-0,15 puis -0,30).
+- **Ce défaut n'explique pas la perte de skill :** corriger le couplage dans les prévisions ne rend rien (ecmf 0,10 → 0,09 ; lfpw 0,19 → 0,18 ; rums 0,20 → 0,20). Le lien est trop faible (r² ≈ 0,03).
+- **Où est l'écart entre potentiel et réel ?** La part z500 a peu de skill et un potentiel faible. Le plus gros écart vient souvent du **résidu**, hors circulation : au printemps, les membres le font varier de 34 à 48 % de trop et le croient bien plus prévisible qu'il ne l'est (significatif pour lfpw et rums, limite pour ecmf). En hiver, sa variance est à peu près juste.
+- **Piste suivante :** la surface (fonte de la neige pendant la prévision, humidité du sol, flux), et non plus la circulation. Une prévisibilité de surface exagérée appuierait la lecture « modèles trop confiants ». Non démontré.
+- **Limite :** le résidu dépend d'un opérateur linéaire appris sur ERA5 ; une partie peut venir d'une relation z500-t2m différente dans les modèles.
