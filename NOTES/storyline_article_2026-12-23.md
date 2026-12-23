@@ -7,6 +7,12 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 
 **Titre possible :** *Wintertime subseasonal predictability of Eurasian temperature and its springtime loss over northern China and Mongolia*
 
+**Question centrale (validée le 23/12) :** d'où vient la prévisibilité hivernale de t2m en Asie du Nord-Est en semaines 3+4, et pourquoi les modèles restent-ils trop confiants quand elle disparaît au printemps ?
+
+- **« Asie du Nord-Est » = la boîte** (35-58°N, 105-146°E), à définir à la première mention ; éviter « Asie de l'Est ».
+- **Mécanisme physique visé : l'hiver.** Candidat : transport vers l'est, dans les basses couches, de l'anomalie de Sibérie occidentale. À tester par un bilan de température à 850 hPa (voir C5).
+- **Printemps :** le dernier test de cause (neige prévue) est négatif. La cause reste ouverte ; les pistes écartées (AO, ENSO, neige initiale et prévue, creux de circulation) vont en supplément.
+
 ## Ce qui change par rapport au brouillon (`Contexte_scientifique.txt`)
 - **Le pic de début mars n'est plus le sujet.** Il n'était significatif que pour l'ancienne version de rums, et la version 2025 ne le confirme pas. Il reste utile en introduction : Materia et al. signalaient ce skill, on montre qu'il fait partie d'un plateau de janvier à mi-mars.
 - **Plus de causalité de Liang-Kleeman.** L'introduction et le paragraphe sur les métriques sont à réécrire.
@@ -32,7 +38,7 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - **Solidité : bonne sur le constat. L'interprétation reste ouverte :** skill accessible mais manqué, ou prévisibilité exagérée par les modèles.
 
 - **Mécanisme observé (C3, ERA5) :** en hiver, une Sibérie occidentale chaude réchauffe la boîte par deux voies (circulation +0,29, reste +0,53). Au printemps, elles s'opposent (-0,16 et +0,38), à cause d'un creux en aval. **Solidité : moyenne** (absent en 1980-1990).
-- **Côté modèles (C3) :** les trois ratent ce creux, mais le corriger ne rend pas de skill. L'écart entre potentiel et réel tient surtout à la part de t2m non liée à la circulation, trop variable dans les membres (+34 à +48 %). Piste : la surface.
+- **Côté modèles (C3) :** les trois ratent ce creux, mais le corriger ne rend pas de skill. L'écart entre potentiel et réel tient surtout à la part de t2m non liée à la circulation, un peu trop variable dans les membres (+21 à +31 %, limite du significatif). La neige prévue ne l'explique pas : lien neige-t2m réaliste chez ecmf et lfpw, erreurs de fonte de sens opposés, neige de rums non fiable.
 
 ### 4. Ailleurs en Eurasie, les modèles divergent au printemps
 - ecmf 0,44, lfpw 0,18, rums 0,26. lfpw a perdu ce skill en changeant de version (0,61 → 0,21 sur les mêmes années), rums en a gagné (-0,13 → 0,29).
@@ -58,6 +64,8 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 | **C2. FAIT (23/12).** Le rôle du précurseur est-il autre chose que de la persistance de grande échelle ? *Oui dans les obs pour la boîte en hiver ; non pour l'Eurasie ni pour le skill des modèles.* | Il touche la cible (J+18 / J+19) et, pour l'Eurasie, il est dedans. | Cible Eurasie sans la Sibérie occidentale ; laisser un écart de quelques jours ; comparer au retrait d'une zone témoin de même taille. |
 | **C3. Pourquoi le lien amont → Chine du Nord s'affaiblit-il au printemps, et que ratent les modèles sur cette région ?** | Sans mécanisme, l'article reste descriptif. Un élément suffit. | ERA5 : advection de t2m (vent moyen, gradient) par saison ; fonte de la neige et rayonnement comme facteurs locaux. |
 | **C4. Harmoniser les analyses finales.** | Trois périodes et des jeux de modèles différents coexistent. | Tout refaire sur les versions 2025 et choisir la place d'ammc (ancienne version seulement). |
+
+- **C5. Mécanisme d'hiver :** l'advection explique-t-elle l'arrivée de l'anomalie sur la boîte ? Bilan de température à 850 hPa dans ERA5 (vent moyen × gradient d'anomalie, vent anormal × gradient moyen, résidu), hiver contre printemps, stabilité par période ; puis les modèles.
 
 ### Utiles, non bloquantes
 - **Skill sur toute l'année** (demande de l'utilisateur) : premier calcul fait sur les anciennes versions. Pour les versions 2025, extraire juin à décembre. Devient critique si l'article affirme un maximum d'hiver.

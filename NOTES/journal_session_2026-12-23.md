@@ -205,3 +205,31 @@ Critères de l'utilisateur : éditeur non américain si possible, bon compromis 
 - **Où est l'écart entre potentiel et réel ?** La part z500 a peu de skill et un potentiel faible. Le plus gros écart vient souvent du **résidu**, hors circulation : au printemps, les membres le font varier de 34 à 48 % de trop et le croient bien plus prévisible qu'il ne l'est (significatif pour lfpw et rums, limite pour ecmf). En hiver, sa variance est à peu près juste.
 - **Piste suivante :** la surface (fonte de la neige pendant la prévision, humidité du sol, flux), et non plus la circulation. Une prévisibilité de surface exagérée appuierait la lecture « modèles trop confiants ». Non démontré.
 - **Limite :** le résidu dépend d'un opérateur linéaire appris sur ERA5 ; une partie peut venir d'une relation z500-t2m différente dans les modèles.
+
+### Correction sur l'excès de variance
+Avec un opérateur z500 → t2m propre à chaque monde (`var_carte.py`, `vc_*.txt`), l'excès de variance du résidu au printemps tombe de +44/+34/+48 % à **+31 % [+1 +79] (ecmf), +21 % [-4 +54] (lfpw), +23 % [-2 +58] (rums)** : même signe, à la limite du significatif. Il n'est pas au même endroit : 50-59N pour ecmf, 53-59N pour rums, sud de 44N pour lfpw.
+
+## C3 (4) : neige prévue, dernier test de cause pour le printemps. Négatif
+- **Données :** SWE (param 228141) des versions 2025, 11 membres, `/hpcperm/tow/S2S_MEMBRES/sd_*` (`s2s_sd_membres.py`). Scripts `$PERM/TEST_C3/neige_controle.py` (`nctl_*.txt`, `neige_controle_MM.png`) et `neige_mod.py` (`nm_*.txt`, seuil 5 : `nm5_*.txt`).
+- **Pièges :**
+  - Glaciers : neige irréaliste (lfpw jusqu'à 750 000 kg/m2, rums 10 000, ecmf environ 8 600), surtout Arctique et Himalaya. Points > 600 kg/m2 masqués ; un seul dans la boîte (ecmf).
+  - lfpw : à cause de ces valeurs, le GRIB code la neige par pas de 16 kg/m2. On utilise donc la couverture au seuil de 8 kg/m2, pour tous les modèles et ERA5.
+- **Qualité au jour 1, mars, contre ERA5 2005-2020 (boîte / Sibérie occidentale) :** r des années ecmf 0,88 / 0,92 ; lfpw 0,99 / 0,99 ; **rums 0,40 / 0,02**. Quantité sur la boîte : 129 %, 29 %, 51 %. **rums n'est pas utilisable pour conclure sur la neige.**
+- **Fonte, inits du 1er avril (3 avril pour rums), couverture en semaines 3+4, modèle / ERA5 :** ecmf 29 / 15 %, lfpw 13 / 17 %, rums 14 / 17 %. ecmf trop tard, les autres trop tôt : pas d'erreur commune. (CDR 22-24 %, mais définition différente : plus de 50 % de la maille.)
+
+| Printemps, boîte | ecmf | lfpw | rums |
+|---|---|---|---|
+| Neige J+12..18 → t2m sem. 3+4, membres / CDR | -0,30 / -0,28 | -0,34 / -0,23 | **-0,37 / -0,13** |
+| Neige et t2m simultanées, membres / CDR | -0,53 / -0,44 | -0,47 / -0,43 | **-0,61 / -0,26** |
+| Variance t2m membres/obs, mailles sans neige | 1,33 | 1,10 | 1,05 |
+| idem, limite de la neige | 1,38 | 0,99 | 1,54 |
+
+- **Lien neige-t2m :** réaliste chez ecmf et lfpw, trop fort chez rums seulement (écart significatif, en gras).
+- **L'excès de variance ne suit pas la neige** chez ecmf (aussi fort sans neige) ni chez lfpw. Il la suit chez rums, dont la neige est mauvaise.
+- **Verdict :** pas d'explication commune par la neige. Conformément à ce qui était convenu, on arrête de chercher la cause de la chute de printemps ; elle reste ouverte. Non testés : humidité du sol, flux.
+- **À garder :** la couverture de neige de la boîte en semaines 3+4 est bien prévue (contre CDR, hiver / printemps : ecmf 0,65 / 0,77 ; lfpw 0,44 / 0,46 ; rums 0,40 / 0,42).
+- **Seuil de neige :** à 5 kg/m2 au lieu de 8, les liens neige-t2m bougent de 0,03 au plus (ecmf et rums, printemps) ; conclusions inchangées. Non testable pour lfpw.
+- **Pour l'article :** cause de la chute de printemps laissée ouverte, avec ce qui ne l'explique pas (AO, ENSO, neige initiale et prévue, creux de circulation) et ce qui n'est pas testé (humidité du sol, flux). Le mécanisme physique se cherche désormais sur l'hiver (C5).
+
+## C5 : bilan de température à 850 hPa (en cours)
+ERA5 u, v, w, t à 850 et t à 700/925, moyennes journalières, 1,5°, janvier-juin 1979-2024 : `$PERM/TEST_C5/era5_850.py` → `/hpcperm/tow/ERA5_850/`.
