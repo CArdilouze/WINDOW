@@ -3,17 +3,22 @@
 Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (moyenne régionale, tendance retirée), versions récentes sauf mention contraire.
 
 ## Message principal
-En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans trois systèmes S2S récents. Ce skill prolonge une anomalie eurasienne de grande échelle, déjà prévue en semaines 2-3 et en partie favorisée par l'état initial. En hiver, dans les observations, l'anomalie de Sibérie occidentale précède celle de la Chine du Nord / Mongolie. Au printemps, ce lien s'affaiblit fortement, et le skill y chute bien plus que la prévisibilité estimée par les modèles eux-mêmes. *(Révisé après C1 et C2.)*
+1. En hiver, t2m est prévisible à 3-4 semaines en Eurasie, et jusqu'en Asie du Nord-Est, dans trois systèmes S2S récents.
+2. En Asie du Nord-Est, une partie de ce skill vient de l'ouest : le vent moyen d'hiver y transporte l'anomalie de température de Sibérie occidentale, déjà prévue en semaines 2-3. Les trois modèles reproduisent ce transport.
+3. Au printemps, ce transport disparaît presque, et la Sibérie prévue ne renseigne plus sur l'Asie du Nord-Est, même quand elle est encore bien prévue.
 
-**Titre possible :** *Wintertime subseasonal predictability of Eurasian temperature and its springtime loss over northern China and Mongolia*
+*(Révisé le 23/12 après C5 et la comparaison des continents.)*
+
+**Titre possible :** *Winter westerly transport of Siberian temperature anomalies as a source of subseasonal predictability in Northeast Asia* (à discuter)
 
 **Question centrale (validée le 23/12, révisée le même jour) :** qu'est-ce qui rend t2m prévisible en semaines 3+4 en hiver en Eurasie, et en particulier en Asie du Nord-Est ?
 
-- **Le printemps est l'état de référence**, pas une anomalie à expliquer : le skill de la boîte y est celui des autres régions d'Eurasie de même taille. Valable pour l'Eurasie seulement : en Amérique du Nord, trois des quatre anciennes versions ont plus de skill au printemps qu'en hiver (à confirmer en versions 2025). La confiance excessive des modèles au printemps devient un résultat secondaire.
+- **Le printemps est l'état de référence**, pas une anomalie à expliquer : le skill de la boîte y est celui des autres régions d'Eurasie de même taille. Valable pour l'Eurasie seulement : en versions 2025, l'Amérique du Nord garde son skill au printemps, alors que l'Europe perd le sien. La confiance excessive des modèles au printemps devient un résultat secondaire.
 - **Ne pas écrire** que l'Asie du Nord-Est est exceptionnelle en hiver (un peu au-dessus de la médiane, non significatif), ni que la limite de prévisibilité est atteinte au printemps.
 
 - **« Asie du Nord-Est » = la boîte** (35-58°N, 105-146°E), à définir à la première mention ; éviter « Asie de l'Est ».
-- **Mécanisme physique visé : l'hiver.** Candidat : transport vers l'est, dans les basses couches, de l'anomalie de Sibérie occidentale. À tester par un bilan de température à 850 hPa (voir C5).
+- **Mécanisme physique d'hiver (C5, fait) :** transport par le vent moyen, dans les basses couches, de l'anomalie de Sibérie occidentale. Vu dans ERA5 et dans les trois modèles.
+- **Eurasie contre autres continents :** en hiver, elle ne se distingue pas de l'Europe en versions récentes. Ne pas présenter l'Eurasie comme la zone la plus prévisible.
 - **Printemps :** le dernier test de cause (neige prévue) est négatif. La cause reste ouverte ; les pistes écartées (AO, ENSO, neige initiale et prévue, creux de circulation) vont en supplément.
 
 ## Ce qui change par rapport au brouillon (`Contexte_scientifique.txt`)
@@ -34,6 +39,9 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - **Stratosphère :** n'agit que sur l'Eurasie, inits 15/03-15/04. **Solidité : bonne dans les obs**, limite côté modèles.
 - **Écartés :** ENSO, MJO, SST et neige locale à l'init ; neige de Russie occidentale (artefact d'échantillon probable).
 
+- **Mécanisme (C5) :** en hiver, l'advection par le vent moyen apporte +0,41 K/j [0,36 0,46] à la boîte par écart-type de l'anomalie sibérienne (ERA5, stable sur trois sous-périodes), contre +0,04 au printemps. Modèles : 0,32 à 0,34 en hiver, 0,06 à 0,10 au printemps. **Solidité : forte** (diagnostic, pas preuve de causalité ; bilan fermé en partie seulement).
+- **Lien avec le skill :** Sibérie prévue / boîte observée, hiver contre printemps : 0,35 / 0,05 (ecmf), 0,40 / 0,08 (lfpw), 0,40 / 0,00 (rums), écarts significatifs. **Solidité : forte.** Une partie du skill seulement : sans elle, il reste 0,46, 0,24 et 0,11 (non significatif) en hiver.
+
 ### 3. La chute de printemps sur la boîte
 - Skill au printemps : ecmf 0,03, lfpw 0,18. Chute significative pour ces deux modèles et leur moyenne, pas pour rums (0,35 → 0,22).
 - Dans les obs (1980-2024), le lien Sibérie occidentale → boîte passe de 0,55 à 0,14 [0,02 0,25], et la part de variance de t2m liée à l'AO et à l'anticyclone de Sibérie de 55 % à 20 %. ecmf prévoit pourtant encore bien la Sibérie occidentale (0,58).
@@ -52,7 +60,8 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - « Persistance excessive démontrée » ou « sur-couplage des modèles » : la comparaison moyenne d'ensemble / obs ne le prouve pas.
 - « Driver » ou « cause » pour le précurseur : on a des liens statistiques.
 
-- « Le skill passe par le précurseur sibérien » : pas d'apport propre dans les modèles (C2).
+- « Tout le skill vient de Sibérie » : une partie seulement (C5). La Sibérie n'ajoute rien à l'anomalie de la boîte déjà prévue en semaines 2-3 (C2).
+- « L'Eurasie est le continent le plus prévisible en hiver » : non confirmé en versions récentes.
 - « Le lien disparaît au printemps » : il s'affaiblit fortement.
 - « Skill maximal en hiver » : non démontré. Sur 1996-2013, l'hiver ne dépasse pas nettement les autres saisons sur l'Eurasie.
 - « La chute vient d'une perte de prévisibilité réelle » : non confirmé (C1).
@@ -68,7 +77,7 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 | **C3. Pourquoi le lien amont → Chine du Nord s'affaiblit-il au printemps, et que ratent les modèles sur cette région ?** | Sans mécanisme, l'article reste descriptif. Un élément suffit. | ERA5 : advection de t2m (vent moyen, gradient) par saison ; fonte de la neige et rayonnement comme facteurs locaux. |
 | **C4. Harmoniser les analyses finales.** | Trois périodes et des jeux de modèles différents coexistent. | Tout refaire sur les versions 2025 et choisir la place d'ammc (ancienne version seulement). |
 
-- **C5. Mécanisme d'hiver :** l'advection explique-t-elle l'arrivée de l'anomalie sur la boîte ? Bilan de température à 850 hPa dans ERA5 (vent moyen × gradient d'anomalie, vent anormal × gradient moyen, résidu), hiver contre printemps, stabilité par période ; puis les modèles.
+- **C5. FAIT (23/12). Mécanisme d'hiver :** *oui, dans ERA5 et dans les trois modèles.* Question : l'advection explique-t-elle l'arrivée de l'anomalie sur la boîte ? Bilan de température à 850 hPa dans ERA5 (vent moyen × gradient d'anomalie, vent anormal × gradient moyen, résidu), hiver contre printemps, stabilité par période ; puis les modèles.
 
 ### Utiles, non bloquantes
 - **Skill sur toute l'année** (demande de l'utilisateur) : premier calcul fait sur les anciennes versions. Pour les versions 2025, extraire juin à décembre. Devient critique si l'article affirme un maximum d'hiver.
@@ -83,13 +92,14 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 - Sur-couplage des modèles : traité au passage si les membres sont réextraits pour C1.
 - Autres modèles récents (rjtd, rksl).
 
-## Figures proposées
-1. Cartes de skill point par point, hiver et printemps, avec la boîte et le domaine eurasien (à refaire sur les versions 2025).
-2. Profil de skill de janvier à mai, boîte et Eurasie, par modèle et ecmf + lfpw, avec IC.
-3. Cartes décalées de t2m (ERA5), hiver contre printemps : le précurseur, puis sa rupture.
-4. Skill avec et sans le précurseur et le mode initial.
-5. Mode initial AO+ / Eurasie chaude, et z50 pour la transition.
-6. Mécanisme de la rupture de printemps (selon C3).
+## Figures proposées (révisées après C5)
+1. Cartes de skill, hiver et printemps, versions 2025, avec la boîte et la Sibérie occidentale.
+2. Profil de skill de janvier à mai, Eurasie et boîte, par modèle, avec IC.
+3. ERA5 : trajet de l'anomalie (longitude × décalage), hiver contre printemps, avec le vent moyen à 850 hPa.
+4. Bilan de température sur la boîte : ERA5 et trois modèles, hiver et printemps.
+5. Sibérie prévue / boîte observée, hiver contre printemps, et skill selon la force de l'anomalie sibérienne prévue.
 
-## Ordre conseillé
-C1 et C2 sont faits. Ensuite C3, puis C4 et les figures. Périodes : complète par modèle, contrôle sur 2005-2020.
+Supplément : mode initial AO+ / Eurasie chaude, persistance, prévisibilité potentielle, neige, creux de printemps, comparaison des continents, contrôle 2005-2020, tendance non retirée.
+
+## Reste à faire
+Plus de nouvelle analyse exploratoire. C4 : tout harmoniser sur les versions 2025, placer ammc (proposition : supplément), ranger les scripts dans `SCRIPTS/`, faire les 5 figures. Puis rédiger. Périodes : complète par modèle, contrôle sur 2005-2020.

@@ -264,3 +264,45 @@ Avec un opérateur z500 → t2m propre à chaque monde (`var_carte.py`, `vc_*.tx
 - **Pourquoi ? Échange des vents (J-3..J+10, K/j) :** T' et vent d'hiver +0,33 ; T' d'hiver avec vent de printemps +0,12 ; T' de printemps avec vent d'hiver +0,05 ; T' et vent de printemps +0,03. Les deux changent : le vent moyen (de 4,7 / -3,6 m/s au 1er février à 3,3 / -0,4 au 1er mai, u / v : fin du flux de nord-ouest de la mousson d'hiver) et surtout la forme de l'anomalie, qui n'atteint plus la boîte.
 - **Limites :** le bilan ne se ferme qu'en partie au jour le jour (r = 0,83 hiver, 0,81 printemps ; pente 0,63 et 0,62), à cause des moyennes journalières, de la grille et des processus non mesurés (turbulence, rayonnement). Sur la composite d'hiver J-3..J+3, le résidu est petit (-0,07 contre +0,41). Régression : diagnostic, pas preuve de causalité. L'essentiel du transport se fait en 10 jours environ ; en semaines 3+4, il reste surtout la persistance de ce qui est arrivé.
 - **Suite :** même bilan dans les modèles (u, v, t à 850 des versions 2025).
+
+## C5 (suite) : le même transport dans les modèles
+- **Données :** u, v, t à 850 hPa (00 UTC), 11 membres, versions 2025, dans `/hpcperm/tow/S2S_MEMBRES/uvt850_*`. Script `$PERM/TEST_C5/bilan_mod.py` (`bm_<modèle>_<saison>.txt`). ERA5 aux mêmes inits et mêmes années (moyennes journalières, contre 00 UTC pour les modèles).
+- **Méthode :** comme pour ERA5, par membre ; indice = t2m de Sibérie occidentale (SO) prévue à J+12..J+18, J0 = J+15 d'échéance. Régressions par écart-type de SO.
+
+| Modèle / ERA5 | ecmf | lfpw | rums |
+|---|---|---|---|
+| Hiver, advection par le vent moyen, J-3..J+3 (K/j) | 0,32 / 0,36 | 0,34 / 0,41 | **0,32 / 0,45** |
+| Hiver, T' de la boîte, J+4..J+10 (K) | 1,10 / 1,22 | 1,26 / 1,33 | 1,18 / 1,36 |
+| Printemps, advection, J-3..J+3 (K/j) | 0,06 / 0,07 | 0,08 / 0,07 | 0,10 / 0,07 |
+| Printemps, T' de la boîte, J+4..J+10 (K) | 0,16 / -0,01 | 0,36 / 0,05 | 0,32 / 0,07 |
+
+- **Les trois modèles reproduisent le transport d'hiver et sa quasi-disparition au printemps.** Seul écart significatif sur l'advection : rums en hiver, trop faible (en gras).
+- **Au printemps, à J+11..J+16,** les modèles gardent sur la boîte une anomalie de même signe que la Sibérie, absente d'ERA5 (écart significatif, ecmf et rums).
+
+## Le lien Sibérie → boîte dans les prévisions (t2m, moyenne d'ensemble)
+Script `$PERM/TEST_C5/lien.py` (`lien_0..5.txt`). Hiver / printemps.
+
+| Corrélation | ecmf | lfpw | rums |
+|---|---|---|---|
+| Sibérie prévue / observée, J+12..J+18 | 0,64 / 0,60 | 0,54 / 0,34 | 0,50 / 0,32 |
+| **Sibérie prévue (J+12..J+18) / boîte observée (J+19..J+31)** | **0,35 / 0,05** | **0,40 / 0,08** | **0,40 / 0,00** |
+| Écart hiver - printemps, IC 95 % | [0,06 0,53] | [0,08 0,52] | [0,21 0,59] |
+| Boîte prévue sans la part liée à la Sibérie / boîte observée | 0,46 / 0,09 | 0,24 / 0,17 | 0,11 / 0,23 |
+
+- **La Sibérie prévue renseigne sur la boîte observée en hiver, pas au printemps,** dans les trois modèles, écart significatif. Même résultat sur 2005-2020. Au printemps la Sibérie reste prévue (surtout par ecmf) : c'est le lien vers la boîte qui manque.
+- **Ce n'est pas tout le skill :** sans la part sibérienne, il reste 0,46 (ecmf) et 0,24 (lfpw) en hiver ; rien de significatif pour rums. Compatible avec C2 : la Sibérie n'ajoute rien une fois l'anomalie de la boîte en semaines 2-3 retirée.
+- **Prévisible à l'avance :** en hiver, l'ACC de la boîte est plus élevé quand l'anomalie sibérienne prévue est forte (moitié forte / faible : ecmf 0,68 / 0,44 [0,02 0,52] ; lfpw 0,57 / 0,25 [0,06 0,57] ; rums 0,46 / 0,18 [0,06 0,53]). Pas au printemps. Attention : un signal prévu plus fort augmente en partie l'ACC mécaniquement, et le contrôle avec une autre région n'est pas fait.
+
+## Eurasie, Europe, Amérique du Nord
+Scripts `$PERM/TEST_C3/regions.py` (anciennes versions, 1996-2013, `rg_*.txt`) et `regions25.py` (versions 2025, `r25_*.txt`). ACC de la moyenne régionale, terres seules ; hiver / printemps.
+
+| Versions 2025 | ecmf | lfpw | rums |
+|---|---|---|---|
+| Eurasie | 0,56 / 0,41 | 0,50 / 0,21 | 0,40 / 0,29 |
+| Europe | 0,51 / -0,03 | 0,47 / -0,05 | 0,40 / -0,01 |
+| Amérique du Nord | 0,45 / 0,49 | 0,29 / 0,26 | 0,17 / 0,28 |
+| Boîte, maille médiane, hiver (Eurasie) | 0,46 (0,36) | 0,37 (0,32) | 0,29 (0,26) |
+
+- **Hiver : l'Eurasie ne se distingue pas de l'Europe** (aucun écart significatif). Elle devance l'Amérique du Nord de justesse chez rums seulement ([0,00 0,45]), plus sur 2005-2020. L'avance vue dans les anciennes versions n'est pas confirmée.
+- **Boîte :** plus haute maille médiane dans les trois modèles, mais écarts presque tous non significatifs.
+- **Printemps :** l'Europe perd tout son skill, l'Amérique du Nord garde le sien. « Le printemps est l'état normal » vaut pour l'Eurasie, pas pour tout l'hémisphère.
