@@ -51,6 +51,8 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 - **Mécanisme observé (C3, ERA5) :** en hiver, une Sibérie occidentale chaude réchauffe la boîte par deux voies (circulation +0,29, reste +0,53). Au printemps, elles s'opposent (-0,16 et +0,38), à cause d'un creux en aval. **Solidité : moyenne** (absent en 1980-1990).
 - **Côté modèles (C3) :** les trois ratent ce creux, mais le corriger ne rend pas de skill. L'écart entre potentiel et réel tient surtout à la part de t2m non liée à la circulation, un peu trop variable dans les membres (+21 à +31 %, limite du significatif). La neige prévue ne l'explique pas : lien neige-t2m réaliste chez ecmf et lfpw, erreurs de fonte de sens opposés, neige de rums non fiable.
 
+- **Dans le texte des résultats (décidé le 23/12) :** un court paragraphe sur la prévisibilité potentielle, après le lien Sibérie → boîte. Au printemps, les modèles gardent le lien Sibérie prévue / boîte prévue (0,30 ecmf, 0,38 lfpw, 0,49 rums), absent avec la boîte observée (0,05 ; 0,08 ; 0,00). Formulation : « Au printemps, la prévisibilité potentielle dépasse nettement le skill réel dans les trois modèles, ce qui suggère un excès de confiance. » Ne pas écrire que la prévisibilité réelle est surestimée : elle peut aussi exister et être manquée par les modèles.
+
 ### 4. Ailleurs en Eurasie, les modèles divergent au printemps
 - ecmf 0,44, lfpw 0,18, rums 0,26. lfpw a perdu ce skill en changeant de version (0,61 → 0,21 sur les mêmes années), rums en a gagné (-0,13 → 0,29).
 - **Solidité : le constat est net, la cause est inconnue.** À garder en discussion.
@@ -94,12 +96,12 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 
 ## Figures proposées (révisées après C5)
 1. Cartes de skill, hiver et printemps, versions 2025, avec la boîte et la Sibérie occidentale.
-2. Profil de skill de janvier à mai, Eurasie et boîte, par modèle, avec IC.
+2. Profil de skill de janvier à mai, Eurasie et boîte, par modèle, avec IC ; prévisibilité potentielle en pointillés (les courbes s'écartent au printemps sur la boîte).
 3. ERA5 : trajet de l'anomalie (longitude × décalage), hiver contre printemps, avec le vent moyen à 850 hPa.
 4. Bilan de température sur la boîte : ERA5 et trois modèles, hiver et printemps.
 5. Sibérie prévue / boîte observée, hiver contre printemps, et skill selon la force de l'anomalie sibérienne prévue.
 
-Supplément : mode initial AO+ / Eurasie chaude, persistance, prévisibilité potentielle, neige, creux de printemps, comparaison des continents, contrôle 2005-2020, tendance non retirée.
+Supplément : mode initial AO+ / Eurasie chaude, persistance, prévisibilité potentielle (méthode et valeurs détaillées), neige, creux de printemps, comparaison des continents, contrôle 2005-2020, tendance non retirée.
 
 ## Reste à faire
 Plus de nouvelle analyse exploratoire. C4 : tout harmoniser sur les versions 2025, placer ammc (proposition : supplément), ranger les scripts dans `SCRIPTS/`, faire les 5 figures. Puis rédiger. Périodes : complète par modèle, contrôle sur 2005-2020.
