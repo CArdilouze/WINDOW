@@ -53,6 +53,8 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 
 - **Dans le texte des résultats (décidé le 23/12) :** un court paragraphe sur la prévisibilité potentielle, après le lien Sibérie → boîte. Au printemps, les modèles gardent le lien Sibérie prévue / boîte prévue (0,30 ecmf, 0,38 lfpw, 0,49 rums), absent avec la boîte observée (0,05 ; 0,08 ; 0,00). Formulation : « Au printemps, la prévisibilité potentielle dépasse nettement le skill réel dans les trois modèles, ce qui suggère un excès de confiance. » Ne pas écrire que la prévisibilité réelle est surestimée : elle peut aussi exister et être manquée par les modèles.
 
+- **Nuance (figure 2) :** pour lfpw et rums, le skill réel sur la boîte est sous le potentiel en hiver aussi, sauf ponctuellement début mars pour lfpw. L'écart n'apparaît au printemps que pour ecmf. Écrire qu'il existe au printemps dans les trois modèles, pas qu'il est propre au printemps.
+
 ### 4. Ailleurs en Eurasie, les modèles divergent au printemps
 - ecmf 0,44, lfpw 0,18, rums 0,26. lfpw a perdu ce skill en changeant de version (0,61 → 0,21 sur les mêmes années), rums en a gagné (-0,13 → 0,29).
 - **Solidité : le constat est net, la cause est inconnue.** À garder en discussion.

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Etape 1 : series regionales et champ t2m 3 deg. Usage : sbatch preparer.sh
+#SBATCH --job-name=prep_art
+#SBATCH --qos=nf
+#SBATCH --array=0-4
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=48G
+#SBATCH --time=01:00:00
+#SBATCH --output=/home/tow/WINDOW/DATA/ARTICLE/RESULTATS/prep_%a.log
+C=("series_regionales.py era5" "series_regionales.py ecmf_v2025" "series_regionales.py lfpw_v2025" "series_regionales.py rums_v2025" "champs_3deg.py t2m")
+/perm/tow/conda/window/bin/python -W ignore /home/tow/WINDOW/SCRIPTS/ARTICLE/ANALYSE/${C[$SLURM_ARRAY_TASK_ID]}
