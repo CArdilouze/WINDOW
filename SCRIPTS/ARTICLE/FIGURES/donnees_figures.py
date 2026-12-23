@@ -1,45 +1,154 @@
-# Donnees des figures 1, 2, 3 et 5 -> DATA/ARTICLE/fig{1,2,3,5}.npz (la figure 4 se lit dans RESULTATS/bilan_*.txt). Usage: donnees_figures.py <1|2|3|5>
-import sys,numpy as np,xarray as xr,pandas as pd
-A_='/home/tow/WINDOW/DATA/ARTICLE/'; rng=np.random.default_rng(0); MOD=('ecmf','lfpw','rums'); SAI={'hiver':('0110','0310'),'printemps':('0401','0520')}; NB=2000; o={}; fig=sys.argv[1]
-def an(x,A): x=x-x.mean(0); u=A-A.mean(); return x-np.tensordot(u,np.tensordot(u,x,(0,0))/(u@u),0).reshape(x.shape)
-ic=lambda b:np.nanpercentile(b,[2.5,97.5],0)
-if fig=='1':   # ACC par maille (blocs de 3 deg), moyenne d'ensemble
-    z=np.load(A_+'t2m_3deg.npz'); T=pd.DatetimeIndex(z['t']); kl=(z['lat']>=21)&(z['lat']<=79); ko=z['lon']<=180; la,lo=z['lat'][kl],z['lon'][ko]; F=z['F'][:,kl][:,:,ko]; o.update(lat=la,lon=lo)
-    L=xr.open_dataset(A_+'lsm.grib',engine='cfgrib',backend_kwargs={'indexpath':''}).lsm; o['terre']=L.sortby('latitude').interp(latitude=la,longitude=lo,method='nearest').values>.5
-    for m in MOD:
-        P=xr.open_dataset(f'{A_}s2s_t2m_{m}_v2025.nc').t2m.sel(day=slice(20,32)).mean('day').sortby('init').interp(lat=la,lon=lo).transpose('init','lat','lon').load(); t=pd.DatetimeIndex(P.init.values); A=np.unique(t.year); md=t[t.year==A[1]].strftime('%m%d').to_numpy(); i0=T.get_indexer(t); assert (i0>=0).all()
-        f=lambda v:an(np.stack([v[t.year==y] for y in A]).astype('f8'),A); p,q=f(P.values),f(np.stack([F[i+19:i+32].mean(0) for i in i0]))
-        for s,(a,b) in SAI.items():
-            w=(md>=a)&(md<=b); x,y=p[:,w],q[:,w]; S=np.stack([x*y,x*x,y*y],-1).sum(1); r=lambda S:S[...,0]/np.sqrt(S[...,1]*S[...,2]); B=np.stack([r(S[i].sum(0)) for i in rng.integers(0,len(A),(1000,len(A)))]); o[f'{m}_{s}']=r(S.sum(0)); o[f'{m}_{s}_ic']=ic(B)
-if fig in '25':
-    E=xr.open_dataset(A_+'era5_reg.nc').load(); Et=pd.DatetimeIndex(E.time.values).normalize()
-    for m in MOD:
-        M=xr.open_dataset(f'{A_}mem_{m}.nc').load(); t=pd.DatetimeIndex(M.init.values); A=np.unique(t.year); ny=len(A); md=t[t.year==A[1]].strftime('%m%d').to_numpy(); j=Et.get_indexer(t); assert (j>=0).all(); ix=rng.integers(0,ny,(NB,ny)); g=lambda v:an(np.stack([v[t.year==y] for y in A]),A)
-        ob=lambda k,a,b:g(np.array([E[k].values[i+a:i+b+1].mean() for i in j])); pr=lambda k,a,b:g(M[k].sel(day=slice(a+1,b+1)).mean('day').values)
-        def r(x,y,i=None): s=np.stack([x*y,x*x,y*y],-1).reshape(ny,-1,3).sum(1); s=s.sum(0) if i is None else s[i].sum(1); return s[...,0]/np.sqrt(s[...,1]*s[...,2])
-        if fig=='2':   # meme definition que previsibilite_potentielle.py : moyenne de 10 membres contre ERA5 (reel) ou contre le membre retire (potentiel), fenetres glissantes de 3 inits
-            o[f'{m}_md']=md[1:-1].astype('U4')
-            for k in ('Eurasie','boite'):
-                O,P=ob(k,19,31),pr(k,19,31); R=[]
-                for c in range(1,len(md)-1):
-                    w=slice(c-1,c+2); x=O[:,w]; p=P[:,w]; x=x/x.std(0); p=p/np.sqrt((p**2).mean((0,2)))[None,:,None]; l=(p.sum(2,keepdims=True)-p)/10; x=np.repeat(x[...,None],11,2); R.append([r(l,x),*ic(r(l,x,ix)),r(l,p),*ic(r(l,p,ix))])
-                o[f'{m}_{k}']=np.array(R)
-        else:
-            sp,bp,so,bo=pr('SibOcc',12,18).mean(2),pr('boite',19,31).mean(2),ob('SibOcc',12,18),ob('boite',19,31)
-            for s,(a,b) in SAI.items():
-                w=(md>=a)&(md<=b); x=[v[:,w] for v in (sp,bp,so,bo)]; o[f'{m}_{s}_liens']=np.array([[r(u,v),*ic(r(u,v,ix))] for u,v in ((x[2],x[3]),(x[0],x[1]),(x[0],x[3]))])
-                f=(abs(x[0])>np.median(abs(x[0]),0)).astype(float); c=lambda f:r(x[1]*f,x[3]*f); d=lambda f:r(x[1]*f,x[3]*f,ix); o[f'{m}_{s}_force']=np.array([[c(f),*ic(d(f))],[c(1-f),*ic(d(1-f))],[c(f)-c(1-f),*ic(d(f)-d(1-f))]])
-                print(m,s,o[f'{m}_{s}_liens'].round(2).tolist(),o[f'{m}_{s}_force'].round(2).tolist())
-if fig=='3':   # T' 850 hPa regresse sur la Siberie occidentale (methode de bilan_era5.py)
-    YR=np.arange(1979,2025); ny=len(YR); V={k:[] for k in ('t850','u','v')}
-    for y in YR:
-        with xr.open_dataset(f'/hpcperm/tow/ERA5_850/bilan850_{y}.nc') as d:
-            d=d[list(V)].sel(lat=slice(72,31),lon=slice(40,162)).load(); t=pd.DatetimeIndex(d.time.values); k=~((t.month==2)&(t.day==29)); la,lo=d.lat.values,d.lon.values
-            for n in V: V[n].append(d[n].values[k])
-    V={n:np.stack(x) for n,x in V.items()}; nd=V['u'].shape[1]; cal=pd.date_range('2001-01-01',periods=nd); K=np.ones(31); nk=np.convolve(np.ones(nd),K,'same'); cl={n:np.apply_along_axis(lambda q:np.convolve(q,K,'same'),0,x.mean(0))/nk[:,None,None] for n,x in V.items()}; T=V['t850']-cl['t850'].astype('f4')
-    z=xr.open_dataset(A_+'orog.grib',engine='cfgrib',backend_kwargs={'indexpath':''}).z.sel(latitude=la,longitude=lo).values/9.81; W=((la[:,None]>=40)&(la[:,None]<=60)&(z<1300))*np.cos(np.deg2rad(la))[:,None]; n=W.sum(0); H=(T*W).sum(2)/np.where(n>0,n,np.nan)
-    E=xr.open_dataset(A_+'era5_reg.nc').load(); x=E.SibOcc.to_series(); x.index=pd.DatetimeIndex(E.time.values).normalize(); so=an(np.stack([x[(x.index.year==y)&~((x.index.month==2)&(x.index.day==29))].values[:nd] for y in YR]),YR); H=an(H,YR); mm=cal.strftime('%m%d'); ix=rng.integers(0,ny,(NB,ny)); LG=np.arange(-10,21); o.update(lat=la,lon=lo,lag=LG,z=z)
-    for s,(a,b) in {'hiver':('0125','0325'),'printemps':('0416','0604')}.items():
-        C=np.where((mm>=a)&(mm<=b))[0][::4]; I=np.stack([so[:,c-3:c+4].mean(1) for c in C],1); I/=I.std(); D=(I**2).sum(1); N=sum(I[:,q][:,None,None]*H[:,c-10:c+21] for q,c in enumerate(C)); bt=np.stack([N[i].sum(0)/D[i].sum() for i in ix]); o[s+'_H']=N.sum(0)/D.sum(); o[s+'_Hic']=ic(bt)
-        o[s+'_T']=np.stack([sum((I[:,q][:,None,None]*an(T[:,c+l0:c+l1+1].mean(1),YR)).sum(0) for q,c in enumerate(C))/D.sum() for l0,l1 in ((-3,3),(4,10))]); o[s+'_u'],o[s+'_v']=(np.mean([cl[n][c-3:c+11].mean(0) for c in C],0) for n in 'uv')
-np.savez(f'{A_}fig{fig}.npz',**o); print('fig',fig,'ok')
+"""Data for figures 1, 2, 3 and 5 (figure 4 reads the text results of the budget scripts).
+
+Usage: donnees_figures.py <1|2|3|5>
+Output: DATA/ARTICLE/fig<N>.npz
+"""
+import sys
+
+import numpy as np
+import pandas as pd
+import xarray as xr
+
+sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
+from article_tools import DATA, INDEX_SEASONS, MAX_OROGRAPHY, MODELS, SEASONS, anomalies, by_year, ci95, corr_from_sums, corr_sums, era5_region_by_day, in_box, in_season, load_era5_850, load_era5_regions, load_land_mask, load_orography, mmdd, pooled_corr, smooth_climatology
+
+N_BOOT = 2000
+rng = np.random.default_rng(0)
+
+
+def skill_maps():
+    """Figure 1: correlation of the ensemble mean with ERA5 on 3 degree grid cells."""
+    z = np.load(DATA + 't2m_3deg.npz')
+    dates = pd.DatetimeIndex(z['t'])
+    keep_lat, keep_lon = (z['lat'] >= 21) & (z['lat'] <= 79), z['lon'] <= 180
+    lat, lon, era5 = z['lat'][keep_lat], z['lon'][keep_lon], z['F'][:, keep_lat][:, :, keep_lon]
+    land = load_land_mask().sortby('latitude').interp(latitude=lat, longitude=lon, method='nearest').values > .5
+    out = dict(lat=lat, lon=lon, terre=land)
+    for model in MODELS:
+        t2m = xr.open_dataset(f'{DATA}s2s_t2m_{model}_v2025.nc').t2m.sel(day=slice(20, 32)).mean('day').sortby('init')
+        t2m = t2m.interp(lat=lat, lon=lon).transpose('init', 'lat', 'lon').load()
+        starts = pd.DatetimeIndex(t2m.init.values)
+        years = np.unique(starts.year)
+        md = mmdd(starts[starts.year == years[1]])
+        rows = dates.get_indexer(starts)
+        assert (rows >= 0).all()
+        observed = np.stack([era5[i + 19:i + 32].mean(0) for i in rows])
+        p, o = (anomalies(by_year(x, starts, years).astype('f8'), years) for x in (t2m.values, observed))
+        for season, limits in SEASONS.items():
+            inits = in_season(md, limits)
+            sums = corr_sums(p[:, inits], o[:, inits]).sum(1)
+            samples = rng.integers(0, len(years), (1000, len(years)))
+            boot = np.stack([corr_from_sums(sums[s].sum(0)) for s in samples])
+            out[f'{model}_{season}'] = corr_from_sums(sums.sum(0))
+            out[f'{model}_{season}_ic'] = ci95(boot)
+    return out
+
+
+def load_regional(model):
+    """Functions giving regional anomalies (year, init[, member]) for ERA5 and the members."""
+    era5, era5_dates = load_era5_regions()
+    members = xr.open_dataset(f'{DATA}mem_{model}.nc').load()
+    starts = pd.DatetimeIndex(members.init.values)
+    years = np.unique(starts.year)
+    rows = era5_dates.get_indexer(starts)
+    assert (rows >= 0).all()
+    prepare = lambda x: anomalies(by_year(x, starts, years), years)
+    observed = lambda region, d0, d1: prepare(np.array([era5[region].values[i + d0:i + d1 + 1].mean() for i in rows]))
+    forecast = lambda region, d0, d1: prepare(members[region].sel(day=slice(d0 + 1, d1 + 1)).mean('day').values)
+    samples = rng.integers(0, len(years), (N_BOOT, len(years)))
+    return observed, forecast, mmdd(starts[starts.year == years[1]]), samples
+
+
+def with_ci(x, y, samples):
+    """Correlation and its 95 % confidence interval."""
+    return [pooled_corr(x, y), *ci95(pooled_corr(x, y, samples))]
+
+
+def skill_and_potential():
+    """Figure 2: actual skill and potential predictability, sliding windows of 3 start dates.
+
+    Same definitions as previsibilite_potentielle.py: mean of 10 members against ERA5
+    (actual) or against the withheld member (potential).
+    """
+    out = {}
+    for model in MODELS:
+        observed, forecast, md, samples = load_regional(model)
+        out[f'{model}_md'] = md[1:-1].astype('U4')
+        for region in ('Eurasie', 'boite'):
+            obs, fc = observed(region, 19, 31), forecast(region, 19, 31)
+            n_members, profile = fc.shape[2], []
+            for centre in range(1, len(md) - 1):
+                window = slice(centre - 1, centre + 2)
+                o, p = obs[:, window], fc[:, window]
+                o, p = o / o.std(0), p / np.sqrt((p ** 2).mean((0, 2)))[None, :, None]
+                others = (p.sum(2, keepdims=True) - p) / (n_members - 1)
+                o = np.repeat(o[..., None], n_members, 2)
+                profile.append(with_ci(others, o, samples) + with_ci(others, p, samples))
+            out[f'{model}_{region}'] = np.array(profile)
+    return out
+
+
+def siberian_anomaly():
+    """Figure 3: ERA5 850 hPa temperature regressed on western Siberia (as in bilan_era5.py)."""
+    years = np.arange(1979, 2025)
+    lags = np.arange(-10, 21)
+    fields, lat, lon = load_era5_850(('t850', 'u', 'v'), years)
+    n_days = fields['u'].shape[1]
+    clim = {n: smooth_climatology(x.mean(0)) for n, x in fields.items()}
+    T_an = fields['t850'] - clim['t850']
+    height = load_orography(lat, lon)
+
+    # Mean over 40-60N at each longitude, low points only
+    weights = (in_box(lat, lon, (40, 60, -999, 999)) & (height < MAX_OROGRAPHY)) * np.cos(np.deg2rad(lat))[:, None]
+    total = weights.sum(0)
+    band = anomalies((T_an * weights).sum(2) / np.where(total > 0, total, np.nan), years)
+
+    siberia = era5_region_by_day('SibOcc', years, n_days)
+    calendar = pd.date_range('2001-01-01', periods=n_days).strftime('%m%d')
+    samples = rng.integers(0, len(years), (N_BOOT, len(years)))
+    out = dict(lat=lat, lon=lon, lag=lags, z=height)
+    for season, (first, last) in INDEX_SEASONS.items():
+        centres = np.where((calendar >= first) & (calendar <= last))[0][::4]
+        index = np.stack([siberia[:, c - 3:c + 4].mean(1) for c in centres], 1)
+        index /= index.std()
+        den = (index ** 2).sum(1)
+
+        # Longitude-lag section
+        num = sum(index[:, k][:, None, None] * band[:, c - 10:c + 21] for k, c in enumerate(centres))
+        boot = np.stack([num[s].sum(0) / den[s].sum() for s in samples])
+        out[season + '_H'], out[season + '_Hic'] = num.sum(0) / den.sum(), ci95(boot)
+
+        # Maps for two lag windows, and mean wind
+        out[season + '_T'] = np.stack([
+            sum((index[:, k][:, None, None] * anomalies(T_an[:, c + l0:c + l1 + 1].mean(1), years)).sum(0)
+                for k, c in enumerate(centres)) / den.sum() for l0, l1 in ((-3, 3), (4, 10))])
+        for n in 'uv':
+            out[f'{season}_{n}'] = np.mean([clim[n][c - 3:c + 11].mean(0) for c in centres], 0)
+    return out
+
+
+def siberian_link():
+    """Figure 5: Siberia - Northeast Asia links, and skill by strength of the Siberian anomaly."""
+    out = {}
+    for model in MODELS:
+        observed, forecast, md, samples = load_regional(model)
+        series = (forecast('SibOcc', 12, 18).mean(2), forecast('boite', 19, 31).mean(2),
+                  observed('SibOcc', 12, 18), observed('boite', 19, 31))
+        for season, limits in SEASONS.items():
+            sib_fc, box_fc, sib_obs, box_obs = (x[:, in_season(md, limits)] for x in series)
+            links = ((sib_obs, box_obs), (sib_fc, box_fc), (sib_fc, box_obs))
+            out[f'{model}_{season}_liens'] = np.array([with_ci(x, y, samples) for x, y in links])
+
+            # Strong: above the median magnitude of each start date (0/1 factor)
+            strong = (abs(sib_fc) > np.median(abs(sib_fc), 0)).astype(float)
+            skill = lambda f, s=None: pooled_corr(box_fc * f, box_obs * f, s)
+            table = [[skill(f), *ci95(skill(f, samples))] for f in (strong, 1 - strong)]
+            table.append([skill(strong) - skill(1 - strong), *ci95(skill(strong, samples) - skill(1 - strong, samples))])
+            out[f'{model}_{season}_force'] = np.array(table)
+    return out
+
+
+FIGURES = {'1': skill_maps, '2': skill_and_potential, '3': siberian_anomaly, '5': siberian_link}
+number = sys.argv[1]
+np.savez(f'{DATA}fig{number}.npz', **FIGURES[number]())
+print('fig', number, 'ok')

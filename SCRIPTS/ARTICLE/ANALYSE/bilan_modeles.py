@@ -1,76 +1,218 @@
-# C5 modeles : transport de T' a 850 hPa vers la boite dans les re-previsions v2025 (11 membres) contre ERA5 (memes inits, memes annees, meme methode). Usage: bilan_modeles.py <modele> <hiver|printemps>
-# Indice : t2m Siberie occidentale J+12..J+18 (centre J+15), decalage = echeance - 15. Regression poolee membres x annees x inits ; IC : bootstrap des annees. Pas de w : adv. par le vent moyen, par le vent anormal, non lineaire, tendance.
-import sys,glob,numpy as np,xarray as xr,pandas as pd
-from scipy.ndimage import uniform_filter1d as uf
-mod,sai=sys.argv[1:3]; rng=np.random.default_rng(0); H='/hpcperm/tow/S2S_MEMBRES/'; d0,d1={'hiver':('0110','0310'),'printemps':('0401','0520')}[sai]
-def lire(p,**k):
-    o=[]
-    for g in sorted(glob.glob(f'{H}{p}_{mod}_v2025_*.nc')):
-        with xr.open_dataset(g) as d:
-            md=pd.DatetimeIndex(d.init.values).strftime('%m%d'); w=(md>=d0)&(md<=d1)
-            if w.any(): o.append(d.isel(init=np.where(w)[0]).sel(**k).load())
-    return xr.concat(o,'init').sortby('init')
-D=lire('uvt850',lat=slice(72,31),lon=slice(40,162),day=slice(2,32)).transpose('init','number','day','lat','lon'); la,lo=D.lat.values.astype('f8'),D.lon.values.astype('f8'); t=pd.DatetimeIndex(D.init.values)
-P=lire('t2m',day=slice(2,32)); assert (P.init.values==D.init.values).all() and (P.number.values==D.number.values).all(); P=P.t2m.transpose('init','number','day','lat','lon')
-rg=lambda a,b,c,d:(lambda x:x.weighted(np.cos(np.deg2rad(x.lat))).mean(('lat','lon')).values.astype('f8'))(P.sel(lat=P.lat[(P.lat>=a)&(P.lat<=b)],lon=P.lon[(P.lon>=c)&(P.lon<=d)]))
-YR=np.unique(t.year); ny=len(YR); MD=np.unique(t.strftime('%m%d')); ni=len(MD); nm=D.sizes['number']; assert len(t)==ny*ni; od=np.array([[np.where((t.year==y)&(t.strftime('%m%d')==m))[0][0] for m in MD] for y in YR])
-a=6.371e6; dx=(a*np.cos(np.deg2rad(la))[:,None]*np.deg2rad(1.5)).astype('f4'); dy=np.float32(a*np.deg2rad(1.5)); J=np.float32(86400.); gx=lambda T:np.gradient(T,axis=-1)/dx; gy=lambda T:-np.gradient(T,axis=-2)/dy
-z=xr.open_dataset('/home/tow/WINDOW/DATA/ARTICLE/orog.grib',engine='cfgrib',backend_kwargs={'indexpath':''}).z.sel(latitude=la,longitude=lo).values/9.81
-nn=~np.isnan(D.t.values).any((0,1,2)); vo=np.ones_like(nn)
-for i in (-1,0,1):
-    for j in (-1,0,1): vo&=np.roll(nn,(i,j),(0,1))
-bas=(z<1300)&vo; mk=lambda p,q,r,s:(lambda m:m/m.sum())(((la[:,None]>=p)&(la[:,None]<=q)&(lo>=r)&(lo<=s)&bas)*np.cos(np.deg2rad(la))[:,None])
-B=mk(35,58,105,146); BB=(la[:,None]>=35)&(la[:,None]<=58)&(lo>=105)&(lo<=146); LN={f'{l}E':mk(40,60,l,l+15) for l in range(60,150,15)}
-u=YR-YR.mean()
-def an(x): x=x-x.mean((0,2),keepdims=True); return x-u.reshape((-1,)+(1,)*(x.ndim-1))*np.tensordot(u,x.mean(2),(0,0))[None,:,None]/(u@u)   # an,init,membre,...
-mo=lambda X,k:np.where(k>0,X,0).reshape(X.shape[:-2]+(-1,))@k.ravel()
-def termes(T,U,V,Tb,Ub,Vb):   # ... temps,lat,lon -> series
-    Ta,ua,va=T-Tb,U-Ub,V-Vb; o={"T'":mo(Ta,B),'adv moy zonale':mo(-Ub*gx(Ta)*J,B),'adv moy merid.':mo(-Vb*gy(Ta)*J,B),'vent anormal':mo(-(ua*gx(Tb)+va*gy(Tb))*J,B),'non lineaire':mo(-(ua*gx(Ta)+va*gy(Ta))*J,B)}
-    for n,k in LN.items(): o['L'+n]=mo(Ta,k)
-    return o
-# modele
-M={}; VM=[]; CM={}
-for i in range(ni):
-    X=[D[v].values[od[:,i]] for v in 'tuv']; C=[uf(x.mean((0,1)),7,axis=0,mode='nearest') for x in X]; CM[i]=C; VM.append([(mo(C[1],B)).mean(),(mo(C[2],B)).mean(),1e6*mo(gx(C[0]),B).mean(),1e6*mo(gy(C[0]),B).mean()])
-    for n,s in termes(*X,*C).items(): M.setdefault(n,[]).append(s)
-M={n:np.stack(x,1) for n,x in M.items()}
-so=rg(50,65,60,100)[od]; bo=rg(35,58,105,146)[od]
-# ERA5
-EV={}; TE=[]
-for y in YR:
-    with xr.open_dataset(f'/hpcperm/tow/ERA5_850/bilan850_{y}.nc') as d:
-        d=d[['t850','u','v']].sel(lat=slice(72,31),lon=slice(40,162)).load(); TE.append(pd.DatetimeIndex(d.time.values)); assert np.allclose(d.lat,la) and np.allclose(d.lon,lo)
-        for n in d: EV.setdefault(n,[]).append(d[n].values)
-cal=TE[0][~((TE[0].month==2)&(TE[0].day==29))].strftime('%m%d').to_numpy(); nd=len(cal); K=np.ones(31); nk=np.convolve(np.ones(nd),K,'same')
-CE={n:np.apply_along_axis(lambda q:np.convolve(q,K,'same'),0,np.mean([x[tt.strftime('%m%d')!='0229'] for x,tt in zip(X,TE)],0))/nk[:,None,None] for n,X in EV.items()}; CE={n:x.astype('f4') for n,x in CE.items()}
-R=xr.open_dataset('/home/tow/WINDOW/DATA/ARTICLE/era5_reg.nc').load(); Rt=pd.DatetimeIndex(R.time.values).normalize(); E={}; VE=[]; CEI={}
-for i,m in enumerate(MD):
-    ii=[]; Xs={n:[] for n in EV}
-    for j,y in enumerate(YR):
-        p=TE[j].get_loc(pd.Timestamp(f'{y}-{m[:2]}-{m[2:]}')); s=slice(p+1,p+32); c=[np.where(cal==('0228' if q=='0229' else q))[0][0] for q in TE[j][s].strftime('%m%d')]; ii.append(c)
-        for n in EV: Xs[n].append(EV[n][j][s])
-    ii=np.array(ii); X=[np.stack(Xs[n]) for n in ('t850','u','v')]; C=[CE[n][ii] for n in ('t850','u','v')]; CEI[i]=[c.mean(0) for c in C]
-    VE.append([mo(C[1],B).mean(),mo(C[2],B).mean(),1e6*mo(gx(C[0]),B).mean(),1e6*mo(gy(C[0]),B).mean()])
-    for n,s in termes(*X,*C).items(): E.setdefault(n,[]).append(s[:,None])
-E={n:np.stack(x,1) for n,x in E.items()}
-ser=lambda n:np.stack([np.stack([R[n].values[(q:=Rt.get_loc(pd.Timestamp(f'{y}-{m[:2]}-{m[2:]}')))+1:q+32] for m in MD]) for y in YR])[:,:,None].astype('f8')
-soE,boE=ser('SibOcc'),ser('boite')
-LG=np.arange(1,32)-15; F=[(-3,3),(4,10),(11,16),(-3,10)]; ix=rng.integers(0,ny,(2000,ny)); q=lambda x:'[%+.2f %+.2f]'%tuple(np.percentile(x,[2.5,97.5]))
-def prep(S,so,bo):
-    S={n:an(x) for n,x in S.items()}; S['t2m boite']=an(bo); S['adv vent moyen']=S['adv moy zonale']+S['adv moy merid.']; d=np.full_like(S["T'"],np.nan); d[...,1:-1]=(S["T'"][...,2:]-S["T'"][...,:-2])/2; S['tendance']=d; I=an(so)[...,11:18].mean(-1); sd=I.std(); return S,I/sd,sd
-M,IM,sm=prep(M,so,bo); E,IE,se=prep(E,soE,boE)
-def reg(S,I,n): return np.einsum('aim,aiml->al',I,S[n]),(I**2).sum((1,2))
-print(f'== {mod} {sai} {YR[0]}-{YR[-1]} n={ny} inits={ni} membres={nm} ; mailles de la boite gardees {100*(B>0).sum()/BB.sum():.0f} % ; ecart-type indice SO modele {sm:.2f} ERA5 {se:.2f} K')
-for n in ("T'",'t2m boite','tendance','adv vent moyen','adv moy zonale','adv moy merid.','vent anormal','non lineaire'):
-    Nm,Dm=reg(M,IM,n); Ne,De=reg(E,IE,n); s=f'  {n:15s}'
-    for a_,b_ in F:
-        k=(LG>=a_)&(LG<=b_); x,y=Nm[:,k].mean(1),Ne[:,k].mean(1); bx,by=x[ix].sum(1)/Dm[ix].sum(1),y[ix].sum(1)/De[ix].sum(1); s+=f' | {a_:+d}..{b_:+d} mod {x.sum()/Dm.sum():+.2f} {q(bx)} era {y.sum()/De.sum():+.2f} {q(by)} ecart {q(bx-by)}'
-    print(s)
-for n in LN:
-    f=lambda S,I:(lambda r:r[0].sum(0)/r[1].sum())(reg(S,I,'L'+n)); x,y=f(M,IM),f(E,IE); print(f"  T' 40-60N {n:5s} mod "+' '.join(f'J{L:+d} {x[LG==L][0]:+.2f}' for L in (-5,-2,0,2,5,10,15))+' || era '+' '.join(f'{y[LG==L][0]:+.2f}' for L in (-5,-2,0,2,5,10,15)))
-print('  vent moyen u,v (m/s), gradT zonal, merid. (K/1000 km) boite : mod '+' '.join(f'{x:+.1f}' for x in np.mean(VM,0))+' || era '+' '.join(f'{x:+.1f}' for x in np.mean(VE,0)))
-# prevision : moyenne d'ensemble et fenetre d'opportunite selon |SO prevu|
-p,o=an(bo)[...,18:31].mean((2,3)),an(boE)[...,18:31].mean((2,3)); sp=an(so)[...,11:18].mean((2,3)); soo=an(soE)[...,11:18].mean((2,3)); r=lambda w,j=slice(None):(p[j]*o[j]*w[j]).sum()/np.sqrt((p[j]**2*w[j]).sum()*(o[j]**2*w[j]).sum())
-print(f'  ACC boite sem. 3+4 {r(np.ones_like(p)):+.2f} {q([r(np.ones_like(p),j) for j in ix])} ; ACC SO J+12-18 {np.corrcoef(sp.ravel(),soo.ravel())[0,1]:+.2f} ; r(SO prevu, boite prevue) {np.corrcoef(sp.ravel(),p.ravel())[0,1]:+.2f} ; r(SO prevu, boite observee) {np.corrcoef(sp.ravel(),o.ravel())[0,1]:+.2f} ; r(SO obs, boite obs) {np.corrcoef(soo.ravel(),o.ravel())[0,1]:+.2f}')
-for nom,x in (('|SO prevu|',abs(sp)),('|SO observe|',abs(soo))):
-    g=(x>np.median(x,0)).astype(float); f=1-g; print(f'  {nom} fort : ACC {r(g):+.2f} faible {r(f):+.2f} ecart {q([r(g,j)-r(f,j) for j in ix])}')
+"""850 hPa temperature advection over Northeast Asia in the re-forecasts, against ERA5.
+
+Same method as bilan_era5.py, applied to each member, with ERA5 at the same start dates and
+years. The index is the 2 m temperature of western Siberia at days 12-18 after the start
+(centre: +15 days), so lag = days after start - 15. Regressions pool members, years and
+start dates. Without vertical velocity, only the horizontal terms and the tendency are given.
+
+Usage: bilan_modeles.py <model> <hiver|printemps>
+"""
+import glob
+import sys
+
+import numpy as np
+import pandas as pd
+import xarray as xr
+from scipy.ndimage import uniform_filter1d
+
+sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
+from article_tools import ERA5_850, MAX_OROGRAPHY, MEMBERS, NE_ASIA, SEASONS, SECONDS_PER_DAY, W_SIBERIA, Gradient, box_weights, fmt_ci, in_box, in_season, load_era5_regions, load_orography, mmdd, pooled_corr, region_mean, smooth_climatology
+
+model, season = sys.argv[1:3]
+rng = np.random.default_rng(0)
+DOMAIN = dict(lat=slice(72, 31), lon=slice(40, 162))
+LAGS = np.arange(1, 32) - 15                    # days 1-31 after the start
+WINDOWS = ((-3, 3), (4, 10), (11, 16), (-3, 10))
+INDEX_DAYS = slice(11, 18)                      # +12 to +18 in arrays starting at +1
+TARGET_DAYS = slice(18, 31)                     # +19 to +31
+
+
+# --- Forecast data -----------------------------------------------------------
+def load_members(prefix, **selection):
+    parts = []
+    for path in sorted(glob.glob(f'{MEMBERS}{prefix}_{model}_v2025_*.nc')):
+        with xr.open_dataset(path) as ds:
+            keep = in_season(mmdd(ds.init.values), SEASONS[season])
+            if keep.any():
+                parts.append(ds.isel(init=np.where(keep)[0]).sel(day=slice(2, 32), **selection).load())
+    return xr.concat(parts, 'init').sortby('init').transpose('init', 'number', 'day', 'lat', 'lon')
+
+
+uvt = load_members('uvt850', **DOMAIN)
+t2m = load_members('t2m').t2m
+assert (t2m.init.values == uvt.init.values).all() and (t2m.number.values == uvt.number.values).all()
+lat, lon = uvt.lat.values.astype('f8'), uvt.lon.values.astype('f8')
+starts = pd.DatetimeIndex(uvt.init.values)
+years, start_md = np.unique(starts.year), np.unique(mmdd(starts))
+n_years, n_starts = len(years), len(start_md)
+assert len(starts) == n_years * n_starts
+# Position of each (year, start date) along the init dimension
+position = np.array([[np.where((starts.year == y) & (mmdd(starts) == m))[0][0] for m in start_md] for y in years])
+
+# --- Weights: low points where the model and its neighbours have data --------
+has_data = ~np.isnan(uvt.t.values).any((0, 1, 2))
+valid = np.ones_like(has_data)
+for i in (-1, 0, 1):
+    for j in (-1, 0, 1):
+        valid &= np.roll(has_data, (i, j), (0, 1))
+valid &= load_orography(lat, lon) < MAX_OROGRAPHY
+box = box_weights(lat, lon, NE_ASIA, valid)
+bands = {f'{w}E': box_weights(lat, lon, (40, 60, w, w + 15), valid) for w in range(60, 150, 15)}
+grad = Gradient(lat)
+
+
+def weighted_mean(field, weights):
+    """Mean over the last two dimensions, ignoring points of zero weight (possibly missing)."""
+    filled = np.where(weights > 0, field, 0)
+    return filled.reshape(field.shape[:-2] + (-1,)) @ weights.ravel()
+
+
+def budget_terms(T, u, v, T_clim, u_clim, v_clim):
+    """Box means of each term (K per day), and T' in the longitude bands."""
+    T_an, u_an, v_an = T - T_clim, u - u_clim, v - v_clim
+    advection = lambda a, dx, b, dy: weighted_mean(-(a * dx + b * dy) * np.float32(SECONDS_PER_DAY), box)
+    Tx, Ty, zero = grad.x(T_an), grad.y(T_an), np.float32(0)
+    out = {"T'": weighted_mean(T_an, box),
+           'adv moy zonale': advection(u_clim, Tx, zero, zero),
+           'adv moy merid.': advection(zero, zero, v_clim, Ty),
+           'vent anormal': advection(u_an, grad.x(T_clim), v_an, grad.y(T_clim)),
+           'non lineaire': advection(u_an, Tx, v_an, Ty)}
+    for name, w in bands.items():
+        out['L' + name] = weighted_mean(T_an, w)
+    return out
+
+
+def mean_state(T_clim, u_clim, v_clim):
+    """Mean wind (m/s) and temperature gradient (K per 1000 km) over the box."""
+    return [weighted_mean(u_clim, box).mean(), weighted_mean(v_clim, box).mean(),
+            1e6 * weighted_mean(grad.x(T_clim), box).mean(), 1e6 * weighted_mean(grad.y(T_clim), box).mean()]
+
+
+# --- Model terms (year, start date, member, day) -----------------------------
+model_terms, model_state = {}, []
+for i in range(n_starts):
+    T, u, v = (uvt[n].values[position[:, i]] for n in 'tuv')            # (year, member, day, lat, lon)
+    # Climatology by start date and lead time, over years and members, smoothed over 7 days
+    clim = [uniform_filter1d(x.mean((0, 1)), 7, axis=0, mode='nearest') for x in (T, u, v)]
+    model_state.append(mean_state(*clim))
+    for name, x in budget_terms(T, u, v, *clim).items():
+        model_terms.setdefault(name, []).append(x)
+model_terms = {n: np.stack(x, 1) for n, x in model_terms.items()}
+regional = lambda region: region_mean(t2m, region).values.astype('f8')[position]
+model_siberia, model_box = regional(W_SIBERIA), regional(NE_ASIA)
+
+# --- ERA5 terms at the same dates (year, start date, 1, day) -----------------
+era5_fields, era5_times = {n: [] for n in ('t850', 'u', 'v')}, []
+for y in years:
+    with xr.open_dataset(f'{ERA5_850}bilan850_{y}.nc') as ds:
+        ds = ds[list(era5_fields)].sel(**DOMAIN).load()
+    assert np.allclose(ds.lat, lat) and np.allclose(ds.lon, lon)
+    era5_times.append(pd.DatetimeIndex(ds.time.values))
+    for n in era5_fields:
+        era5_fields[n].append(ds[n].values)
+no_leap_day = [mmdd(t) != '0229' for t in era5_times]
+calendar = mmdd(era5_times[0])[no_leap_day[0]]
+era5_clim = {n: smooth_climatology(np.mean([a[k] for a, k in zip(x, no_leap_day)], 0)) for n, x in era5_fields.items()}
+
+era5_terms, era5_state = {}, []
+for m in start_md:
+    values, clim_days = {n: [] for n in era5_fields}, []
+    for j, y in enumerate(years):
+        first = era5_times[j].get_loc(pd.Timestamp(f'{y}-{m[:2]}-{m[2:]}'))
+        days = slice(first + 1, first + 32)
+        # 29 February uses the climatology of 28 February
+        clim_days.append([np.where(calendar == ('0228' if d == '0229' else d))[0][0] for d in mmdd(era5_times[j][days])])
+        for n in era5_fields:
+            values[n].append(era5_fields[n][j][days])
+    clim_days = np.array(clim_days)
+    clim = [era5_clim[n][clim_days] for n in era5_fields]
+    era5_state.append(mean_state(*clim))
+    for name, x in budget_terms(*(np.stack(values[n]) for n in era5_fields), *clim).items():
+        era5_terms.setdefault(name, []).append(x[:, None])
+era5_terms = {n: np.stack(x, 1) for n, x in era5_terms.items()}
+
+era5, era5_dates = load_era5_regions()
+
+
+def era5_region(name):
+    rows = lambda y, m: era5_dates.get_loc(pd.Timestamp(f'{y}-{m[:2]}-{m[2:]}'))
+    return np.stack([np.stack([era5[name].values[rows(y, m) + 1:rows(y, m) + 32] for m in start_md])
+                     for y in years])[:, :, None].astype('f8')
+
+
+era5_siberia, era5_box = era5_region('SibOcc'), era5_region('boite')
+
+
+# --- Regressions -------------------------------------------------------------
+def member_anomalies(x):
+    """Remove the mean over years and members, and the linear trend of the ensemble mean."""
+    x = x - x.mean((0, 2), keepdims=True)
+    t = years - years.mean()
+    slope = np.tensordot(t, x.mean(2), (0, 0))[None, :, None] / (t @ t)
+    return x - t.reshape((-1,) + (1,) * (x.ndim - 1)) * slope
+
+
+def prepare(terms, siberia, ne_asia):
+    """Anomalies of all terms, standardised index (year, start date, member) and its s.d."""
+    terms = {n: member_anomalies(x) for n, x in terms.items()}
+    terms['t2m boite'] = member_anomalies(ne_asia)
+    terms['adv vent moyen'] = terms['adv moy zonale'] + terms['adv moy merid.']
+    T = terms["T'"]
+    terms['tendance'] = np.full_like(T, np.nan)
+    terms['tendance'][..., 1:-1] = (T[..., 2:] - T[..., :-2]) / 2
+    index = member_anomalies(siberia)[..., INDEX_DAYS].mean(-1)
+    return terms, index / index.std(), index.std()
+
+
+model_terms, model_index, model_std = prepare(model_terms, model_siberia, model_box)
+era5_terms, era5_index, era5_std = prepare(era5_terms, era5_siberia, era5_box)
+samples = rng.integers(0, n_years, (2000, n_years))
+
+
+def regression_sums(terms, index, name):
+    return np.einsum('aim,aiml->al', index, terms[name]), (index ** 2).sum((1, 2))
+
+
+kept = 100 * (box > 0).sum() / in_box(lat, lon, NE_ASIA).sum()
+print(f'== {model} {season} {years[0]}-{years[-1]} n={n_years} inits={n_starts} membres={uvt.sizes["number"]} ; '
+      f'mailles de la boite gardees {kept:.0f} % ; ecart-type indice SO modele {model_std:.2f} ERA5 {era5_std:.2f} K')
+for name in ("T'", 't2m boite', 'tendance', 'adv vent moyen', 'adv moy zonale', 'adv moy merid.', 'vent anormal',
+             'non lineaire'):
+    m_num, m_den = regression_sums(model_terms, model_index, name)
+    e_num, e_den = regression_sums(era5_terms, era5_index, name)
+    text = f'  {name:15s}'
+    for l0, l1 in WINDOWS:
+        window = (LAGS >= l0) & (LAGS <= l1)
+        x, y = m_num[:, window].mean(1), e_num[:, window].mean(1)
+        x_boot, y_boot = x[samples].sum(1) / m_den[samples].sum(1), y[samples].sum(1) / e_den[samples].sum(1)
+        text += (f' | {l0:+d}..{l1:+d} mod {x.sum() / m_den.sum():+.2f} {fmt_ci(x_boot)} '
+                 f'era {y.sum() / e_den.sum():+.2f} {fmt_ci(y_boot)} ecart {fmt_ci(x_boot - y_boot)}')
+    print(text)
+
+# Eastward progression of T' at 40-60N
+SHOWN = (-5, -2, 0, 2, 5, 10, 15)
+for name in bands:
+    slopes = []
+    for terms, index in ((model_terms, model_index), (era5_terms, era5_index)):
+        num, den = regression_sums(terms, index, 'L' + name)
+        slopes.append(num.sum(0) / den.sum())
+    print(f"  T' 40-60N {name:5s} mod " + ' '.join(f'J{lag:+d} {slopes[0][LAGS == lag][0]:+.2f}' for lag in SHOWN)
+          + ' || era ' + ' '.join(f'{slopes[1][LAGS == lag][0]:+.2f}' for lag in SHOWN))
+print('  vent moyen u,v (m/s), gradT zonal, merid. (K/1000 km) boite : mod '
+      + ' '.join(f'{x:+.1f}' for x in np.mean(model_state, 0)) + ' || era '
+      + ' '.join(f'{x:+.1f}' for x in np.mean(era5_state, 0)))
+
+# --- Ensemble-mean skill, and skill by strength of the Siberian anomaly ------
+window_mean = lambda x, days: member_anomalies(x)[..., days].mean((2, 3))      # (year, start date)
+box_fc, box_obs = window_mean(model_box, TARGET_DAYS), window_mean(era5_box, TARGET_DAYS)
+sib_fc, sib_obs = window_mean(model_siberia, INDEX_DAYS), window_mean(era5_siberia, INDEX_DAYS)
+corr = lambda x, y: np.corrcoef(x.ravel(), y.ravel())[0, 1]
+print(f'  ACC boite sem. 3+4 {pooled_corr(box_fc, box_obs):+.2f} {fmt_ci(pooled_corr(box_fc, box_obs, samples))} ; '
+      f'ACC SO J+12-18 {corr(sib_fc, sib_obs):+.2f} ; r(SO prevu, boite prevue) {corr(sib_fc, box_fc):+.2f} ; '
+      f'r(SO prevu, boite observee) {corr(sib_fc, box_obs):+.2f} ; r(SO obs, boite obs) {corr(sib_obs, box_obs):+.2f}')
+for label, siberia in (('|SO prevu|', sib_fc), ('|SO observe|', sib_obs)):
+    # Strong: above the median magnitude of each start date. A 0/1 factor selects the cases.
+    strong = (abs(siberia) > np.median(abs(siberia), 0)).astype(float)
+    skill = lambda f, s=None: pooled_corr(box_fc * f, box_obs * f, s)
+    print(f'  {label} fort : ACC {skill(strong):+.2f} faible {skill(1 - strong):+.2f} '
+          f'ecart {fmt_ci(skill(strong, samples) - skill(1 - strong, samples))}')

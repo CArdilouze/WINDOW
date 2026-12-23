@@ -1,5 +1,5 @@
 #!/bin/bash
-# Usage : sbatch donnees_figures.sh, puis figures_article.py
+# Data for the figures, one task per figure. Usage: sbatch donnees_figures.sh, then figures_article.py
 #SBATCH --job-name=figdat
 #SBATCH --qos=nf
 #SBATCH --array=1-3,5

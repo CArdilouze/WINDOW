@@ -1,25 +1,36 @@
-# Scripts de l'article
+# Article scripts
 
-Tout part des re-prévisions S2S versions 2025 (ecmf, lfpw, rums, 11 membres) et d'ERA5. Python : `/perm/tow/conda/window/bin/python`.
+Everything starts from the 2025 versions of the S2S re-forecasts (ecmf, lfpw, rums; 11 members) and from ERA5.
+Python: `/perm/tow/conda/window/bin/python`.
 
-| Étape | Dossier | Lancer |
+| Step | Folder | Command |
 |---|---|---|
-| 1. Extraction MARS (longue, fichiers présents sautés) | `EXTRACTION/` | `sbatch extraire.sh <script.py>`, `champs_fixes.sh` |
-| 2. Séries régionales et champs t2m | `ANALYSE/` | `sbatch preparer.sh` |
-| 3. Toutes les analyses | `ANALYSE/` | `sbatch --dependency=afterok:<ID étape 2> analyser.sh` |
-| 4. Données des figures | `FIGURES/` | `sbatch donnees_figures.sh` (après l'étape 3) |
-| 5. PDF des 5 figures légendées | `FIGURES/` | `figures_article.py` |
+| 1. MARS extraction (long; files already present are skipped, except by `s2s_t2m_recent.py`) | `EXTRACTION/` | `sbatch extraire.sh <script.py>`, `champs_fixes.sh` |
+| 2. Regional series and 3° 2 m temperature | `ANALYSE/` | `sbatch preparer.sh` |
+| 3. All analyses | `ANALYSE/` | `sbatch --dependency=afterok:<job of step 2> analyser.sh` |
+| 4. Data for the figures | `FIGURES/` | `sbatch donnees_figures.sh` (after step 3) |
+| 5. PDF of the five figures with captions | `FIGURES/` | `figures_article.py` |
 
-**Données :** membres dans `/hpcperm/tow/S2S_MEMBRES/`, ERA5 850 hPa dans `/hpcperm/tow/ERA5_850/`, intermédiaires dans `DATA/ARTICLE/`, résultats en texte dans `DATA/ARTICLE/RESULTATS/`, figures dans `PLOTS/ARTICLE/`.
+**Shared code:** `article_tools.py` (paths, seasons, regions, statistics, 850 hPa budget) and
+`EXTRACTION/s2s_tools.py` (start dates and MARS requests).
 
-| Figure | Sujet | Scripts d'analyse liés |
+**Data:** members in `/hpcperm/tow/S2S_MEMBRES/`, ERA5 at 850 hPa in `/hpcperm/tow/ERA5_850/`, intermediate files in
+`DATA/ARTICLE/`, text results in `DATA/ARTICLE/RESULTATS/`, figures in `PLOTS/ARTICLE/`.
+
+| Figure | Content | Related analysis scripts |
 |---|---|---|
-| 1 | Cartes de skill | `continents.py` |
-| 2 | Skill et prévisibilité potentielle, janvier à mai | `skill_profils.py`, `previsibilite_potentielle.py` |
-| 3 | Trajet de l'anomalie sibérienne, ERA5 | `bilan_era5.py`, `echange_vents.py` |
-| 4 | Bilan de température, ERA5 et modèles | `bilan_era5.py`, `bilan_modeles.py` |
-| 5 | Lien Sibérie → Asie du Nord-Est | `lien_siberie_boite.py`, `bilan_modeles.py` |
+| 1 | Skill maps | `continents.py` |
+| 2 | Skill and potential predictability, January to May | `skill_profils.py`, `previsibilite_potentielle.py` |
+| 3 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
+| 4 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
+| 5 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
 
-**Conventions :** `day` = d correspond à la date J+d-1 ; hiver = inits du 10/01 au 10/03, printemps = 01/04 au 20/05 ; semaines 3+4 = J+19 à J+31 ; IC à 95 % par bootstrap des années ; tendance linéaire retirée.
+**Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
+1 April to 20 May; weeks 3+4 = start date +19 to +31; 95 % confidence intervals from a bootstrap over years; linear
+trends removed.
 
-`skill_profils.py` compare aussi aux anciennes versions : ses fichiers `reg_<modèle>.nc` ont été copiés, leur extraction n'est pas reprise ici.
+**Names in the text results (in French):** boite = Northeast Asia box, SO or SibOcc = western Siberia, hiver = winter,
+printemps = spring, maille = grid cell, ecart = difference.
+
+`skill_profils.py` also uses the former model versions: their `reg_<model>.nc` files were copied, and their extraction is
+not included here.
