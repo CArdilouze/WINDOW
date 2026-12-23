@@ -111,3 +111,49 @@ La chute de printemps sur la boîte vient surtout d'une **perte de prévisibilit
 
 ## C1 : extraction des membres individuels lancée
 - Job 32047232 (`$PERM/TEST_ADVECTION/s2s_t2m_membres.py`, `run_membres.sh`). Sorties `/hpcperm/tow/S2S_MEMBRES/t2m_<modèle>_v2025_NN.nc` (11 membres, 0 = contrôle, journalier). Chaque fichier est comparé à la moyenne d'ensemble déjà extraite. Relançable.
+
+## Choix de la revue (décision reportée après C1 et C3)
+Critères de l'utilisateur : éditeur non américain si possible, bon compromis facteur d'impact / coût ; éviter *Climate Dynamics* (déjà beaucoup publié dedans).
+1. **Weather and Climate Dynamics** (Copernicus / EGU, Allemagne) : premier choix. FI 4,4 (2023) ; 1 350 € au catalogue 2026 (une page Copernicus, sans doute ancienne, indique des frais offerts) ; 10 % de remise pour les membres de l'EGU. Évaluation publique. Un mécanisme dynamique (C3) y serait presque indispensable.
+2. **QJRMS** (RMetS, britannique, mais publié par Wiley, américain) : repli sans frais de page ; accès ouvert en option.
+3. **npj Climate and Atmospheric Science** (Springer Nature) : jusqu'à 2 890 € ; seulement si le message final est très fort.
+- **Américains, pour mémoire :** *Journal of Climate* (AMS ; 120 $ par page en 2019, + 1 300 $ pour l'accès ouvert) ; *GRL* (AGU / Wiley ; 2 900 à 3 190 $, format court).
+- **À vérifier avant de soumettre :** tarif WCD en vigueur, facteurs d'impact officiels (Clarivate), accords de publication de l'établissement.
+
+## Note pour plus tard (utilisateur) : le skill eurasien est-il vraiment maximal en hiver ?
+- **Données :** `DATA/RAW/t2m_<MM>_<modèle>.nc` et `_era5.nc` couvrent les 12 mois (4 inits par mois, 1996-2013, global, 4 modèles, sans valeur manquante). Anciennes versions seulement : les versions 2025 ne sont extraites que de janvier à mai.
+- **Premier calcul :** `$PERM/TEST_ANNUEL/annuel.py <modèle>`. ACC de la moyenne régionale en semaines 3+4, tendance retirée, par saison d'init, IC par bootstrap sur les années.
+
+| Eurasie | DJF | MAM | JJA | SON |
+|---|---|---|---|---|
+| ecmf | 0,45 | 0,39 | 0,37 | 0,30 |
+| lfpw | 0,54 | 0,56 | 0,41 | 0,37 |
+| ammc | 0,41 | 0,40 | 0,29 | 0,15 |
+| rums | 0,21 | -0,05 | 0,16 | 0,23 |
+
+- **Le maximum d'hiver n'est pas démontré.** DJF est plus haut que JJA pour les 4 modèles et que SON pour 3 sur 4, mais une seule de ces différences est significative (ammc, DJF - SON, +0,26 [0,01 0,50]). Avec le printemps, l'écart est nul pour ecmf, lfpw et ammc.
+- **Boîte :** DJF est au-dessus des autres saisons pour les 4 modèles, mais seuls lfpw (DJF - JJA, +0,29) et ammc (DJF - MAM, +0,25) ont un écart significatif.
+- **Conséquence :** écrire « skill élevé en hiver », pas « maximal en hiver », tant que ce n'est pas établi. À refaire sur les versions 2025, ce qui demande d'extraire juin à décembre.
+
+## C1 : la chute de printemps sur la boîte n'est PAS surtout une perte de prévisibilité, selon les modèles
+- **Script :** `$PERM/TEST_C1/c1.py` (`c1_0..2.txt` : ecmf, lfpw, rums). 11 membres, versions 2025. Potentiel = chaque membre prévu par la moyenne des 10 autres. Réel = les mêmes moyennes de 10 membres contre ERA5 (comparaison à taille égale).
+
+| ACC, période complète | Plateau réel | Plateau potentiel | Printemps réel | Printemps potentiel | Printemps, réel - potentiel |
+|---|---|---|---|---|---|
+| Boîte, ecmf | 0,59 | 0,49 | 0,05 | 0,36 | **-0,31 [-0,51 -0,09]** |
+| Boîte, lfpw | 0,46 | 0,60 | 0,17 | 0,48 | **-0,31 [-0,47 -0,14]** |
+| Boîte, rums | 0,35 | 0,56 | 0,22 | 0,44 | **-0,22 [-0,33 -0,11]** |
+| Eurasie, ecmf | 0,57 | 0,49 | 0,42 | 0,39 | +0,03 [-0,15 0,17] |
+| Eurasie, lfpw | 0,50 | 0,63 | 0,20 | 0,48 | **-0,28 [-0,46 -0,13]** |
+| Eurasie, rums | 0,40 | 0,52 | 0,26 | 0,52 | **-0,26 [-0,35 -0,18]** |
+
+- **Boîte :** la prévisibilité potentielle ne baisse que de 0,12-0,13 entre hiver et printemps (significatif), alors que le skill réel d'ecmf chute de 0,53 et celui de lfpw de 0,29. Chute réelle plus forte que la potentielle : significatif pour ecmf (+0,19 à +0,60), pas pour lfpw sur la période complète ([-0,03 0,33] ; oui sur 2005-2020), ni pour rums.
+- **Conclusion à corriger :** « la chute vient surtout d'une perte de prévisibilité réelle » (22/12, et bilans du 23/12) n'est pas confirmée. Au printemps, sur la boîte, les trois modèles se croient bien plus prévisibles qu'ils ne le sont. Soit il leur manque un skill accessible, soit leur prévisibilité est exagérée ; **C1 ne permet pas de trancher**, car le potentiel est celui du modèle, pas celui de la nature.
+- **Indice :** au printemps, sur la boîte, les membres varient plus que les obs (écart-type 0,79-0,82 K contre 0,71-0,74 K).
+- **Sur-couplage, testé cette fois avec des membres individuels :**
+  - Sibérie occidentale → boîte au printemps : membres 0,18 / 0,20 / 0,27, obs -0,08 / -0,01 / 0,09, écart significatif pour les trois. Mais sur 45 ans (1980-2024), les obs donnent 0,14 [0,02 0,25], proche d'ecmf et de lfpw. L'écart tient donc peut-être aux années récentes : **sur-couplage non établi**.
+  - Persistance 30 j → boîte au printemps : pas d'écart significatif. La « persistance excessive » reste écartée.
+  - En hiver, les couplages amont des membres sont compatibles avec les obs, pour la boîte comme pour l'Eurasie.
+- **Eurasie :** ecmf atteint son potentiel en toute saison. lfpw et rums ne l'atteignent pas au printemps : leur retard sur ecmf ressemble à une marge de progrès des modèles.
+- **2005-2020 :** mêmes conclusions.
+- **Conséquence pour C3 :** chercher aussi ce que les modèles ratent au printemps sur la Chine du Nord (neige et fonte, humidité du sol, rayonnement, circulation locale), pas seulement pourquoi le lien amont s'affaiblit.

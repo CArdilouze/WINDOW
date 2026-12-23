@@ -3,7 +3,7 @@
 Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (moyenne régionale, tendance retirée), versions récentes sauf mention contraire.
 
 ## Message principal
-En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans trois systèmes S2S récents. Ce skill prolonge une anomalie eurasienne de grande échelle, déjà prévue en semaines 2-3 et en partie favorisée par l'état initial. En hiver, dans les observations, l'anomalie de Sibérie occidentale précède celle de la Chine du Nord / Mongolie. Au printemps, ce lien s'affaiblit fortement, et le skill y chute. *(Révisé après C2.)*
+En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans trois systèmes S2S récents. Ce skill prolonge une anomalie eurasienne de grande échelle, déjà prévue en semaines 2-3 et en partie favorisée par l'état initial. En hiver, dans les observations, l'anomalie de Sibérie occidentale précède celle de la Chine du Nord / Mongolie. Au printemps, ce lien s'affaiblit fortement, et le skill y chute bien plus que la prévisibilité estimée par les modèles eux-mêmes. *(Révisé après C1 et C2.)*
 
 **Titre possible :** *Wintertime subseasonal predictability of Eurasian temperature and its springtime loss over northern China and Mongolia*
 
@@ -28,7 +28,8 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 ### 3. La chute de printemps sur la boîte
 - Skill au printemps : ecmf 0,03, lfpw 0,18. Chute significative pour ces deux modèles et leur moyenne, pas pour rums (0,35 → 0,22).
 - Dans les obs (1980-2024), le lien Sibérie occidentale → boîte passe de 0,55 à 0,14 [0,02 0,25], et la part de variance de t2m liée à l'AO et à l'anticyclone de Sibérie de 55 % à 20 %. ecmf prévoit pourtant encore bien la Sibérie occidentale (0,58).
-- **Solidité : bonne sur le constat, moyenne sur l'interprétation** (« perte de prévisibilité réelle »).
+- **Prévisibilité potentielle (C1) :** sur la boîte, elle ne baisse que de 0,12-0,13 entre hiver et printemps, contre 0,53 (ecmf) et 0,29 (lfpw) pour le skill réel. Au printemps, les trois modèles sont nettement sous leur potentiel (-0,22 à -0,31, significatif).
+- **Solidité : bonne sur le constat. L'interprétation reste ouverte :** skill accessible mais manqué, ou prévisibilité exagérée par les modèles.
 
 ### 4. Ailleurs en Eurasie, les modèles divergent au printemps
 - ecmf 0,44, lfpw 0,18, rums 0,26. lfpw a perdu ce skill en changeant de version (0,61 → 0,21 sur les mêmes années), rums en a gagné (-0,13 → 0,29).
@@ -41,18 +42,21 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 
 - « Le skill passe par le précurseur sibérien » : pas d'apport propre dans les modèles (C2).
 - « Le lien disparaît au printemps » : il s'affaiblit fortement.
+- « Skill maximal en hiver » : non démontré. Sur 1996-2013, l'hiver ne dépasse pas nettement les autres saisons sur l'Eurasie.
+- « La chute vient d'une perte de prévisibilité réelle » : non confirmé (C1).
 
 ## Questions ouvertes
 
 ### Critiques (à régler avant de soumettre)
 | Question | Pourquoi | Travail |
 |---|---|---|
-| **C1. La perte de prévisibilité au printemps est-elle réelle, ou un défaut commun aux modèles ?** | C'est la conclusion de la partie 3. Un relecteur la posera. | Prévisibilité potentielle (« modèle parfait » : un membre prévu par la moyenne des autres), hiver contre printemps. Il faut réextraire les membres individuels. |
+| **C1. FAIT (23/12).** La perte de prévisibilité au printemps est-elle réelle, ou un défaut commun aux modèles ? *Le potentiel baisse peu, le skill réel beaucoup : défaut des modèles probable, non démontré.* | C'est la conclusion de la partie 3. Un relecteur la posera. | Prévisibilité potentielle (« modèle parfait » : un membre prévu par la moyenne des autres), hiver contre printemps. Il faut réextraire les membres individuels. |
 | **C2. FAIT (23/12).** Le rôle du précurseur est-il autre chose que de la persistance de grande échelle ? *Oui dans les obs pour la boîte en hiver ; non pour l'Eurasie ni pour le skill des modèles.* | Il touche la cible (J+18 / J+19) et, pour l'Eurasie, il est dedans. | Cible Eurasie sans la Sibérie occidentale ; laisser un écart de quelques jours ; comparer au retrait d'une zone témoin de même taille. |
-| **C3. Pourquoi le lien amont → Chine du Nord s'affaiblit-il au printemps ?** | Sans mécanisme, l'article reste descriptif. Un élément suffit. | ERA5 : advection de t2m (vent moyen, gradient) par saison ; fonte de la neige et rayonnement comme facteurs locaux. |
+| **C3. Pourquoi le lien amont → Chine du Nord s'affaiblit-il au printemps, et que ratent les modèles sur cette région ?** | Sans mécanisme, l'article reste descriptif. Un élément suffit. | ERA5 : advection de t2m (vent moyen, gradient) par saison ; fonte de la neige et rayonnement comme facteurs locaux. |
 | **C4. Harmoniser les analyses finales.** | Trois périodes et des jeux de modèles différents coexistent. | Tout refaire sur les versions 2025 et choisir la place d'ammc (ancienne version seulement). |
 
 ### Utiles, non bloquantes
+- **Skill sur toute l'année** (demande de l'utilisateur) : premier calcul fait sur les anciennes versions. Pour les versions 2025, extraire juin à décembre. Devient critique si l'article affirme un maximum d'hiver.
 - Tests multiples : fixer peu de tests principaux et présenter le reste comme exploratoire.
 - Tendance : sans la retirer, le skill monte et la chute de rums disparaît. À montrer en supplément.
 - T850 à la place de t2m pour le précurseur : cartes déjà faites (`lag_t850_*.png`), à exploiter.
@@ -73,4 +77,4 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 6. Mécanisme de la rupture de printemps (selon C3).
 
 ## Ordre conseillé
-C2 est fait. Ensuite C1 (extraction des membres lancée le 23/12), puis C3, puis C4 et les figures. Périodes : complète par modèle, contrôle sur 2005-2020.
+C1 et C2 sont faits. Ensuite C3, puis C4 et les figures. Périodes : complète par modèle, contrôle sur 2005-2020.
