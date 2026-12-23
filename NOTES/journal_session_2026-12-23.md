@@ -157,3 +157,31 @@ Critères de l'utilisateur : éditeur non américain si possible, bon compromis 
 - **Eurasie :** ecmf atteint son potentiel en toute saison. lfpw et rums ne l'atteignent pas au printemps : leur retard sur ecmf ressemble à une marge de progrès des modèles.
 - **2005-2020 :** mêmes conclusions.
 - **Conséquence pour C3 :** chercher aussi ce que les modèles ratent au printemps sur la Chine du Nord (neige et fonte, humidité du sol, rayonnement, circulation locale), pas seulement pourquoi le lien amont s'affaiblit.
+
+## C3 (1) : neige. ERA5 contre observations, et rôle dans la chute de printemps
+- **Observations de neige accessibles sans compte :**
+  - **CDR NOAA/Rutgers** (base de NSIDC-0046) : couverture oui/non, hebdomadaire, ~190 km, 1966 à novembre 2026. Téléchargé dans `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`. Changement de méthode en juin 1999 (cartes IMS).
+  - **IMS** (NSIDC G02156) : quotidien, 24 km puis 4 km et 1 km. Pas indépendant d'ERA5, qui l'assimile depuis 2004.
+  - **ESA Snow CCI** (CEDA) : fraction de couverture AVHRR, quotidienne, ~5 km, 1979-2023 ; équivalent en eau (SWE) 1979-2023. Le meilleur candidat pour un contrôle indépendant.
+- **Scripts :** `$PERM/TEST_C3/neige_prep.py`, `neige.py` (`neige.txt`).
+- **ERA5 contre CDR sur la boîte :** variations d'une année à l'autre bien reproduites de mi-mars à mi-mai (r = 0,62-0,88 sur 1980-2003, 0,83-0,94 sur 2004-2024). Mais le biais saute entre les deux périodes (seuil SWE > 5 mm : de -2 à -15 points mi-mars, de +5 à -4 début mai). **ERA5 convient pour l'interannuel, surtout après 2004 ; pas pour les tendances ni pour comparer avant et après 2004.** L'accord après 2004 est en partie acquis d'avance (IMS des deux côtés).
+- **Neige avant l'init → t2m de la boîte en semaines 3+4 (CDR) :** lien faible, r = -0,23 [-0,42 -0,01] pour les inits 15/03-15/04, -0,05 [-0,16 0,06] au printemps (1980-2024).
+- **Modèles :** la neige à l'init n'est pas liée à leur erreur (|r| ≤ 0,14, jamais significatif, CDR comme ERA5), et la retirer ne rend pas de skill. **L'état initial de la neige n'explique pas l'échec de printemps.** Non testé : la fonte pendant la prévision.
+
+## C3 (2) : circulation. Au printemps, deux effets opposés s'annulent
+- **Script :** `$PERM/TEST_C3/circ.py` (`circ.txt`, `circ.png`). ERA5 1980-2024. SO = Sibérie occidentale, moyenne sur 7 j. « Part z500 » : t2m de la boîte en semaines 3+4 reconstruite à partir de z500 simultané (10 PC, validation croisée) ; « résidu » : le reste.
+
+| | Hiver | Printemps |
+|---|---|---|
+| SO → t2m de la boîte, semaines 3+4 | 0,55 [0,46 0,63] | 0,14 [0,03 0,26] |
+| SO → part z500 | **+0,29 [0,17 0,39]** | **-0,16 [-0,26 -0,05]** |
+| SO → résidu | +0,53 [0,42 0,61] | +0,38 [0,31 0,46] |
+| Autocorrélation à 7 j, boîte / SO | 0,50 / 0,54 | 0,19 / 0,40 |
+| Écart-type de t2m de la boîte, semaines 3+4 | 1,73 K | 0,72 K |
+| Variance de t2m expliquée par z500 simultané | 63 % | 53 % |
+
+- **Hiver :** une Sibérie occidentale chaude va avec du z500 haut jusque vers la boîte. L'anomalie de t2m gagne l'est en 5 à 10 jours (r = 0,58 à 100-115E, 35-50N, à J+5). Les deux voies s'ajoutent.
+- **Printemps :** la même anomalie va avec une crête sur la Sibérie et un creux en aval, sur la boîte (z500 -0,32 vers 115-130E, 35-50N, dès J0). Ce creux refroidit la boîte et compense l'effet restant de l'air venu de l'ouest. S'y ajoute une mémoire bien plus courte sur la boîte.
+- **t2m de la boîte reste liée à la circulation au printemps** (53 % contre 63 %). Le « 55 % → 20 % » du 21/12 ne valait que pour l'AO et l'anticyclone de Sibérie : c'est le *type* de circulation qui change.
+- **Limites :** liens statistiques. Le résidu est compatible avec l'advection d'air dans les basses couches, sans la démontrer. Saison de printemps définie par la date du précurseur (16/04-04/06).
+- **Suite :** voir si les modèles prévoient ce régime de printemps (crête en Sibérie, creux sur la boîte). Il faut z500 des versions 2025, non extrait.
