@@ -85,3 +85,29 @@ La chute de printemps sur la boîte vient surtout d'une **perte de prévisibilit
 1. Fait : diagnostics clés. Reste, si la question du sur-couplage compte pour l'article : refaire r(X → prévision) avec des membres individuels (à réextraire, seules les moyennes d'ensemble sont stockées).
 2. Fait : MCA décalée.
 3. Storyline de l'article. Q2 est à reformuler : pourquoi le skill chute au printemps sur la boîte, et pourquoi les modèles divergent sur le reste de l'Eurasie.
+
+## Storyline
+- Proposition rédigée dans `NOTES/storyline_article_2026-12-23.md`, avec les questions ouvertes classées. Critiques : C1 prévisibilité potentielle au printemps (membres individuels), C2 circularité du précurseur, C3 mécanisme de la rupture de printemps, C4 harmonisation. Ordre conseillé : C2, C1, C3, C4.
+
+## Périodes retenues (validé avec l'utilisateur)
+- Résultats principaux sur la période complète de chaque modèle ; contrôle sur les années communes aux trois, **2005-2020 (16 ans)** ; multimodèle ecmf + lfpw sur 2005-2024.
+
+## C2 : le précurseur est-il autre chose que de la persistance de grande échelle ?
+- **Scripts :** `$PERM/TEST_C2/c2.py` (`c2_0.txt` ERA5 1980-2024, `c2_1..3.txt` ecmf, lfpw, rums). SO = Sibérie occidentale (50-65N, 60-100E). « Propre » = t2m de la cible elle-même, dans la même fenêtre que SO.
+
+| ERA5 1980-2024, r avec la cible en semaines 3+4 | Boîte, hiver | Boîte, printemps | Eurasie sans SO, hiver |
+|---|---|---|---|
+| SO à J+12-18 | 0,55 [0,45 0,63] | 0,14 [0,02 0,25] | 0,61 [0,53 0,67] |
+| Propre à J+12-18 | 0,41 | 0,17 | 0,64 |
+| SO à J+12-18, sachant propre | **0,48 [0,38 0,56]** | 0,19 [0,08 0,30] | 0,23 [0,11 0,34] |
+| SO à J+7-13 (5 jours d'écart), sachant propre | **0,30 [0,20 0,39]** | 0,12 [0,01 0,23] | 0,11 [0,01 0,21] |
+
+- **Boîte, hiver, obs : le précurseur est réel et spécifique.** Il prévoit mieux la boîte que la boîte elle-même, résiste à un écart de 5 jours, et dépasse 99 % des 114 zones témoins hors de la boîte. Le lien va d'ouest en est : dans l'autre sens (boîte → SO, sachant SO), 0,05 [-0,05 0,14].
+- **Eurasie : c'est surtout la persistance d'une anomalie de grande échelle.** Pour l'Eurasie entière, SO n'ajoute rien à la moyenne du domaine (0,06 [-0,06 0,17]). Sans SO dans la cible, l'apport est réel mais petit.
+- **Modèles : SO n'a pas de rôle propre dans leur skill.** En hiver, retirer SO coûte 0,10 à 0,25 de skill, mais retirer l'anomalie propre à J+12-18 coûte autant ou plus. Une fois celle-ci retirée, SO n'apporte presque plus rien : boîte -0,02 [-0,12 0,07] (ecmf), -0,01 [-0,11 0,09] (lfpw), -0,09 [-0,20 0,01] (rums) ; Eurasie -0,01 partout.
+- **Printemps :** sur 45 ans, le lien SO → boîte n'est pas nul (0,14, significatif) : il **s'affaiblit fortement**, il ne disparaît pas. Les meilleures zones sont alors plus à l'est (50-65N, 90-130E ; r = 0,30).
+- **2005-2020 :** mêmes conclusions pour les trois modèles.
+- **Conclusion :** ne plus écrire que le skill « passe par le précurseur sibérien ». Le skill de semaines 3+4 prolonge une anomalie eurasienne de grande échelle, déjà prévue en semaines 2-3. Le rôle particulier de la Sibérie occidentale est un résultat d'observation, pour la boîte en hiver.
+
+## C1 : extraction des membres individuels lancée
+- Job 32047232 (`$PERM/TEST_ADVECTION/s2s_t2m_membres.py`, `run_membres.sh`). Sorties `/hpcperm/tow/S2S_MEMBRES/t2m_<modèle>_v2025_NN.nc` (11 membres, 0 = contrôle, journalier). Chaque fichier est comparé à la moyenne d'ensemble déjà extraite. Relançable.
