@@ -5,7 +5,7 @@ years. The index is the 2 m temperature of western Siberia at days 12-18 after t
 (centre: +15 days), so lag = days after start - 15. Regressions pool members, years and
 start dates. Without vertical velocity, only the horizontal terms and the tendency are given.
 
-Usage: bilan_modeles.py <model> <hiver|printemps>
+Usage: bilan_modeles.py <model> <hiver|printemps> [YYYY-YYYY]
 """
 import glob
 import sys
@@ -19,6 +19,7 @@ sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
 from article_tools import ERA5_850, MAX_OROGRAPHY, MEMBERS, NE_ASIA, SEASONS, SECONDS_PER_DAY, W_SIBERIA, Gradient, box_weights, fmt_ci, in_box, in_season, load_era5_regions, load_orography, mmdd, pooled_corr, region_mean, smooth_climatology
 
 model, season = sys.argv[1:3]
+first_year, last_year = map(int, sys.argv[3].split('-')) if len(sys.argv) > 3 else (0, 9999)
 rng = np.random.default_rng(0)
 DOMAIN = dict(lat=slice(72, 31), lon=slice(40, 162))
 LAGS = np.arange(1, 32) - 15                    # days 1-31 after the start
@@ -32,7 +33,8 @@ def load_members(prefix, **selection):
     parts = []
     for path in sorted(glob.glob(f'{MEMBERS}{prefix}_{model}_v2025_*.nc')):
         with xr.open_dataset(path) as ds:
-            keep = in_season(mmdd(ds.init.values), SEASONS[season])
+            year = pd.DatetimeIndex(ds.init.values).year
+            keep = in_season(mmdd(ds.init.values), SEASONS[season]) & (year >= first_year) & (year <= last_year)
             if keep.any():
                 parts.append(ds.isel(init=np.where(keep)[0]).sel(day=slice(2, 32), **selection).load())
     return xr.concat(parts, 'init').sortby('init').transpose('init', 'number', 'day', 'lat', 'lon')

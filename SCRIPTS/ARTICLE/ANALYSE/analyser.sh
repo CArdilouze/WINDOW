@@ -5,7 +5,7 @@
 # Output: DATA/ARTICLE/RESULTATS/<script>[_arguments].txt
 #SBATCH --job-name=ana_art
 #SBATCH --qos=nf
-#SBATCH --array=0-24
+#SBATCH --array=0-30
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=40G
 #SBATCH --time=01:00:00
@@ -18,6 +18,8 @@ for model in ecmf lfpw rums; do
         "previsibilite_potentielle $model"
         "bilan_modeles $model hiver"
         "bilan_modeles $model printemps"
+        "bilan_modeles $model hiver 2005-2020"
+        "bilan_modeles $model printemps 2005-2020"
         "lien_siberie_boite $model"
         "lien_siberie_boite $model 2005-2020"
         "continents $model"
