@@ -1,6 +1,6 @@
-"""Data for figures 1, 2, 3 and 5 (figure 4 reads the text results of the budget scripts).
+"""Data for figures 1 to 4 and 6 (figure 5 reads the text results of the budget scripts).
 
-Usage: donnees_figures.py <1|2|3|5>
+Usage: donnees_figures.py <1|2|3|4|6>
 Output: DATA/ARTICLE/fig<N>.npz
 """
 import sys
@@ -88,8 +88,55 @@ def skill_and_potential():
     return out
 
 
+def precursor_maps():
+    """Figure 3: where observed t2m at days 12-18 is linked to Northeast Asia at days 19-31.
+
+    ERA5 1980-2024, every day of each season used as a start date (the correlation of Northeast
+    Asia with itself changes by up to 0.06 with weekly samples). The bootstrap over years accounts
+    for the overlap. Also gives the correlations of the two regional means, and the partial
+    correlation of western Siberia given Northeast Asia at days 12-18.
+    """
+    z = np.load(DATA + 't2m_3deg.npz')
+    dates = pd.DatetimeIndex(z['t'])
+    keep_lat, keep_lon = (z['lat'] >= 21) & (z['lat'] <= 79), z['lon'] <= 180
+    lat, lon, era5 = z['lat'][keep_lat], z['lon'][keep_lon], z['F'][:, keep_lat][:, :, keep_lon]
+    years = np.arange(1980, 2025)
+    samples = rng.integers(0, len(years), (N_BOOT, len(years)))
+    regional, regional_dates = load_era5_regions()
+    out = dict(lat=lat, lon=lon)
+    for season, limits in SEASONS.items():
+        starts = [md for md in mmdd(pd.date_range('2001-01-01', '2001-05-31')) if limits[0] <= md <= limits[1]]
+
+        def window(values, index, d0, d1):
+            """Anomalies (year, start, ...) of the mean from start + d0 to + d1, standardised by start date."""
+            first = [[index.get_loc(pd.Timestamp(f'{y}-{md[:2]}-{md[2:]}')) for md in starts] for y in years]
+            x = np.stack([np.stack([values[i + d0:i + d1 + 1].mean(0) for i in row]) for row in first])
+            x = anomalies(x.astype('f8'), years)
+            return x / x.std(0)
+
+        target = window(regional.boite.values, regional_dates, 19, 31)
+        field = window(era5, dates, 12, 18)
+        sums = corr_sums(field, np.broadcast_to(target[:, :, None, None], field.shape)).sum(1)
+        boot = np.stack([corr_from_sums(sums[s].sum(0)) for s in samples])
+        out[season], out[season + '_ic'] = corr_from_sums(sums.sum(0)), ci95(boot)
+        siberia, local = (window(regional[name].values, regional_dates, 12, 18) for name in ('SibOcc', 'boite'))
+        out[f'{season}_SibOcc'] = np.array(with_ci(siberia, target, samples))
+        out[f'{season}_boite'] = np.array(with_ci(local, target, samples))
+
+        def partial(s=None):
+            a, b, c = (pooled_corr(x, y, s) for x, y in ((siberia, target), (local, target), (siberia, local)))
+            return (a - b * c) / np.sqrt((1 - b ** 2) * (1 - c ** 2))
+
+        out[f'{season}_partiel'] = np.array([partial(), *ci95(partial(samples))])
+        for name in ('SibOcc', 'boite', 'partiel'):
+            print(season, name, len(starts), 'starts', np.round(out[f'{season}_{name}'], 2))
+        peak = np.unravel_index(np.argmax(out[season]), out[season].shape)
+        print(season, f'max {out[season][peak]:.2f} at {lat[peak[0]]:.0f}N {lon[peak[1]]:.0f}E')
+    return out
+
+
 def siberian_anomaly():
-    """Figure 3: ERA5 850 hPa temperature regressed on western Siberia (as in bilan_era5.py)."""
+    """Figure 4: ERA5 850 hPa temperature regressed on western Siberia (as in bilan_era5.py)."""
     years = np.arange(1979, 2025)
     lags = np.arange(-10, 21)
     fields, lat, lon = load_era5_850(('t850', 'u', 'v'), years)
@@ -128,7 +175,7 @@ def siberian_anomaly():
 
 
 def siberian_link():
-    """Figure 5: Siberia - Northeast Asia links, and skill by strength of the Siberian anomaly."""
+    """Figure 6: Siberia - Northeast Asia links, and skill by strength of the Siberian anomaly."""
     out = {}
     for model in MODELS:
         observed, forecast, md, samples = load_regional(model)
@@ -148,7 +195,7 @@ def siberian_link():
     return out
 
 
-FIGURES = {'1': skill_maps, '2': skill_and_potential, '3': siberian_anomaly, '5': siberian_link}
+FIGURES = {'1': skill_maps, '2': skill_and_potential, '3': precursor_maps, '4': siberian_anomaly, '6': siberian_link}
 number = sys.argv[1]
 np.savez(f'{DATA}fig{number}.npz', **FIGURES[number]())
 print('fig', number, 'ok')

@@ -38,7 +38,7 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 
 ### 2. D'où vient ce skill ?
 - **Persistance de grande échelle :** retirer l'anomalie de la cible à J+12..J+18 fait passer le skill eurasien d'hiver de 0,58 à 0,23 (ecmf), 0,50 à 0,24 (lfpw), 0,41 à 0,25 (rums). **Solidité : bonne.**
-- **Précurseur sibérien (obs, boîte, hiver) :** la Sibérie occidentale à J+12..J+18 prévoit la boîte (r = 0,55) mieux que la boîte elle-même (0,41), avec un sens ouest → est net, même avec 5 jours d'écart. **Solidité : forte dans les obs.** Côté modèles, elle n'ajoute rien au skill une fois l'anomalie propre retirée.
+- **Précurseur sibérien (obs, boîte, hiver) :** la Sibérie occidentale à J+12..J+18 prévoit la boîte (r = 0,53 [0,43 0,62]) au moins aussi bien que la boîte elle-même (0,45 [0,34 0,54], écart non significatif) et y ajoute une information propre (corrélation partielle 0,44 [0,34 0,52]), avec un sens ouest → est net, même avec 5 jours d'écart. **Solidité : forte dans les obs.** Côté modèles, elle n'ajoute rien au skill une fois l'anomalie propre retirée.
 - **État initial :** mode AO+ / Eurasie chaude. Prévision statistique à 0,3 environ ; sans lui, le skill eurasien baisse de 0,14 à 0,16. **Solidité : bonne** pour t2m (robuste sur années séparées), moyenne pour z500.
 - **Stratosphère :** n'agit que sur l'Eurasie, inits 15/03-15/04. **Solidité : bonne dans les obs**, limite côté modèles.
 - **Écartés :** ENSO, MJO, SST et neige locale à l'init ; neige de Russie occidentale (artefact d'échantillon probable).
@@ -48,7 +48,7 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 
 ### 3. La chute de printemps sur la boîte
 - Skill au printemps : ecmf 0,03, lfpw 0,18. Chute significative pour ces deux modèles et leur moyenne, pas pour rums (0,35 → 0,22).
-- Dans les obs (1980-2024), le lien Sibérie occidentale → boîte passe de 0,55 à 0,14 [0,02 0,25], et la part de variance de t2m liée à l'AO et à l'anticyclone de Sibérie de 55 % à 20 %. ecmf prévoit pourtant encore bien la Sibérie occidentale (0,58).
+- Dans les obs (1980-2024), le lien Sibérie occidentale → boîte passe de 0,53 à 0,11 [-0,01 0,23] (toutes les inits), et la part de variance de t2m liée à l'AO et à l'anticyclone de Sibérie de 55 % à 20 %. ecmf prévoit pourtant encore bien la Sibérie occidentale (0,58).
 - **Prévisibilité potentielle (C1) :** sur la boîte, elle ne baisse que de 0,12-0,13 entre hiver et printemps, contre 0,53 (ecmf) et 0,29 (lfpw) pour le skill réel. Au printemps, les trois modèles sont nettement sous leur potentiel (-0,22 à -0,31, significatif).
 - **Solidité : bonne sur le constat. L'interprétation reste ouverte :** skill accessible mais manqué, ou prévisibilité exagérée par les modèles.
 
@@ -103,9 +103,10 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 ## Figures proposées (révisées après C5)
 1. Cartes de skill, hiver et printemps, versions 2025, avec la boîte et la Sibérie occidentale.
 2. Profil de skill de janvier à mai, Eurasie et boîte, par modèle, avec IC ; prévisibilité potentielle en pointillés (les courbes s'écartent au printemps sur la boîte).
-3. ERA5 : trajet de l'anomalie (longitude × décalage), hiver contre printemps, avec le vent moyen à 850 hPa.
-4. Bilan de température sur la boîte : ERA5 et trois modèles, hiver et printemps.
-5. Sibérie prévue / boîte observée, hiver contre printemps, et skill selon la force de l'anomalie sibérienne prévue.
+3. ERA5 : précurseurs observés de la boîte (t2m à J+12-18 contre boîte à J+19-31), hiver et printemps. D'où vient l'idée du transport.
+4. ERA5 : trajet de l'anomalie (longitude × décalage), hiver contre printemps, avec le vent moyen à 850 hPa.
+5. Bilan de température sur la boîte : ERA5 et trois modèles, hiver et printemps.
+6. Sibérie prévue / boîte observée, hiver contre printemps, et skill selon la force de l'anomalie sibérienne prévue.
 
 Supplément : mode initial AO+ / Eurasie chaude, persistance, prévisibilité potentielle (méthode et valeurs détaillées), neige, creux de printemps, comparaison des continents, contrôle 2005-2020, tendance non retirée.
 

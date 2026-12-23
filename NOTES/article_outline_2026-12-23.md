@@ -37,21 +37,21 @@ Gap (skill reported but unexplained) → data → winter skill → transport →
 - **P3. Spring over Northeast Asia:** .03 / .18 / .22. The drop is significant for ECMWF and CNRM, not for HMCR. With trends kept, the HMCR drop disappears (.38 / .38).
 - **P4. This low spring skill is ordinary for Eurasia:** close to the median of same-size regions (.16 / .15 / .16).
 
-### 3.2 Where does the winter signal come from? (Fig. 3, ERA5)
+### 3.2 Where does the winter signal come from? (Figs 3 and 4, ERA5)
 *Logic to make explicit: an open search, a clue, a hypothesis, then a test (3.3). The idea of advection must come out of the data.*
 - **P5a. Open search.** Usual candidates explain little of the Northeast Asian signal: ENSO and initial snow hardly anything, initial AO a modest part. So we ask where t2m at days 12-18 is linked to Northeast Asia at days 19-31, over the whole of Eurasia, without choosing a region first.
-- **P5b. The clue is upstream.** In winter the strongest precursor is western Siberia, not Northeast Asia itself: r = .55 [.45 .63] against .41 for local persistence (ERA5, 1980-2024). It beats 99 % of 114 control regions of the same size, and still holds with a 5-day gap (partial r = .30). The box was drawn from these maps: say so, and note that the forecast test of 3.4 uses the model output, not the same relation.
+- **P5b. The clue is upstream (Fig. 3).** In winter the strongest correlations lie north-west of Northeast Asia, extending over western Siberia. Western Siberia informs at least as well as Northeast Asia itself: r = .53 [.43 .62] against .45 [.34 .54] (ERA5, 1980-2024; difference not significant, so do not write "better"). Above all it adds to it: partial r = .44 [.34 .52]. It beats 99 % of 114 control regions of the same size, and still holds with a 5-day gap (partial r = .30). The box was drawn from these maps: say so, and note that the forecast test of 3.4 uses the model output, not the same relation.
 - **P5c. The link has a direction:** west to east only. Given western Siberia's own anomaly, Northeast Asia tells nothing about western Siberia later (.05 [-.05 .14]).
-- **P5d. In spring there is no such precursor:** r = .14.
-- **P6. The anomaly is seen travelling:** at 40-60°N it peaks at lag 0 in 75-90°E, around day 2 in 105-120°E and around day 5 in 120-135°E, i.e. roughly 7 m/s, close to a low-level wind speed. Northeast Asia: +0.87 K (days -3 to 3), +1.43 K (4 to 10), +0.57 K (11 to 20) per s.d. In spring it decays in place; almost nothing lasting gets past 120°E.
+- **P5d. In spring this precursor is almost gone:** r = .11 [-.01 .23].
+- **P6. The anomaly is seen travelling (Fig. 4):** at 40-60°N it peaks at lag 0 in 75-90°E, around day 2 in 105-120°E and around day 5 in 120-135°E, i.e. roughly 7 m/s, close to a low-level wind speed. Northeast Asia: +0.87 K (days -3 to 3), +1.43 K (4 to 10), +0.57 K (11 to 20) per s.d. In spring it decays in place; almost nothing lasting gets past 120°E.
 - **Transition to 3.3.** An upstream, one-way, travelling signal suggests transport by the mean flow, but three other mechanisms could give the same picture: anomalous winds (circulation anomaly, wave train), vertical motion, or local heating. The temperature budget separates them.
 
-### 3.3 Testing the hypothesis: the mean wind does the transport (Fig. 4)
+### 3.3 Testing the hypothesis: the mean wind does the transport (Fig. 5)
 - **P7. ERA5:** mean-wind advection +0.41 K/day [.36 .46] in winter, +0.04 in spring. Stable over three sub-periods (.35 / .32 / .33, days -3 to 10). The alternatives fail: anomalous wind opposes the warming (-0.16), vertical motion is nil (0.00) and the residual, which includes local heating, is small (-0.07).
 - **P8. Why the seasons differ:** wind and anomaly both change. Winter anomaly with spring wind: .12; spring anomaly with winter wind: .05; winter with winter: .33; spring with spring: .03. The north-westerly monsoon flow fades (v from -3.6 to -0.4 m/s, 1 February to 1 May).
 - **P9. The re-forecasts reproduce it:** .32 / .34 / .32 in winter, .06 / .08 / .10 in spring. Only HMCR in winter is significantly too weak against ERA5 at the same dates (.32 against .45). Same conclusions on 2005-2020: winter .30 / .33 / .29 (ERA5 .36 / .36 / .40), spring .06 / .10 / .07 (ERA5 .07 / .07 / .08).
 
-### 3.4 From transport to skill (Fig. 5)
+### 3.4 From transport to skill (Fig. 6)
 - **P10. Forecast Siberia (days 12-18) against observed Northeast Asia (days 19-31):** .35 / .40 / .40 in winter, .05 / .08 / .00 in spring; difference significant in all three, also on 2005-2020. Using the *observed* target shows real predictability, not only model behaviour.
 - **P11. The source alone does not explain spring:** Siberia is still predicted in spring (.60 / .34 / .32); it is the link that is missing.
 - **P12. Only part of the winter skill:** without the Siberian part, .46 / .24 / .11 remains (not significant for HMCR). Siberia adds nothing once the week 2-3 anomaly of Northeast Asia itself is known: it explains the skill, it does not improve the forecast.
@@ -72,11 +72,11 @@ Gap (skill reported but unexplained) → data → winter skill → transport →
 Answer the three questions of 1.4 in order. Implication: check in the forecast itself whether a strong Siberian anomaly is present and whether the mean flow can carry it.
 
 ## Figures and tables
-Main: Figs 1-5 (`PLOTS/ARTICLE/figures_article.pdf`), Table 1 (re-forecasts).
+Main: Figs 1-6 (`PLOTS/ARTICLE/figures_article.pdf`), Table 1 (re-forecasts).
 
 | Supplement | Status |
 |---|---|
-| S1. Skill on the common period 2005-2020 | Results exist (Figs 1, 4 and 5) |
+| S1. Skill on the common period 2005-2020 | Results exist (Figs 1, 5 and 6) |
 | S2. Skill with trends kept | Results exist |
 | S3. Former versions, with BoM | Results exist |
 | S4. Skill over Europe and North America | Results exist |
@@ -85,9 +85,8 @@ Main: Figs 1-5 (`PLOTS/ARTICLE/figures_article.pdf`), Table 1 (re-forecasts).
 | S7. Spring: snow and circulation tests | Results exist; HMCR snow not reliable |
 
 ## Still to do before writing
-1. **[TODO]** Proposed: maps of the lagged correlation of P5 (days 12-18 against Northeast Asia at days 19-31, winter and spring), as a new Fig. 3 before the current one. Existing maps (`/perm/tow/TEST_ADVECTION/lag_t2m_*.png`) use the old period 1979-2018.
-2. **[TODO]** Supplement figures: draw them from existing results.
-3. **[TODO]** Literature: advection and downstream influence of Siberian anomalies, winter monsoon, S2S skill over Eurasia, overconfidence of S2S systems.
+1. **[TODO]** Supplement figures: draw them from existing results.
+2. **[TODO]** Literature: advection and downstream influence of Siberian anomalies, winter monsoon, S2S skill over Eurasia, overconfidence of S2S systems.
 
 ## Do not write
 "Early-March window"; "Eurasia is the most predictable continent"; "all the skill comes from Siberia"; "the link disappears in spring" (it weakens strongly); "cause" or "driver" for the statistical links; "skill is highest in winter" (year not covered).

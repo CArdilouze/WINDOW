@@ -9,7 +9,7 @@ Python: `/perm/tow/conda/window/bin/python`.
 | 2. Regional series and 3° 2 m temperature | `ANALYSE/` | `sbatch preparer.sh` |
 | 3. All analyses | `ANALYSE/` | `sbatch --dependency=afterok:<job of step 2> analyser.sh` |
 | 4. Data for the figures | `FIGURES/` | `sbatch donnees_figures.sh` (after step 3) |
-| 5. PDF of the five figures with captions | `FIGURES/` | `figures_article.py` |
+| 5. PDF of the six figures with captions | `FIGURES/` | `figures_article.py` |
 
 **Shared code:** `article_tools.py` (paths, seasons, regions, statistics, 850 hPa budget) and
 `EXTRACTION/s2s_tools.py` (start dates and MARS requests).
@@ -21,9 +21,10 @@ Python: `/perm/tow/conda/window/bin/python`.
 |---|---|---|
 | 1 | Skill maps | `continents.py` |
 | 2 | Skill and potential predictability, January to May | `skill_profils.py`, `previsibilite_potentielle.py` |
-| 3 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
-| 4 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
-| 5 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
+| 3 | Observed precursors of Northeast Asian temperature (ERA5) | computed in `donnees_figures.py` |
+| 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
+| 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
+| 6 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
 
 **Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
 1 April to 20 May; weeks 3+4 = start date +19 to +31; 95 % confidence intervals from a bootstrap over years; linear

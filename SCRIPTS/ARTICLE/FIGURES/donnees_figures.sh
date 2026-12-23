@@ -2,7 +2,7 @@
 # Data for the figures, one task per figure. Usage: sbatch donnees_figures.sh, then figures_article.py
 #SBATCH --job-name=figdat
 #SBATCH --qos=nf
-#SBATCH --array=1-3,5
+#SBATCH --array=1-4,6
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
 #SBATCH --time=00:40:00

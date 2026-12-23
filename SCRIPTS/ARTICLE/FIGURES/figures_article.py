@@ -1,4 +1,4 @@
-"""The five article figures with their captions: one PDF (one page each) and one PNG per figure.
+"""The six article figures with their captions: one PDF (one page each) and one PNG per figure.
 
 Usage: figures_article.py    (after donnees_figures.sh and ANALYSE/analyser.sh)
 Output: PLOTS/ARTICLE/figures_article.pdf and figure<N>.png
@@ -160,6 +160,40 @@ def figure2():
 # --- Figure 3 ----------------------------------------------------------------
 def figure3():
     z = np.load(DATA + 'fig3.npz')
+    levels = np.arange(-.6, .61, .1)
+    lon2d, lat2d = np.meshgrid(z['lon'], z['lat'])
+    fig = plt.figure(figsize=(PAGE_WIDTH, 4.1))
+    grid = fig.add_gridspec(1, 2, left=.07, right=.97, top=.93, bottom=.5, wspace=.06)
+    for j, season in enumerate(SEASON_NAMES):
+        ax = fig.add_subplot(grid[0, j], projection=MAP)
+        low, high = z[season + '_ic']
+        significant = (low > 0) | (high < 0)
+        mesh = ax.pcolormesh(z['lon'], z['lat'], z[season], cmap=DIVERGING, norm=BoundaryNorm(levels, 256),
+                             transform=LATLON, rasterized=True)
+        ax.scatter(lon2d[significant], lat2d[significant], s=1.2, c=INK, lw=0, transform=LATLON)
+        decorate_map(ax, (0, 180, 21, 78), left_labels=j == 0, bottom_labels=True)
+        ax.set_title(f'({"ab"[j]}) {SEASON_NAMES[season]}')
+    horizontal_colourbar(fig, mesh, [.3, .43, .42, .022], 'Correlation with Northeast Asia at days 19–31',
+                         ticks=np.arange(-.6, .61, .3))
+
+    def text(season, region):
+        value, low, high = z[f'{season}_{region}']
+        return f'{value:.2f} [{low:.2f}, {high:.2f}]'.replace('-', '−')
+
+    save(fig, 3, (
+        'Observed precursors of Northeast Asian temperature (ERA5, 1980–2024). Correlation between 2 m temperature '
+        'at each grid cell at days 12–18 and the mean over Northeast Asia (solid box) at days 19–31, for all '
+        'start dates in (a) winter and (b) spring. Dots: 95 % confidence interval (bootstrap over years) excludes zero, without '
+        'correction for multiple testing. The western Siberian box (dashed) was chosen from maps of this kind; its '
+        'mean gives a correlation of ' + text('hiver', 'SibOcc') + ' in winter and ' + text('printemps', 'SibOcc')
+        + ' in spring, against ' + text('hiver', 'boite') + ' and ' + text('printemps', 'boite') + ' for Northeast '
+        'Asia itself at days 12–18. Given the latter, the partial correlation of western Siberia is '
+        + text('hiver', 'partiel') + ' in winter.'))
+
+
+# --- Figure 4 ----------------------------------------------------------------
+def figure4():
+    z = np.load(DATA + 'fig4.npz')
     levels = np.arange(-3, 3.01, .5)
     lon, lat, lags = z['lon'], z['lat'], z['lag']
     lon2d, lat2d = np.meshgrid(lon, lat)
@@ -202,7 +236,7 @@ def figure3():
                              fontproperties={'size': 7})
     horizontal_colourbar(fig, filled, [.26, .235, .42, .012],
                          '850 hPa temperature anomaly (K per s.d. of the western Siberian index)')
-    save(fig, 3, (
+    save(fig, 4, (
         'Eastward progression of the western Siberian temperature anomaly in ERA5 (1979–2024). Daily 850 hPa '
         'temperature anomalies are regressed on the standardised 7-day mean 2 m temperature of western Siberia, '
         'centred on lag 0, for index dates from 25 January to 25 March (winter) and 16 April to 4 June (spring). '
@@ -212,7 +246,7 @@ def figure3():
         '1300 m). One standard deviation of the index is computed separately for each season.'))
 
 
-# --- Figure 4 ----------------------------------------------------------------
+# --- Figure 5 ----------------------------------------------------------------
 def read_budget(source, season):
     """{term: (value, low, high)} for lags -3 to +3, from the text output of the budget scripts."""
     if source == 'era':
@@ -232,7 +266,7 @@ def read_budget(source, season):
     return terms
 
 
-def figure4():
+def figure5():
     # Term names in the ERA5 and model files, and label
     terms = (('adv vent moyen', 'adv vent moyen', 'Mean wind ×\nT anomaly'),
              ('adv vent anormal', 'vent anormal', 'Anomalous wind ×\nmean T gradient'),
@@ -259,7 +293,7 @@ def figure4():
         ax.set_title(f'({"ab"[i]}) {SEASON_NAMES[season]}')
     fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COLOURS[s], label=NAMES[s]) for s in sources],
                loc='upper center', ncol=4, frameon=False, fontsize=8)
-    save(fig, 4, (
+    save(fig, 5, (
         '850 hPa temperature budget over Northeast Asia around the time of a western Siberian warm anomaly (lags −3 '
         'to +3 days), in ERA5 (1979–2024) and in the individual members of the three re-forecast systems, in (a) '
         'winter and (b) spring. Terms are regressed on the standardised western Siberian index, which is centred on '
@@ -269,9 +303,9 @@ def figure4():
         '00 UTC fields.'))
 
 
-# --- Figure 5 ----------------------------------------------------------------
-def figure5():
-    z = np.load(DATA + 'fig5.npz')
+# --- Figure 6 ----------------------------------------------------------------
+def figure6():
+    z = np.load(DATA + 'fig6.npz')
     fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_WIDTH, 6), sharey=True,
                                       gridspec_kw={'width_ratios': (1.45, 1)})
     fig.subplots_adjust(left=.08, right=.97, top=.86, bottom=.38, wspace=.08)
@@ -307,7 +341,7 @@ def figure5():
     for model in MODELS:
         value, low, high = z[f'{model}_hiver_force'][2]
         differences.append(f'{NAMES[model]} {value:+.2f} [{low:+.2f}, {high:+.2f}]'.replace('-', '−'))
-    save(fig, 5, (
+    save(fig, 6, (
         'Western Siberia as a source of winter predictability for Northeast Asia. (a) Correlation between 2 m '
         'temperature anomalies over western Siberia at days 12–18 and over Northeast Asia at days 19–31: both '
         'observed (ERA5, at the start dates and years of each system), both forecast, and forecast Siberia against '
@@ -320,6 +354,6 @@ def figure5():
 
 os.makedirs(PLOTS, exist_ok=True)
 with PdfPages(PLOTS + 'figures_article.pdf') as pdf:
-    for figure in (figure1, figure2, figure3, figure4, figure5):
+    for figure in (figure1, figure2, figure3, figure4, figure5, figure6):
         figure()
 print('ok')

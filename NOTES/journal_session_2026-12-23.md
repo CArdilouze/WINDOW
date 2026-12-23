@@ -306,3 +306,9 @@ Scripts `$PERM/TEST_C3/regions.py` (anciennes versions, 1996-2013, `rg_*.txt`) e
 - **Hiver : l'Eurasie ne se distingue pas de l'Europe** (aucun écart significatif). Elle devance l'Amérique du Nord de justesse chez rums seulement ([0,00 0,45]), plus sur 2005-2020. L'avance vue dans les anciennes versions n'est pas confirmée.
 - **Boîte :** plus haute maille médiane dans les trois modèles, mais écarts presque tous non significatifs.
 - **Printemps :** l'Europe perd tout son skill, l'Amérique du Nord garde le sien. « Le printemps est l'état normal » vaut pour l'Eurasie, pas pour tout l'hémisphère.
+
+## Correction : la Sibérie occidentale prévoit-elle la boîte « mieux » que la boîte elle-même ?
+- **Non démontré.** C2 donnait 0,55 contre 0,41, avec des inits hebdomadaires depuis le 14/01. Selon le jour de départ, la persistance locale varie de 0,42 à 0,48 ; la Sibérie reste à 0,53-0,54.
+- **Avec toutes les inits du 10/01 au 10/03 (ERA5 1980-2024) :** Sibérie 0,53 [0,43 0,62], boîte 0,45 [0,34 0,54], écart +0,09 [-0,02 0,19], non significatif.
+- **Ce qui tient :** l'apport propre de la Sibérie, corrélation partielle 0,44 [0,34 0,52] ; de 0,39 à 0,48 sur trois sous-périodes de 15 ans. Printemps : 0,11 [-0,01 0,23] en simple.
+- **À écrire :** « au moins aussi bien, et en plus de la persistance locale ». Figure 3 de l'article (`FIGURES/donnees_figures.py 3`).
