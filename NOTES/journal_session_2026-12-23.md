@@ -233,3 +233,17 @@ Avec un opérateur z500 → t2m propre à chaque monde (`var_carte.py`, `vc_*.tx
 
 ## C5 : bilan de température à 850 hPa (en cours)
 ERA5 u, v, w, t à 850 et t à 700/925, moyennes journalières, 1,5°, janvier-juin 1979-2024 : `$PERM/TEST_C5/era5_850.py` → `/hpcperm/tow/ERA5_850/`.
+
+## Le printemps est-il l'état normal ? (question de l'utilisateur : la chute peut être une limite naturelle de prévisibilité)
+- **Test (`$PERM/TEST_C3/normal.py`, `no_0..2.txt`) :** même skill pour 294 régions de même taille (23° x 41°, au moins 60 % de terre, entre 26 et 74N, 0 et 196E), versions 2025. Régions très chevauchantes : rangs indicatifs.
+
+| Skill sem. 3+4 | ecmf | lfpw | rums |
+|---|---|---|---|
+| Hiver, boîte / médiane des autres | 0,57 / 0,45 | 0,45 / 0,41 | 0,36 / 0,32 |
+| Printemps, boîte / médiane des autres | 0,10 / 0,16 | 0,19 / 0,15 | 0,20 / 0,16 |
+| Chute, boîte / médiane des autres | 0,47 / 0,28 | 0,26 / 0,26 | 0,16 / 0,16 |
+
+- **Au printemps, la boîte est dans la norme** (aucun écart significatif). **En hiver**, elle est un peu au-dessus de la médiane, non significatif. La chute est générale ; plus forte sur la boîte seulement pour ecmf, de justesse ([+0,01 +0,33]).
+- **ERA5, boîte, hiver → printemps :** corrélation J+12..18 → cible 0,43 → 0,19 ; écart-type 1,74 → 0,72 K ; lien avec la Sibérie occidentale 0,55 → 0,14. Compatible avec une limite naturelle.
+- **Non démontré :** que la limite soit atteinte (potentiel des modèles 0,40 à 0,51 au printemps, sur la boîte) ; que l'hiver soit exceptionnel sur l'année entière (pas d'été ni d'automne en versions 2025).
+- **Décision :** le printemps devient l'état de référence ; l'article cherche ce qui rend l'hiver prévisible. À faire : situer l'Eurasie par rapport à l'Europe et à l'Amérique du Nord.

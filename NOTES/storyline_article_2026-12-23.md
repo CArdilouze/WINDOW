@@ -7,7 +7,10 @@ En hiver, t2m est prévisible à 3-4 semaines à l'échelle de l'Eurasie, dans t
 
 **Titre possible :** *Wintertime subseasonal predictability of Eurasian temperature and its springtime loss over northern China and Mongolia*
 
-**Question centrale (validée le 23/12) :** d'où vient la prévisibilité hivernale de t2m en Asie du Nord-Est en semaines 3+4, et pourquoi les modèles restent-ils trop confiants quand elle disparaît au printemps ?
+**Question centrale (validée le 23/12, révisée le même jour) :** qu'est-ce qui rend t2m prévisible en semaines 3+4 en hiver en Eurasie, et en particulier en Asie du Nord-Est ?
+
+- **Le printemps est l'état de référence**, pas une anomalie à expliquer : le skill de la boîte y est celui des autres régions d'Eurasie de même taille. Valable pour l'Eurasie seulement : en Amérique du Nord, trois des quatre anciennes versions ont plus de skill au printemps qu'en hiver (à confirmer en versions 2025). La confiance excessive des modèles au printemps devient un résultat secondaire.
+- **Ne pas écrire** que l'Asie du Nord-Est est exceptionnelle en hiver (un peu au-dessus de la médiane, non significatif), ni que la limite de prévisibilité est atteinte au printemps.
 
 - **« Asie du Nord-Est » = la boîte** (35-58°N, 105-146°E), à définir à la première mention ; éviter « Asie de l'Est ».
 - **Mécanisme physique visé : l'hiver.** Candidat : transport vers l'est, dans les basses couches, de l'anomalie de Sibérie occidentale. À tester par un bilan de température à 850 hPa (voir C5).
