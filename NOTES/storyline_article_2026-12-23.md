@@ -3,7 +3,7 @@
 Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (moyenne régionale, tendance retirée), versions récentes sauf mention contraire.
 
 ## Message principal
-1. En hiver, t2m est prévisible à 3-4 semaines en Eurasie, et jusqu'en Asie du Nord-Est, dans trois systèmes S2S récents.
+1. En hiver, t2m est prévisible à 3-4 semaines dans le nord de l'Eurasie, et jusqu'en Asie du Nord-Est, dans trois systèmes S2S récents.
 2. En Asie du Nord-Est, une partie de ce skill vient de l'ouest : le vent moyen d'hiver y transporte l'anomalie de température de Sibérie occidentale, déjà prévue en semaines 2-3. Les trois modèles reproduisent ce transport.
 3. Au printemps, ce transport disparaît presque, et la Sibérie prévue ne renseigne plus sur l'Asie du Nord-Est, même quand elle est encore bien prévue.
 
@@ -11,12 +11,16 @@ Synthèse des journaux du 19 au 23/12. Chiffres : ACC de t2m en semaines 3+4 (mo
 
 **Titre possible :** *Winter westerly transport of Siberian temperature anomalies as a source of subseasonal predictability in Northeast Asia* (à discuter)
 
-**Question centrale (validée le 23/12, révisée le même jour) :** qu'est-ce qui rend t2m prévisible en semaines 3+4 en hiver en Eurasie, et en particulier en Asie du Nord-Est ?
+**Question centrale (validée le 23/12, révisée le même jour) :** qu'est-ce qui rend t2m prévisible en semaines 3+4 en hiver dans le nord de l'Eurasie, et en particulier en Asie du Nord-Est ?
 
 - **Le printemps est l'état de référence**, pas une anomalie à expliquer : le skill de la boîte y est celui des autres régions d'Eurasie de même taille. Valable pour l'Eurasie seulement : en versions 2025, l'Amérique du Nord garde son skill au printemps, alors que l'Europe perd le sien. La confiance excessive des modèles au printemps devient un résultat secondaire.
 - **Ne pas écrire** que l'Asie du Nord-Est est exceptionnelle en hiver (un peu au-dessus de la médiane, non significatif), ni que la limite de prévisibilité est atteinte au printemps.
 
-- **« Asie du Nord-Est » = la boîte** (35-58°N, 105-146°E), à définir à la première mention ; éviter « Asie de l'Est ».
+- **Noms des zones (décidés le 23/12), à définir à la première mention :**
+  - « Northeast Asia » / Asie du Nord-Est = la boîte (35-58°N, 105-146°E) ; éviter « East Asia ».
+  - « western Siberia » = 50-65°N, 60-100°E, nord du Kazakhstan compris.
+  - « northern Eurasia » / nord de l'Eurasie = 40-70°N, 40-150°E. Dans ce document, « Eurasie » désigne cette zone (sauf dans la comparaison des régions de même taille). Elle exclut presque toute l'Europe et le sud de l'Asie.
+  - Les moyennes régionales comprennent la mer ; les cartes et la comparaison des continents sont sur terre seulement.
 - **Mécanisme physique d'hiver (C5, fait) :** transport par le vent moyen, dans les basses couches, de l'anomalie de Sibérie occidentale. Vu dans ERA5 et dans les trois modèles.
 - **Eurasie contre autres continents :** en hiver, elle ne se distingue pas de l'Europe en versions récentes. Ne pas présenter l'Eurasie comme la zone la plus prévisible.
 - **Printemps :** le dernier test de cause (neige prévue) est négatif. La cause reste ouverte ; les pistes écartées (AO, ENSO, neige initiale et prévue, creux de circulation) vont en supplément.

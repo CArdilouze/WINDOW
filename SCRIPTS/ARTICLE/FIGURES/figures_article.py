@@ -18,7 +18,7 @@ from matplotlib.colors import BoundaryNorm, LinearSegmentedColormap
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
-from article_tools import DATA, MAX_OROGRAPHY, MODELS, NE_ASIA, PLOTS, RESULTS, W_SIBERIA
+from article_tools import DATA, EURASIA, MAX_OROGRAPHY, MODELS, NE_ASIA, PLOTS, RESULTS, W_SIBERIA
 
 # --- Style -------------------------------------------------------------------
 NAMES = {'era': 'ERA5', 'ecmf': 'ECMWF', 'lfpw': 'CNRM', 'rums': 'HMCR'}
@@ -28,6 +28,7 @@ INK, GREY, AXIS, GRID = '#191919', '#666666', '#9c9c9c', '#ececec'
 DIVERGING = LinearSegmentedColormap.from_list(
     'diverging', ['#0e3d7e', '#257de0', '#9dc8f7', '#efefef', '#f6b3b0', '#dc3c3d', '#7d1518'])
 DASHED = (0, (3, 1.5))
+EURASIA_COLOUR = '#6a4ce2'
 PAGE_WIDTH = 8.27                               # inches (A4)
 LATLON = ccrs.PlateCarree()
 MAP = ccrs.PlateCarree(central_longitude=100)
@@ -37,9 +38,9 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.edgecol
 
 
 # --- Helpers -----------------------------------------------------------------
-def draw_box(ax, box, style='-'):
+def draw_box(ax, box, style='-', colour=INK):
     lat0, lat1, lon0, lon1 = box
-    ax.plot([lon0, lon1, lon1, lon0, lon0], [lat0, lat0, lat1, lat1, lat0], color=INK, lw=1.3, ls=style,
+    ax.plot([lon0, lon1, lon1, lon0, lon0], [lat0, lat0, lat1, lat1, lat0], color=colour, lw=1.3, ls=style,
             transform=LATLON, zorder=5)
 
 
@@ -83,7 +84,7 @@ def figure1():
     levels = np.arange(-.8, .81, .1)
     lon2d, lat2d = np.meshgrid(z['lon'], z['lat'])
     fig = plt.figure(figsize=(PAGE_WIDTH, 6.9))
-    grid = fig.add_gridspec(3, 2, left=.07, right=.97, top=.96, bottom=.27, hspace=.02, wspace=.06)
+    grid = fig.add_gridspec(3, 2, left=.07, right=.97, top=.93, bottom=.26, hspace=.02, wspace=.06)
     for i, model in enumerate(MODELS):
         for j, season in enumerate(SEASON_NAMES):
             ax = fig.add_subplot(grid[i, j], projection=MAP)
@@ -93,8 +94,13 @@ def figure1():
             mesh = ax.pcolormesh(z['lon'], z['lat'], acc, cmap=DIVERGING, norm=BoundaryNorm(levels, 256),
                                  transform=LATLON, rasterized=True)
             ax.scatter(lon2d[significant], lat2d[significant], s=1.2, c=INK, lw=0, transform=LATLON)
+            draw_box(ax, EURASIA, colour=EURASIA_COLOUR)
             decorate_map(ax, (0, 180, 21, 78), left_labels=j == 0, bottom_labels=i == 2)
             ax.set_title(f'({"abcdef"[2 * i + j]}) {NAMES[model]}, {SEASON_NAMES[season].lower()}')
+    fig.legend(handles=[Line2D([], [], color=EURASIA_COLOUR, lw=1.3, label='Northern Eurasia'),
+                        Line2D([], [], color=INK, lw=1.3, ls=DASHED, label='Western Siberia'),
+                        Line2D([], [], color=INK, lw=1.3, label='Northeast Asia')],
+               loc='upper center', ncol=3, frameon=False, fontsize=8)
     horizontal_colourbar(fig, mesh, [.3, .215, .42, .014], 'Anomaly correlation (weeks 3+4)',
                          ticks=np.arange(-.8, .81, .4))
     save(fig, 1, (
@@ -102,8 +108,9 @@ def figure1():
         '11-member ensemble mean and ERA5 for forecasts started in winter (10 January–10 March; a, c, e) and spring '
         '(1 April–20 May; b, d, f), for ECMWF (2005–2024), CNRM (1999–2024) and HMCR (1991–2020), on 3° grid cells. '
         'Linear trends are removed. Dots: 95 % confidence interval (bootstrap over years) excludes zero, without '
-        'correction for multiple testing. Solid box: Northeast Asia (35–58°N, 105–146°E); dashed box: western '
-        'Siberia (50–65°N, 60–100°E).'))
+        'correction for multiple testing. Boxes: regions averaged in the '
+        'following figures, northern Eurasia (40–70°N, 40–150°E; purple), western Siberia (50–65°N, 60–100°E, including '
+        'northern Kazakhstan; dashed) and Northeast Asia (35–58°N, 105–146°E; solid black).'))
 
 
 # --- Figure 2 ----------------------------------------------------------------
@@ -117,7 +124,7 @@ def figure2():
     fig.subplots_adjust(left=.08, right=.97, top=.9, bottom=.27, hspace=.2, wspace=.08)
     for j, model in enumerate(MODELS):
         x = day_of_year(z[f'{model}_md'])
-        for i, (region, title) in enumerate((('Eurasie', 'Eurasia'), ('boite', 'Northeast Asia'))):
+        for i, (region, title) in enumerate((('Eurasie', 'northern Eurasia'), ('boite', 'Northeast Asia'))):
             ax = axes[i, j]
             skill, low, high, potential = z[f'{model}_{region}'].T[:4]
             zero_line_and_grid(ax)
@@ -141,7 +148,8 @@ def figure2():
     fig.legend(handles=handles, loc='upper center', ncol=4, frameon=False, fontsize=8)
     save(fig, 2, (
         'Actual skill and potential predictability of regional-mean 2 m temperature at weeks 3+4, from January to '
-        'May, for Eurasia (40–70°N, 40–150°E; a–c) and Northeast Asia (d–f). Coloured lines: correlation of the mean '
+        'May, for northern Eurasia (a–c) and Northeast Asia (d–f), averaged over all grid points (land and sea) of the boxes '
+        'shown in Fig. 1. Coloured lines: correlation of the mean '
         'of 10 members with ERA5, with 95 % confidence interval (shading, bootstrap over years). Dashed lines: '
         'correlation of the same mean with the withheld member, averaged over the 11 members. Each value pools three '
         'consecutive start dates, so neighbouring values are not independent. Grey bands: start dates used as winter '
