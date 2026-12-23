@@ -10,6 +10,7 @@ Python: `/perm/tow/conda/window/bin/python`.
 | 3. All analyses | `ANALYSE/` | `sbatch --dependency=afterok:<job of step 2> analyser.sh` |
 | 4. Data for the figures | `FIGURES/` | `sbatch donnees_figures.sh` (after step 3) |
 | 5. PDF of the six figures with captions | `FIGURES/` | `figures_article.py` |
+| 6. PDF of the seven supplementary figures | `FIGURES/` | `figures_supplement.py` (after step 3) |
 
 **Shared code:** `article_tools.py` (paths, seasons, regions, statistics, 850 hPa budget) and
 `EXTRACTION/s2s_tools.py` (start dates and MARS requests).
@@ -25,6 +26,9 @@ Python: `/perm/tow/conda/window/bin/python`.
 | 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
+
+Supplementary figures S1 to S4 and S6 are drawn from the text results. S5 (initial mode) and S7 (spring circulation
+and snow) use results copied to `RESULTATS/SUPPLEMENT/`; their scripts are not included here yet.
 
 **Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
 1 April to 20 May; weeks 3+4 = start date +19 to +31; 95 % confidence intervals from a bootstrap over years; linear

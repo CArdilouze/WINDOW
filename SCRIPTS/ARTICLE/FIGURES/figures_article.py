@@ -352,8 +352,15 @@ def figure6():
         'Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
-os.makedirs(PLOTS, exist_ok=True)
-with PdfPages(PLOTS + 'figures_article.pdf') as pdf:
-    for figure in (figure1, figure2, figure3, figure4, figure5, figure6):
-        figure()
-print('ok')
+def make_pdf(name, figures):
+    """Draw the figures, one page each. `save` writes to the global `pdf`."""
+    global pdf
+    os.makedirs(PLOTS, exist_ok=True)
+    with PdfPages(PLOTS + name) as pdf:
+        for figure in figures:
+            figure()
+    print('ok')
+
+
+if __name__ == '__main__':
+    make_pdf('figures_article.pdf', (figure1, figure2, figure3, figure4, figure5, figure6))

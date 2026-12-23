@@ -73,20 +73,21 @@ Answer the three questions of 1.4 in order. Implication: check in the forecast i
 
 ## Figures and tables
 Main: Figs 1-6 (`PLOTS/ARTICLE/figures_article.pdf`), Table 1 (re-forecasts).
+Supplement: Figs S1-S7 (`PLOTS/ARTICLE/figures_supplement.pdf`).
 
 | Supplement | Status |
 |---|---|
-| S1. Skill on the common period 2005-2020 | Results exist (Figs 1, 5 and 6) |
-| S2. Skill with trends kept | Results exist |
-| S3. Former versions, with BoM | Results exist |
-| S4. Skill over Europe and North America | Results exist |
-| S5. Initial mode (AO+ / warm Eurasia) and persistence | Results exist |
-| S6. Potential predictability: method and values | Results exist |
-| S7. Spring: snow and circulation tests | Results exist; HMCR snow not reliable |
+| S1. Skill on the common period 2005-2020 | Drawn (Figs 1, 5 and 6) |
+| S2. Skill with trends kept | Drawn |
+| S3. Former versions, with BoM | Drawn |
+| S4. Skill over Europe and North America | Drawn |
+| S5. Initial mode (AO+ / warm Eurasia) and persistence | Drawn |
+| S6. Potential predictability: method and values | Drawn |
+| S7. Spring: snow and circulation tests | Drawn; HMCR snow not reliable |
 
 ## Still to do before writing
-1. **[TODO]** Supplement figures: draw them from existing results.
-2. **[TODO]** Literature: advection and downstream influence of Siberian anomalies, winter monsoon, S2S skill over Eurasia, overconfidence of S2S systems.
+1. **[TODO]** Literature: advection and downstream influence of Siberian anomalies, winter monsoon, S2S skill over Eurasia, overconfidence of S2S systems.
+2. **[TODO]** Scripts behind S5 and S7 (`/perm/tow/TEST_MCA/modes.py`, `/perm/tow/TEST_C3/circ_mod.py`, `circ_verif.py`, `neige_mod.py`): clean and move into `SCRIPTS/ARTICLE/`.
 
 ## Do not write
 "Early-March window"; "Eurasia is the most predictable continent"; "all the skill comes from Siberia"; "the link disappears in spring" (it weakens strongly); "cause" or "driver" for the statistical links; "skill is highest in winter" (year not covered).

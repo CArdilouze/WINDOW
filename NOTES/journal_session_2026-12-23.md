@@ -312,3 +312,10 @@ Scripts `$PERM/TEST_C3/regions.py` (anciennes versions, 1996-2013, `rg_*.txt`) e
 - **Avec toutes les inits du 10/01 au 10/03 (ERA5 1980-2024) :** Sibérie 0,53 [0,43 0,62], boîte 0,45 [0,34 0,54], écart +0,09 [-0,02 0,19], non significatif.
 - **Ce qui tient :** l'apport propre de la Sibérie, corrélation partielle 0,44 [0,34 0,52] ; de 0,39 à 0,48 sur trois sous-périodes de 15 ans. Printemps : 0,11 [-0,01 0,23] en simple.
 - **À écrire :** « au moins aussi bien, et en plus de la persistance locale ». Figure 3 de l'article (`FIGURES/donnees_figures.py 3`).
+
+## Contrôle du bilan sur 2005-2020
+- **Mêmes conclusions que sur les périodes complètes.** Réchauffement de la boîte par le vent moyen en hiver, modèle / ERA5 (K/jour) : ecmf 0,30 / 0,36 ; lfpw 0,33 / 0,36 ; rums 0,29 / 0,40 (seul écart significatif). Printemps : 0,06 à 0,10 dans les modèles.
+
+## Figures du supplément
+- S1 à S7 tracées par `SCRIPTS/ARTICLE/FIGURES/figures_supplement.py`, à partir de résultats existants, sans nouveau calcul. PDF : `PLOTS/ARTICLE/figures_supplement.pdf`.
+- **Reste à faire :** bibliographie, rangement des scripts de S5 et S7 (encore dans `$PERM/TEST_MCA` et `$PERM/TEST_C3`), puis rédaction.
