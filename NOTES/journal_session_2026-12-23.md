@@ -231,9 +231,6 @@ Avec un opérateur z500 → t2m propre à chaque monde (`var_carte.py`, `vc_*.tx
 - **Seuil de neige :** à 5 kg/m2 au lieu de 8, les liens neige-t2m bougent de 0,03 au plus (ecmf et rums, printemps) ; conclusions inchangées. Non testable pour lfpw.
 - **Pour l'article :** cause de la chute de printemps laissée ouverte, avec ce qui ne l'explique pas (AO, ENSO, neige initiale et prévue, creux de circulation) et ce qui n'est pas testé (humidité du sol, flux). Le mécanisme physique se cherche désormais sur l'hiver (C5).
 
-## C5 : bilan de température à 850 hPa (en cours)
-ERA5 u, v, w, t à 850 et t à 700/925, moyennes journalières, 1,5°, janvier-juin 1979-2024 : `$PERM/TEST_C5/era5_850.py` → `/hpcperm/tow/ERA5_850/`.
-
 ## Le printemps est-il l'état normal ? (question de l'utilisateur : la chute peut être une limite naturelle de prévisibilité)
 - **Test (`$PERM/TEST_C3/normal.py`, `no_0..2.txt`) :** même skill pour 294 régions de même taille (23° x 41°, au moins 60 % de terre, entre 26 et 74N, 0 et 196E), versions 2025. Régions très chevauchantes : rangs indicatifs.
 
@@ -247,3 +244,23 @@ ERA5 u, v, w, t à 850 et t à 700/925, moyennes journalières, 1,5°, janvier-j
 - **ERA5, boîte, hiver → printemps :** corrélation J+12..18 → cible 0,43 → 0,19 ; écart-type 1,74 → 0,72 K ; lien avec la Sibérie occidentale 0,55 → 0,14. Compatible avec une limite naturelle.
 - **Non démontré :** que la limite soit atteinte (potentiel des modèles 0,40 à 0,51 au printemps, sur la boîte) ; que l'hiver soit exceptionnel sur l'année entière (pas d'été ni d'automne en versions 2025).
 - **Décision :** le printemps devient l'état de référence ; l'article cherche ce qui rend l'hiver prévisible. À faire : situer l'Eurasie par rapport à l'Europe et à l'Amérique du Nord.
+
+## C5 : bilan de température à 850 hPa (ERA5). Un mécanisme pour l'hiver
+- **Données :** ERA5 u, v, w, t à 850 et t à 700/925, moyennes journalières, 1,5°, janvier-juin 1979-2024 (`$PERM/TEST_C5/era5_850.py` → `/hpcperm/tow/ERA5_850/`). Scripts `bilan.py` (`b_0..1.txt`), `echange.py` (`e_0.txt`).
+- **Méthode :** termes moyennés sur la boîte (points au-dessus de 1300 m exclus, 9 %), régressés sur t2m de Sibérie occidentale (SO, moyenne 7 j centrée sur J0, normalisée). K/jour par écart-type.
+
+| Après une SO chaude, de J-3 à J+3 | Hiver | Printemps |
+|---|---|---|
+| Vent moyen × anomalie de température | **+0,41 [0,36 0,46]** | +0,04 [0,01 0,08] |
+| Vent anormal × température moyenne | -0,16 [-0,24 -0,08] | -0,17 [-0,24 -0,10] |
+| Non linéaire | -0,03 | +0,10 |
+| Vertical | 0,00 | -0,03 |
+| Résidu | -0,07 | +0,09 |
+| Tendance | +0,16 [0,13 0,19] | +0,04 |
+
+- **Hiver :** le vent moyen transporte l'anomalie jusqu'à la boîte. À 40-60N, le maximum de T' passe de 75-90E à J0 à 105-120E vers J+2 et 120-135E vers J+5. Boîte : +0,87 K à J-3..J+3, +1,43 à J+4..J+10, +0,57 [0,30 0,82] à J+11..J+20. L'anomalie est ensuite amortie (résidu -0,20 à J+4..J+10).
+- **Stable :** advection par le vent moyen +0,35 / +0,32 / +0,33 (1979-1993, 1994-2008, 2009-2024 ; J-3..J+10).
+- **Printemps :** l'anomalie s'amortit sur place, presque plus rien n'arrive à l'est de 120E.
+- **Pourquoi ? Échange des vents (J-3..J+10, K/j) :** T' et vent d'hiver +0,33 ; T' d'hiver avec vent de printemps +0,12 ; T' de printemps avec vent d'hiver +0,05 ; T' et vent de printemps +0,03. Les deux changent : le vent moyen (de 4,7 / -3,6 m/s au 1er février à 3,3 / -0,4 au 1er mai, u / v : fin du flux de nord-ouest de la mousson d'hiver) et surtout la forme de l'anomalie, qui n'atteint plus la boîte.
+- **Limites :** le bilan ne se ferme qu'en partie au jour le jour (r = 0,83 hiver, 0,81 printemps ; pente 0,63 et 0,62), à cause des moyennes journalières, de la grille et des processus non mesurés (turbulence, rayonnement). Sur la composite d'hiver J-3..J+3, le résidu est petit (-0,07 contre +0,41). Régression : diagnostic, pas preuve de causalité. L'essentiel du transport se fait en 10 jours environ ; en semaines 3+4, il reste surtout la persistance de ce qui est arrivé.
+- **Suite :** même bilan dans les modèles (u, v, t à 850 des versions 2025).
