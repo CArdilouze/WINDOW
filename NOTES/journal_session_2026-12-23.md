@@ -58,7 +58,30 @@
 ### Bilan
 La chute de printemps sur la boîte vient surtout d'une **perte de prévisibilité réelle** : le lien amont → boîte disparaît dans les obs, et aucune correction testée ne rend de skill.
 
+## MCA décalée (ERA5 1980-2024) : un signal AO + t2m présent avant l'init, réel mais modeste
+- **Scripts :** `$PERM/TEST_MCA/` : `prep.py`, `mca.py` (`mca_*.txt`), `mca_v2.py` (`v2_*.txt`), `modes.py` (`modes.txt`, `modes1.png`).
+- **Méthode :** champ X (20-90N, 3°) avant l'init → t2m eurasienne (40-70N, 40-150E) en semaines 3+4. Validation croisée (VC) par année entière : climatologie, tendance, EOF (40 PC) et modes refaits à chaque pli. Nul : permutation des années en bloc (500 tirages). CCA à 5 PC en contrôle. 15 cas (5 champs × 3 périodes), sans correction pour tests multiples ; plus petite p-valeur possible : 0,002.
+- **Témoin** (t2m J+12..J+18) : ACC de 0,65 sur l'Eurasie en hiver. La méthode retrouve bien le précurseur connu.
+
+| ACC en VC, 1 mode (p) | Eurasie, plateau | Boîte, plateau | Eurasie, transition | Eurasie, printemps | Boîte, printemps |
+|---|---|---|---|---|---|
+| z500 J-7..J-1 | **0,30** (0,002) | **0,25** (0,002) | 0,15 (0,06) | -0,03 | -0,23 |
+| t2m J-7..J-1 | **0,32** (0,002) | **0,25** (0,002) | 0,13 (0,13) | 0,08 (0,14) | 0,10 (0,06) |
+| t2m J-30..J-1 | **0,34** (0,002) | **0,28** (0,002) | 0,19 (0,06) | -0,33 | 0,08 (0,11) |
+| z50 J-30..J-1 | 0,22 (0,03) | 0,07 (0,20) | **0,36** (0,002) | 0,16 (0,05) | -0,18 |
+
+- **Correction du test sur années séparées :** la première version (`mca.py`) extrapolait la tendance apprise sur 1996-2013, d'où un faux signal commun (ACC jusqu'à 0,58). **Ne pas utiliser ces lignes de `mca_*.txt`.** Dans `mca_v2.py`, tendance calculée dans chaque sous-échantillon. Pour l'Eurasie en hiver, 1 mode :
+  - t2m 30 j : 0,31 et 0,37 (p = 0,017 et 0,002) ; t2m 7 j : 0,30 et 0,28 (0,011 et 0,003). Robuste dans les deux sens.
+  - z500 : 0,29 et 0,15 (0,002 et 0,09). Moins net.
+  - z50, plateau : -0,01 et 0,34. Non robuste. z50, transition : 0,40 et 0,40 (0,015 et 0,009). Robuste.
+- **Tendance quadratique :** mêmes résultats en VC à 0,03 près pour le plateau et z50 en transition.
+- **Nature du mode d'hiver :** les modes de z500 et de t2m décrivent le même signal (r entre scores 0,56 à 0,79). Celui de z500 est quasiment l'AO de la semaine avant l'init (r = 0,87), associée à une Eurasie déjà chaude. Le mode de z50 est la calotte polaire (|r| = 0,99) : la MCA n'apporte rien de plus que l'indice.
+- **Lien avec le précurseur :** faible (r = 0,23 à 0,29 avec la Sibérie occidentale à J+12..J+18, 0,31 à 0,39 avec Europe/Russie à J+7..J+13). Le signal initial n'explique donc qu'une petite part de sa mise en place.
+- **Skill des modèles sans le mode t2m 30 j, Eurasie, plateau :** ecmf 0,58 → 0,42 ; lfpw 0,50 → 0,36 ; ecmf + lfpw 0,61 → 0,45 ; rums 0,40 → 0,25 (baisses significatives). Sur la boîte, baisse plus faible, significative pour rums seulement. Limite : le mode est appris sur toutes les années, y compris celles des prévisions.
+- **Conclusion Q1 :** l'état initial (AO+ et Eurasie chaude) porte une part réelle du skill d'hiver, plus que ne le disait le journal du 22/12 (« presque rien »). Mais la prévision statistique plafonne vers 0,3, contre 0,4 à 0,6 pour les modèles, et environ 60 à 75 % de leur skill eurasien reste sans ce mode.
+- **Conclusion Q2 :** au printemps, aucun champ initial testé ne prévoit nettement la boîte. C'est cohérent avec une perte de prévisibilité réelle.
+
 ## Suite du plan
 1. Fait : diagnostics clés. Reste, si la question du sur-couplage compte pour l'article : refaire r(X → prévision) avec des membres individuels (à réextraire, seules les moyennes d'ensemble sont stockées).
-2. MCA décalée dans ERA5 1979-2024 (z500, z50, t2m avant l'init → t2m eurasienne en semaines 3+4) : permutations et validation croisée par années entières, projection des prévisions, CCA à 5 PC en contrôle.
+2. Fait : MCA décalée.
 3. Storyline de l'article. Q2 est à reformuler : pourquoi le skill chute au printemps sur la boîte, et pourquoi les modèles divergent sur le reste de l'Eurasie.
