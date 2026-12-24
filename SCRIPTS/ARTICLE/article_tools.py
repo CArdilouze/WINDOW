@@ -9,6 +9,8 @@ Conventions
   linear trend is removed.
 * Confidence intervals (95 %) come from a bootstrap over years.
 """
+import glob
+
 import numpy as np
 import pandas as pd
 import xarray as xr
@@ -93,6 +95,13 @@ def by_year(values, times, years):
     return np.stack([values[times.year == y] for y in years])
 
 
+def window_mean(values, dates, starts, d0, d1):
+    """Mean of a daily (time, ...) array from each start date + d0 to + d1 (init, ...)."""
+    rows = dates.get_indexer(starts)
+    assert (rows + d0 >= 0).all() and (rows >= 0).all() and (rows + d1 < len(dates)).all()
+    return np.stack([values[i + d0:i + d1 + 1].mean(0) for i in rows]).astype('f8')
+
+
 # --- Regions and grids -------------------------------------------------------
 def region_mean(field, box):
     """Area-weighted mean over a box, for a DataArray with lat/lon coordinates."""
@@ -163,6 +172,21 @@ def load_era5_850(names, years):
             fields[n].append(ds[n].values[keep])
     lat, lon = ds.lat.values.astype('f8'), ds.lon.values.astype('f8')
     return {n: np.stack(x) for n, x in fields.items()}, lat, lon
+
+
+def load_era5_3deg(name):
+    """Daily ERA5 field on 3 degree blocks: values (time, lat, lon), dates, lat, lon."""
+    with np.load(f'{DATA}{name}_3deg.npz') as z:
+        return z['F'], pd.DatetimeIndex(z['t']), z['lat'], z['lon']
+
+
+def load_members(prefix, model, prepare):
+    """All files of one variable, each reduced by `prepare` (Dataset -> DataArray), sorted by start date."""
+    parts = []
+    for path in sorted(glob.glob(f'{MEMBERS}{prefix}_{model}_v2025_*.nc')):
+        with xr.open_dataset(path) as ds:
+            parts.append(prepare(ds).load())
+    return xr.concat(parts, 'init').sortby('init')
 
 
 def load_era5_regions():

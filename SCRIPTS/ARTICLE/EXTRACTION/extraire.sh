@@ -8,6 +8,7 @@
 #   1. s2s_t2m_recent.py, then s2s_t2m_membres.py
 #   2. era5_850.py (sbatch --array=0-5), then s2s_uvt850_membres.py
 #   3. ANALYSE/champs_3deg.py t2m, then s2s_t2m_ouest.py
+#   4. ANALYSE/champs_3deg.py z500, then s2s_z500_membres.py; s2s_sd_membres.py
 #SBATCH --job-name=extraire
 #SBATCH --qos=nf
 #SBATCH --array=0-2

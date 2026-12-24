@@ -5,14 +5,14 @@
 # Output: DATA/ARTICLE/RESULTATS/<script>[_arguments].txt
 #SBATCH --job-name=ana_art
 #SBATCH --qos=nf
-#SBATCH --array=0-30
+#SBATCH --array=0-37
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=40G
 #SBATCH --time=01:00:00
 #SBATCH --output=/home/tow/WINDOW/DATA/ARTICLE/RESULTATS/ana_%a.log
 OUT=${OUT:-/home/tow/WINDOW/DATA/ARTICLE/RESULTATS}      # can be changed, e.g. to test a new version
 
-commands=(skill_profils "bilan_era5 hiver" "bilan_era5 printemps" echange_vents)
+commands=(skill_profils "bilan_era5 hiver" "bilan_era5 printemps" echange_vents mode_initial)
 for model in ecmf lfpw rums; do
     commands+=(
         "previsibilite_potentielle $model"
@@ -24,6 +24,8 @@ for model in ecmf lfpw rums; do
         "lien_siberie_boite $model 2005-2020"
         "continents $model"
         "continents $model 2005-2020"
+        "circulation_boite $model"
+        "neige_boite $model"
     )
 done
 

@@ -2,9 +2,6 @@
 
 Usage: figures_supplement.py    (after ANALYSE/analyser.sh)
 Output: PLOTS/ARTICLE/figures_supplement.pdf and figureS<N>.png
-
-S5 and S7 read results copied to RESULTATS/SUPPLEMENT/ from earlier analyses, whose scripts
-are not in this repository yet: TEST_MCA/modes.py, TEST_C3/circ_mod.py, TEST_C3/neige_mod.py.
 """
 import re
 import sys
@@ -187,9 +184,9 @@ def figure_s5():
     for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
         for k, model in enumerate(MODELS):
             before, after, low, high = find(
-                'SUPPLEMENT/mode_initial.txt',
-                rf'{model}_v2025 .*?{region}: r obs \S+ previ \S+ skill {NUMBER} -> {NUMBER} d\[{NUMBER} {NUMBER}\]',
-                after=r'== plateau, mode 1 de t2m J-7\.\.J-1')
+                'mode_initial.txt',
+                rf'{model} {region}: r obs \S+ previ \S+ skill {NUMBER} -> {NUMBER} d\[{NUMBER} {NUMBER}\]',
+                after=r'== hiver, mode 1 de t2m J-7\.\.J-1')
             changes[region, model] = f'{NAMES[model]} [{low:+.2f}, {high:+.2f}]'.replace('-', '−')
             ax.plot([k - .12, k + .12], [before, after], color=COLOURS[model], lw=1.5, zorder=2)
             point(ax, k - .12, [before], COLOURS[model], 'hiver', 'o')
@@ -227,20 +224,23 @@ def figure_s6():
 
 def figure_s7():
     fig, axes = new_figure(2, ratios=(1.5, 1))
-    season_name = {'hiver': 'plateau', 'printemps': 'printemps'}
 
     def circulation(model, season):
         """Siberia -> 500 hPa height over Northeast Asia: observed (with interval) and members."""
-        values = find(f'SUPPLEMENT/circulation_{model}.txt',
-                      rf'z500 moyen boite .*?obs {VALUE_CI} membres {NUMBER}', after=rf'{season_name[season]}\n')
+        values = find(f'circulation_boite_{model}.txt',
+                      rf'Siberie -> z500 boite: obs {VALUE_CI} \| membres {NUMBER}', after=rf' {season}\n')
         return values[:3], values[3:]
 
     def snow(model, season):
         """Snow cover at days 12-18 -> t2m at days 19-31: members, satellite observations."""
-        values = find(f'SUPPLEMENT/neige_{model}.txt',
-                      rf'neige prec +-> t2m cible : membres {VALUE_CI} ERA5 {VALUE_CI} CDR {VALUE_CI}',
-                      after=rf'-- {season_name[season]}\n')
-        return values[6:], values[:3]
+        values = find(f'neige_boite_{model}.txt',
+                      rf'neige prec +-> t2m cible : membres {VALUE_CI} .*?\| CDR {VALUE_CI}', after=rf'-- {season}\n')
+        return values[3:], values[:3]
+
+    def corrected(model):
+        before, after = find(f'circulation_boite_{model}.txt', rf'skill boite brut {NUMBER} \| .*? corrigee {NUMBER}',
+                             after=' printemps\n')
+        return f'{NAMES[model]} {before:.2f} to {after:.2f}'
 
     compare(axes[0], MODELS, [('D', lambda m, s: circulation(m, s)[0]), ('o', lambda m, s: circulation(m, s)[1])])
     compare(axes[1], ('ecmf', 'lfpw'), [('D', lambda m, s: snow(m, s)[0]), ('o', lambda m, s: snow(m, s)[1])])
@@ -253,7 +253,7 @@ def figure_s7():
         'dates and years of each system) and in individual members (circles), in winter (filled) and spring (open). (a) '
         'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over Northeast Asia at '
         'days 19–31. In spring, the systems miss the observed downstream trough (negative correlation), but correcting '
-        'this link in the forecasts does not raise the skill (ECMWF 0.10 to 0.09, CNRM 0.19 to 0.18, HMCR 0.20 to 0.20). '
+        'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '
         '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over Northeast Asia; '
         'observed snow cover from the NOAA climate data record. The link is realistic in both systems. HMCR is not '
         'shown because its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '

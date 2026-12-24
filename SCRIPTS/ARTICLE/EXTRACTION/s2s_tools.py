@@ -61,7 +61,7 @@ def read_members(grib, names, first_day):
             if dim not in ds.dims:
                 ds = ds.expand_dims(dim)
         ds = ds.assign_coords(number=[0] if kind == 'cf' else ds.number.values)
-        ds = ds.drop_vars(['valid_time', 'heightAboveGround', 'isobaricInhPa'], errors='ignore')
+        ds = ds.drop_vars(['valid_time', 'heightAboveGround', 'isobaricInhPa', 'surface'], errors='ignore')
         parts.append(ds.transpose('time', 'number', 'step', 'latitude', 'longitude').load())
     ds = xr.concat(parts, 'number')
     days = (ds.step / np.timedelta64(1, 'D')).astype(int).values
@@ -70,12 +70,13 @@ def read_members(grib, names, first_day):
 
 
 def extract(model, prefix, out_dir, fields, names, steps, area, first_day, shape, check, offsets,
-            parity=None, allow_missing=0.):
+            parity=None, allow_missing=0., prepare=None, resolution=.005):
     """Extract all members, one NetCDF file per request; existing files are skipped.
 
     `shape` is the expected (day, lat, lon) size. `check` receives the dataset, raises
     an error if it does not look right, and returns a message for the log. `parity`
-    (0 or 1) keeps every other request, so that two jobs can share one model.
+    (0 or 1) keeps every other request, so that two jobs can share one model. `prepare`
+    is applied to the dataset first (new names, limits); `resolution` is that of the packed values.
     """
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
         for k, (version, starts) in enumerate(requests(model)):
@@ -89,6 +90,8 @@ def extract(model, prefix, out_dir, fields, names, steps, area, first_day, shape
             retrieve(model, version, starts, grib, fields, steps, area)
             ds = read_members(grib, names, first_day)
             os.remove(grib)
+            if prepare:
+                ds = prepare(ds)
 
             expected = dict(zip(('init', 'number', 'day', 'lat', 'lon'), (len(starts), N_MEMBERS) + shape))
             assert dict(ds.sizes) == expected, ds.sizes
@@ -98,8 +101,8 @@ def extract(model, prefix, out_dir, fields, names, steps, area, first_day, shape
                 ds = ds.assign_coords(lon=((ds.lon + 180) % 360) - 180).sortby('lon')
             message = check(ds)
 
-            # Packed as 16-bit integers (0.005 resolution); renamed only once complete
-            encoding = {v: {'dtype': 'int16', 'scale_factor': .005, 'add_offset': offsets[v], '_FillValue': -32768}
+            # Packed as 16-bit integers; renamed only once complete
+            encoding = {v: {'dtype': 'int16', 'scale_factor': resolution, 'add_offset': offsets[v], '_FillValue': -32768}
                         for v in ds}
             ds.astype('float32').to_netcdf(path + '.tmp', encoding=encoding)
             os.replace(path + '.tmp', path)

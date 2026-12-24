@@ -6,7 +6,7 @@ Python: `/perm/tow/conda/window/bin/python`.
 | Step | Folder | Command |
 |---|---|---|
 | 1. MARS extraction (long; files already present are skipped, except by `s2s_t2m_recent.py`) | `EXTRACTION/` | `sbatch extraire.sh <script.py>`, `champs_fixes.sh` |
-| 2. Regional series and 3° 2 m temperature | `ANALYSE/` | `sbatch preparer.sh` |
+| 2. Regional series, 3° fields, observed snow | `ANALYSE/` | `sbatch preparer.sh` |
 | 3. All analyses | `ANALYSE/` | `sbatch --dependency=afterok:<job of step 2> analyser.sh` |
 | 4. Data for the figures | `FIGURES/` | `sbatch donnees_figures.sh` (after step 3) |
 | 5. PDF of the six figures with captions | `FIGURES/` | `figures_article.py` |
@@ -14,6 +14,9 @@ Python: `/perm/tow/conda/window/bin/python`.
 
 **Shared code:** `article_tools.py` (paths, seasons, regions, statistics, 850 hPa budget) and
 `EXTRACTION/s2s_tools.py` (start dates and MARS requests).
+
+**Input not made here:** daily ERA5 (`SCRIPTS/PREPARE_DATA/download_era5_mars.sh`) and the NOAA/Rutgers snow cover
+record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 
 **Data:** members in `/hpcperm/tow/S2S_MEMBRES/`, ERA5 at 850 hPa in `/hpcperm/tow/ERA5_850/`, intermediate files in
 `DATA/ARTICLE/`, text results in `DATA/ARTICLE/RESULTATS/`, figures in `PLOTS/ARTICLE/`.
@@ -26,9 +29,10 @@ Python: `/perm/tow/conda/window/bin/python`.
 | 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
+| S5 | Share of the skill linked to the initial state | `mode_initial.py` |
+| S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
-Supplementary figures S1 to S4 and S6 are drawn from the text results. S5 (initial mode) and S7 (spring circulation
-and snow) use results copied to `RESULTATS/SUPPLEMENT/`; their scripts are not included here yet.
+All supplementary figures are drawn from the text results; S1 to S4 and S6 use the analyses of the main figures.
 
 **Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
 1 April to 20 May; weeks 3+4 = start date +19 to +31; 95 % confidence intervals from a bootstrap over years; linear

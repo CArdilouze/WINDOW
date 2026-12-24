@@ -86,8 +86,8 @@ Supplement: Figs S1-S7 (`PLOTS/ARTICLE/figures_supplement.pdf`).
 | S7. Spring: snow and circulation tests | Drawn; HMCR snow not reliable |
 
 ## Still to do before writing
-1. **[TODO]** Literature: advection and downstream influence of Siberian anomalies, winter monsoon, S2S skill over Eurasia, overconfidence of S2S systems.
-2. **[TODO]** Scripts behind S5 and S7 (`/perm/tow/TEST_MCA/modes.py`, `/perm/tow/TEST_C3/circ_mod.py`, `circ_verif.py`, `neige_mod.py`): clean and move into `SCRIPTS/ARTICLE/`.
+1. **Done (24/12)** Literature: `NOTES/bibliographie_2026-12-24.md`. Still open: a reference for the spring weakening of the north-westerly flow, and the full text of Guan & Wang (2023), Huang et al. (2026), Liu & Yang (2024).
+2. **Done (24/12)** Scripts behind S5 and S7 are in `SCRIPTS/ARTICLE/` (same results as before).
 
 ## Do not write
 "First evidence of transport by the mean wind" (already known in reanalyses); "Early-March window"; "Eurasia is the most predictable continent"; "all the skill comes from Siberia"; "the link disappears in spring" (it weakens strongly); "cause" or "driver" for the statistical links; "skill is highest in winter" (year not covered).
