@@ -1,5 +1,5 @@
 % Draft for Weather and Climate Dynamics (Copernicus class 7.16).
-% Sections 2 and 3 are drafted; the introduction, discussion, conclusions and abstract are still to be written.
+% The introduction and Sections 2 and 3 are drafted; the discussion, conclusions and abstract are still to be written.
 % Compile: tectonic article.tex (or pdflatex + bibtex). Figures are read from PLOTS/ARTICLE/.
 % Intervals are written "value [low, high]" everywhere: verifier_chiffres.py relies on it.
 \documentclass[wcd, manuscript]{copernicus}
@@ -25,7 +25,23 @@ TODO (written last).
 
 \introduction
 \label{sec:intro}
-TODO.
+
+Between the limit of weather forecasts and the seasonal time scale, atmospheric predictability arises from the initial state of the atmosphere and from slower components such as the ocean and the land surface \citep{Meehl2021}. These sources do not act at all times or everywhere. Forecasts for the sub-seasonal to seasonal (S2S) range are therefore more skilful in certain conditions, known as windows of opportunity \citep{Mariotti2020}. Known sources include the Madden--Julian Oscillation \citep{Cassou2008}, whose effect depends on the phase of the El Niño--Southern Oscillation (ENSO) \citep{Lee2019}, the coupling between stratosphere and troposphere \citep{Domeisen2020}, the North Atlantic Oscillation \citep{Ardilouze2021}, and anomalies of soil moisture \citep{Koster2010} or snow \citep{Orsolini2013}. In practice, however, the skill of a forecast system over a given region is often reported without its origin being known.
+
+Northeast Asia is such a case. In a multi-model study of spring cold spells, \citet{Materia2020} found that forecasts started between 1 March and 1 April keep significant temperature skill at week 5 over northeast China. This was not the subject of their study, and they left the sources of this skill for later work. It is not known whether this skill is limited to that time of the year, or what causes it.
+
+In winter, several studies have examined the sub-seasonal predictability of temperature over Eurasia. \citet{Xiang2019} related the skill of a dynamical model at weeks 3 to 5 to a few large-scale modes, including ENSO, the North Atlantic Oscillation and a meridional dipole over Eurasia. For East Asia, \citet{Yoo2018} obtained skilful statistical forecasts several weeks ahead from teleconnection patterns, most of them centred upstream of the region. \citet{Cui2021} showed that five S2S models predict the main mode of intraseasonal temperature variability over mid- and high-latitude Eurasia up to about 10 to 20 days ahead, depending on the model.
+
+The dynamics of this variability point to a possible source. In winter, the mean low-level flow connects western Siberia to Northeast Asia in two steps. Mid-latitude westerlies first blow from western Siberia towards Lake Baikal. Farther east, the flow turns to northwesterly between the Siberian High, over the cold continent, and the Aleutian Low, over the North Pacific. This northwesterly flow is the northern part of the East Asian winter monsoon. Consistent with this path, cold surges over East Asia have long been traced back to regions northwest of Lake Baikal and north of Lake Balkhash \citep{Zhang1997}. In reanalyses, intraseasonal temperature anomalies move eastward and southeastward across Eurasia, and advection by the mean wind is a major contributor to this motion \citep{YangLi2016, Guan2023}. \citet{YangLi2016} also used this signal in a statistical forecast for southeast China. A temperature anomaly over western Siberia could therefore give information on Northeast Asia one to two weeks later. To our knowledge, it has not been shown whether S2S forecast systems reproduce this transport, how much it contributes to their skill at weeks 3 and 4, or what becomes of it in spring, when the continent warms, the Siberian High decays and the northwesterly flow over Northeast Asia weakens.
+
+This study addresses three questions:
+\begin{enumerate}
+\item How skilful are recent S2S systems for 2\,m temperature at weeks 3+4 over northern Eurasia and Northeast Asia, and how does this skill change from winter to spring?
+\item Does the transport of western Siberian anomalies contribute to the skill over Northeast Asia in winter?
+\item Why is this skill lower in spring?
+\end{enumerate}
+
+We use re-forecasts from three systems, and the ERA5 reanalysis both for verification and for a temperature budget. Transport by the mean wind is treated as a hypothesis, tested first in the reanalysis and then in the re-forecasts. Data and methods are described in Sect.~\ref{sec:methods}, and results in Sect.~\ref{sec:results}. Section~\ref{sec:discussion} discusses the other possible sources, the case of spring and the limits of the study.
 
 %=====================================================================
 \section{Data and methods}
@@ -34,7 +50,7 @@ TODO.
 \subsection{Re-forecasts}
 \label{sec:reforecasts}
 
-We use re-forecasts from three systems of the Subseasonal to Seasonal (S2S) prediction project database \citep{Vitart2017}: those of the European Centre for Medium-Range Weather Forecasts (ECMWF), Météo-France (hereafter CNRM) and the Hydrometeorological Centre of Russia (HMCR). For each system we take the version of the year 2025 (Table~\ref{tab:systems}). The re-forecast periods differ: 2005--2024 for ECMWF, 1999--2024 for CNRM and 1991--2020 for HMCR. Each system is analysed over its full period, and the main results are repeated over the 16 common years, 2005--2020 (Fig.~S1 in the Supplement).
+We use re-forecasts from three systems of the S2S prediction project database \citep{Vitart2017}: those of the European Centre for Medium-Range Weather Forecasts (ECMWF), Météo-France (hereafter CNRM) and the Hydrometeorological Centre of Russia (HMCR). For each system we take the version of the year 2025 (Table~\ref{tab:systems}). The re-forecast periods differ: 2005--2024 for ECMWF, 1999--2024 for CNRM and 1991--2020 for HMCR. Each system is analysed over its full period, and the main results are repeated over the 16 common years, 2005--2020 (Fig.~S1 in the Supplement).
 
 All three systems provide 11 members, including the control. We keep four start dates per month from January to May, and the first 32 days of each forecast, on the common 1.5\degree\ grid of the database. Start dates are the 1st, 9th, 17th and 25th of the month for ECMWF and CNRM, and the first four Thursdays of each month of the 2025 calendar for HMCR. Forecasts started in other months are not considered. Former versions of the three systems, and of the system of the Australian Bureau of Meteorology (BoM), are used for comparison over 1996--2013 (Fig.~S3).
 
@@ -191,7 +207,7 @@ The speed of the anomaly is consistent with this transport. From two days before
 
 In spring, mean-wind advection is only 0.04 [0.01, 0.08]\,K\,day$^{-1}$ per standard deviation (Fig.~\ref{fig:budget}b). Part of this contrast comes from the unit, as Siberian anomalies are smaller in spring. Per kelvin of anomaly, advection is about 0.10\,K\,day$^{-1}$ in winter and 0.015\,K\,day$^{-1}$ in spring, still a ratio of 6 to 7.
 
-Two things change between the seasons: the wind weakens, and the temperature anomaly takes another shape. We separate them by combining the anomaly pattern of one season with the mean wind of the other, for lags $-3$ to $+10$ days. The winter anomaly with the winter wind gives 0.33 [0.28, 0.37]\,K\,day$^{-1}$. The winter anomaly with the spring wind gives 0.12 [0.10, 0.14]\,K\,day$^{-1}$, and the spring anomaly with the winter wind 0.05 [0.00, 0.10]\,K\,day$^{-1}$. Either change is thus enough to remove most of the transport. The change in wind is mostly the end of the northerly component of the winter monsoon flow: over Northeast Asia, the mean meridional wind goes from $-$3.6\,m\,s$^{-1}$ on 1 February to $-$0.4\,m\,s$^{-1}$ on 1 May, while the westerly component decreases from 4.7 to 3.3\,m\,s$^{-1}$.
+Two things change between the seasons: the wind weakens, and the temperature anomaly takes another shape. We separate them by combining the anomaly pattern of one season with the mean wind of the other, for lags $-3$ to $+10$ days. The winter anomaly with the winter wind gives 0.33 [0.28, 0.37]\,K\,day$^{-1}$. The winter anomaly with the spring wind gives 0.12 [0.10, 0.14]\,K\,day$^{-1}$, and the spring anomaly with the winter wind 0.05 [0.00, 0.10]\,K\,day$^{-1}$. Either change is thus enough to remove most of the transport. The change in wind occurs mostly in the second part of the path, where the northwesterly flow of the winter monsoon loses its northerly component: over Northeast Asia, the mean meridional wind goes from $-$3.6\,m\,s$^{-1}$ on 1 February to $-$0.4\,m\,s$^{-1}$ on 1 May, while the westerly component decreases from 4.7 to 3.3\,m\,s$^{-1}$.
 
 The three re-forecast systems reproduce this transport and its seasonal contrast (Fig.~\ref{fig:budget}). In winter, mean-wind advection is 0.32 [0.28, 0.36]\,K\,day$^{-1}$ for ECMWF, 0.34 [0.30, 0.39]\,K\,day$^{-1}$ for CNRM and 0.32 [0.27, 0.36]\,K\,day$^{-1}$ for HMCR. ERA5 at the same start dates and years gives 0.36, 0.41 and 0.45\,K\,day$^{-1}$. Only HMCR is significantly too weak, because of its zonal component. In spring, the systems give 0.06, 0.08 and 0.10\,K\,day$^{-1}$, against 0.07\,K\,day$^{-1}$ in ERA5 in each case. The conclusions are the same over 2005--2020 (Fig.~S1).
 
