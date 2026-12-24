@@ -26,7 +26,7 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | 1 | Skill maps | `continents.py` |
 | 2 | Skill and potential predictability, January to May | `skill_profils.py`, `previsibilite_potentielle.py` |
 | 3 | Observed precursors of Northeast Asian temperature (ERA5) | computed in `donnees_figures.py` |
-| 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py` |
+| 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py`, `vitesse_anomalie.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
 | S5 | Share of the skill linked to the initial state | `mode_initial.py` |

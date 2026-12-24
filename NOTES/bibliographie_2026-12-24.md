@@ -33,7 +33,7 @@ Niveau de lecture : **R** = résumé lu ; **S** = connu seulement par une citati
 ## Lecture des articles clés
 **Yang & Li (2016)**, NCEP, décembre-mars, 1979-2014, anomalies filtrées 10-60 jours.
 - Bilan 925-500 hPa sur 45-55°N, 100-125°E, donc en grande partie **dans notre boîte**. Terme dominant : advection de l'anomalie par le vent moyen **méridien** (vent du nord). Chez nous aussi au moment du maximum (J-3 à J+3) : méridien 0,25, zonal 0,16 K/jour par écart-type ; ensuite (J+4 à J+10) le zonal domine (0,16 contre 0,09).
-- Vitesses : 3,2 m/s vers l'est et 2,5 m/s vers le sud, contre environ 7 m/s vers l'est dans notre figure 4. À expliquer dans le texte : ils suivent un centre d'anomalie filtrée, nous un pic par bande de longitude, sans filtre.
+- Vitesses : 3,2 m/s vers l'est et 2,5 m/s vers le sud. Chez nous, le centre de l'anomalie va à environ 2 m/s vers l'est et 0,8 m/s vers le sud (`vitesse_anomalie.txt`) : même ordre de grandeur vers l'est. L'ancienne valeur de 7 m/s venait de la date du maximum à chaque longitude, qui n'est pas une vitesse fiable.
 - Ils ajoutent une propagation d'énergie par ondes de Rossby : le transport n'est pas la seule explication.
 - Ils relient déjà ce signal à la prévisibilité, mais avec un modèle **statistique** et pour le **sud-est de la Chine** (r environ 0,4 à 25 jours).
 
