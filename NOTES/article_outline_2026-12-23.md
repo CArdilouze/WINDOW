@@ -16,10 +16,10 @@ Gap (skill reported but unexplained) → data → winter skill → transport →
 
 ## 1. Introduction
 - **1.1 S2S predictability and windows of opportunity.** Reuse the first two paragraphs of the draft, shortened.
-- **1.2 Known sources over Eurasia:** stratosphere, AO, snow, soil, persistence. Few studies link skill to a transport process **[REF: check this claim]**.
-- **1.3 The gap.** Materia et al. (2020) reported skill up to 5 weeks over eastern Asia for early-spring starts, without exploring it. Here it belongs to a winter plateau, from January to mid-March, not to an early-March window.
+- **1.2 Known sources over Eurasia:** stratosphere, AO, snow, soil, persistence. The eastward/south-eastward transport of winter anomalies is already documented in reanalyses (Yang & Li 2016; Guan & Wang 2023); Yang & Li use it in a statistical forecast for southeast China, and Cui et al. (2021) assess S2S skill for the intraseasonal mode in winter, but neither makes a budget in the re-forecasts, looks at weeks 3+4 means, or compares with spring (both read). See `NOTES/bibliographie_2026-12-24.md`.
+- **1.3 The gap.** Materia et al. (2020, their Fig. 4) reported skill at week 5 over Northeast Asia for starts on 1 March, 15 March and 1 April, and left its source to further studies. Here it belongs to a winter plateau, from January to mid-March, not to an early-March window.
 - **1.4 Questions.** (i) How skilful are recent systems, where and when? (ii) What makes Northeast Asia predictable in winter? (iii) Why not in spring? Spring is the reference state, not an anomaly to explain.
-- **1.5 Prepare the transport idea.** In winter the lower-tropospheric flow is westerly to north-westerly from western Siberia to Northeast Asia, and Siberia has large, lasting temperature anomalies: upstream anomalies are a plausible source to test, among others (local persistence, AO, ENSO, snow, stratosphere). Announce it as a hypothesis, not as the answer **[REF]**.
+- **1.5 Prepare the transport idea.** In winter the lower-tropospheric flow is westerly to north-westerly from western Siberia to Northeast Asia, and Siberia has large, lasting temperature anomalies: upstream anomalies are a plausible source to test, among others (local persistence, AO, ENSO, snow, stratosphere). Announce it as a hypothesis, not as the answer, and credit earlier work for the mechanism (Zhang et al. 1997; Yang & Li 2016).
 - *Dropped from the draft: Liang-Kleeman causality.*
 
 ## 2. Data and methods
@@ -90,4 +90,4 @@ Supplement: Figs S1-S7 (`PLOTS/ARTICLE/figures_supplement.pdf`).
 2. **[TODO]** Scripts behind S5 and S7 (`/perm/tow/TEST_MCA/modes.py`, `/perm/tow/TEST_C3/circ_mod.py`, `circ_verif.py`, `neige_mod.py`): clean and move into `SCRIPTS/ARTICLE/`.
 
 ## Do not write
-"Early-March window"; "Eurasia is the most predictable continent"; "all the skill comes from Siberia"; "the link disappears in spring" (it weakens strongly); "cause" or "driver" for the statistical links; "skill is highest in winter" (year not covered).
+"First evidence of transport by the mean wind" (already known in reanalyses); "Early-March window"; "Eurasia is the most predictable continent"; "all the skill comes from Siberia"; "the link disappears in spring" (it weakens strongly); "cause" or "driver" for the statistical links; "skill is highest in winter" (year not covered).
