@@ -2,6 +2,7 @@
 
 Usage: series_regionales.py era5             -> DATA/ARTICLE/era5_reg.nc (daily, 1979-2024)
        series_regionales.py <model>_v2025    -> DATA/ARTICLE/reg_<model>_v2025.nc (init, day)
+       series_regionales.py <model>          -> same for the former versions (1996-2013, also ammc)
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor

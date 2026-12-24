@@ -172,7 +172,7 @@ def figure_s4():
     axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
     legend(fig)
     save(fig, 'S4', (
-        'Weeks 3+4 skill of the mean 2 m temperature over land in northern Eurasia (40–70°N, 40–150°E), Europe '
+        'Weeks 3+4 skill of the mean 2 m temperature over land in northern Eurasia (35–70°N, 40–146°E), Europe '
         '(36–70°N, 10°W–40°E) and North America (30–70°N, 168–55°W), in winter (filled) and spring (open). In winter, '
         'northern Eurasia does not differ significantly from Europe in any system. In spring, skill vanishes over '
         'Europe but not over North America. Vertical lines: 95 % confidence interval (bootstrap over years).'))

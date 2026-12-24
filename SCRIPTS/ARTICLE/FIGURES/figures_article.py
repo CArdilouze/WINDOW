@@ -109,7 +109,7 @@ def figure1():
         '(1 April–20 May; b, d, f), for ECMWF (2005–2024), CNRM (1999–2024) and HMCR (1991–2020), on 3° grid cells. '
         'Linear trends are removed. Dots: 95 % confidence interval (bootstrap over years) excludes zero, without '
         'correction for multiple testing. Boxes: regions averaged in the '
-        'following figures, northern Eurasia (40–70°N, 40–150°E; purple), western Siberia (50–65°N, 60–100°E, including '
+        'following figures, northern Eurasia (35–70°N, 40–146°E; purple), western Siberia (50–65°N, 60–100°E, including '
         'northern Kazakhstan; dashed) and Northeast Asia (35–58°N, 105–146°E; solid black).'))
 
 

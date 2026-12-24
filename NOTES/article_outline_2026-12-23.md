@@ -4,7 +4,7 @@ Target: *Weather and Climate Dynamics* (fallback: QJRMS). One line per paragraph
 
 **Working title:** *Winter transport of Siberian temperature anomalies as a source of subseasonal predictability in Northeast Asia*
 
-**Regions:** northern Eurasia (40-70°N, 40-150°E), western Siberia (50-65°N, 60-100°E, including northern Kazakhstan), Northeast Asia (35-58°N, 105-146°E).
+**Regions:** northern Eurasia (35-70°N, 40-146°E; changed 24/12, was 40-70°N, 40-150°E), western Siberia (50-65°N, 60-100°E, including northern Kazakhstan), Northeast Asia (35-58°N, 105-146°E).
 
 ## Key points
 1. In three recent S2S systems, winter 2 m temperature is predictable at weeks 3+4 over northern Eurasia, including Northeast Asia.
@@ -32,10 +32,10 @@ Gap (skill reported but unexplained) → data → winter skill → transport →
 
 ## 3. Results
 ### 3.1 Skill in winter, and its drop in spring (Figs 1, 2)
-- **P1. Winter skill is widespread and found in all three systems.** Northern Eurasia .58 / .50 / .40, Northeast Asia .59 / .46 / .35 (ECMWF / CNRM / HMCR), all significant. Northeast Asia is among the most skilful areas, not significantly above other regions.
+- **P1. Winter skill is widespread and found in all three systems.** Northern Eurasia .58 / .51 / .42, Northeast Asia .59 / .46 / .35 (ECMWF / CNRM / HMCR), all significant. Northeast Asia is among the most skilful areas, not significantly above other regions.
 - **P2. It is a plateau, not a March window.** Fig. 2; the early-March peak of the former HMCR version is not confirmed by the 2025 version.
 - **P3. Spring over Northeast Asia:** .03 / .18 / .22. The drop is significant for ECMWF and CNRM, not for HMCR. With trends kept, the HMCR drop disappears (.38 / .38).
-- **P4. This low spring skill is ordinary for Eurasia:** close to the median of same-size regions (.16 / .15 / .16).
+- **P4. This low spring skill is ordinary for Eurasia:** close to the median of same-size regions (.17 / .15 / .16). The drop is larger than their median for ECMWF only (+.21 [.02 .37]).
 
 ### 3.2 Where does the winter signal come from? (Figs 3 and 4, ERA5)
 *Logic to make explicit: an open search, a clue, a hypothesis, then a test (3.3). The idea of advection must come out of the data.*

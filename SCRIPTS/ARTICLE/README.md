@@ -23,9 +23,9 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 
 | Figure | Content | Related analysis scripts |
 |---|---|---|
-| 1 | Skill maps | `continents.py` |
+| 1 | Skill maps | `continents.py`, `regions_meme_taille.py` |
 | 2 | Skill and potential predictability, January to May | `skill_profils.py`, `previsibilite_potentielle.py` |
-| 3 | Observed precursors of Northeast Asian temperature (ERA5) | computed in `donnees_figures.py` |
+| 3 | Observed precursors of Northeast Asian temperature (ERA5) | computed in `donnees_figures.py`; control tests: `precurseur_controles.py` |
 | 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py`, `vitesse_anomalie.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to Northeast Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
@@ -41,5 +41,5 @@ trends removed.
 **Names in the text results (in French):** boite = Northeast Asia box, SO or SibOcc = western Siberia, hiver = winter,
 printemps = spring, maille = grid cell, ecart = difference.
 
-`skill_profils.py` also uses the former model versions: their `reg_<model>.nc` files were copied, and their extraction is
-not included here.
+`skill_profils.py` also uses the former model versions: their `s2s_t2m_<model>.nc` files were copied, and their extraction is
+not included here. If a region changes, delete `mem_<model>.nc` before step 3 so that it is computed again.

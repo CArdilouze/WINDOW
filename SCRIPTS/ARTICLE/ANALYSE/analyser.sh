@@ -5,7 +5,7 @@
 # Output: DATA/ARTICLE/RESULTATS/<script>[_arguments].txt
 #SBATCH --job-name=ana_art
 #SBATCH --qos=nf
-#SBATCH --array=0-38
+#SBATCH --array=0-45
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=40G
 #SBATCH --time=01:00:00
@@ -28,7 +28,10 @@ for model in ecmf lfpw rums; do
         "neige_boite $model"
     )
 done
-commands+=(vitesse_anomalie)
+commands+=(vitesse_anomalie "precurseur_controles era5")
+for model in ecmf lfpw rums; do
+    commands+=("precurseur_controles $model" "regions_meme_taille $model")
+done
 
 command=${commands[$SLURM_ARRAY_TASK_ID]}
 set -- $command

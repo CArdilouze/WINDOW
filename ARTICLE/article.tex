@@ -60,7 +60,7 @@ The ERA5 reanalysis \citep{Hersbach2020} serves as the reference, for forecast v
 \subsection{Regions, seasons and forecast windows}
 \label{sec:regions}
 
-Three regions are used throughout (boxes in Fig.~\ref{fig:maps}). \emph{Northern Eurasia} is 40--70\degree\,N, 40--150\degree\,E. \emph{Northeast Asia}, our target region, is 35--58\degree\,N, 105--146\degree\,E, and covers northeast China, eastern Mongolia, Korea, most of Japan and southeastern Siberia. \emph{Western Siberia} is 50--65\degree\,N, 60--100\degree\,E, and includes northern Kazakhstan. Regional means are area weighted and include sea points, unless stated otherwise.
+Three regions are used throughout (boxes in Fig.~\ref{fig:maps}). \emph{Northern Eurasia} is 35--70\degree\,N, 40--146\degree\,E. \emph{Northeast Asia}, our target region, is its southeastern part (35--58\degree\,N, 105--146\degree\,E). It covers northeast China, eastern Mongolia, Korea, most of Japan and southeastern Siberia. \emph{Western Siberia} is 50--65\degree\,N, 60--100\degree\,E, and includes northern Kazakhstan. Regional means are area weighted and include sea points, unless stated otherwise.
 
 Winter refers to forecasts started from 10 January to 10 March, and spring to forecasts started from 1 April to 20 May. The target is the mean over days 19 to 31 after the start date, hereafter weeks 3+4. Precursors are averaged over days 12 to 18, which precede the target without overlapping it.
 
@@ -106,7 +106,7 @@ Three results carry the conclusions of this study: the skill in winter and sprin
 \subsection{Skill in winter and its drop in spring}
 \label{sec:res_skill}
 
-In winter, 2\,m temperature is predictable at weeks 3+4 over much of northern Eurasia in the three systems (Fig.~\ref{fig:maps}a, c, e). The correlation of the regional mean lies between 0.40 and 0.58, and is significant in all systems (Table~\ref{tab:skill}). Skill extends to Northeast Asia, with values from 0.35 (HMCR) to 0.59 (ECMWF). This region is not exceptional: compared with other land regions of the same size in Eurasia, its winter skill is slightly above the median, but not significantly so.
+In winter, 2\,m temperature is predictable at weeks 3+4 over much of northern Eurasia in the three systems (Fig.~\ref{fig:maps}a, c, e). The correlation of the regional mean lies between 0.42 and 0.58, and is significant in all systems (Table~\ref{tab:skill}). Skill extends to Northeast Asia, with values from 0.35 (HMCR) to 0.59 (ECMWF). This region is not exceptional: compared with other land regions of the same size in Eurasia, its winter skill is slightly above the median, but not significantly so.
 
 \begin{figure*}[p]
 \includegraphics[width=15cm]{figure1.png}
@@ -121,9 +121,9 @@ In winter, 2\,m temperature is predictable at weeks 3+4 over much of northern Eu
 \tophline
 Region & System & Winter & Spring & Drop \\
 \middlehline
-Northern Eurasia & ECMWF & 0.58 [0.35, 0.72] & 0.44 [0.19, 0.62] & 0.14 [$-$0.13, 0.44] \\
- & CNRM & 0.50 [0.30, 0.67] & 0.18 [$-$0.02, 0.38] & 0.32 [0.06, 0.59] \\
- & HMCR & 0.40 [0.23, 0.55] & 0.26 [0.14, 0.36] & 0.15 [$-$0.04, 0.33] \\
+Northern Eurasia & ECMWF & 0.58 [0.36, 0.72] & 0.43 [0.20, 0.60] & 0.15 [$-$0.12, 0.44] \\
+ & CNRM & 0.51 [0.31, 0.67] & 0.21 [0.01, 0.39] & 0.29 [0.04, 0.56] \\
+ & HMCR & 0.42 [0.24, 0.57] & 0.28 [0.16, 0.38] & 0.14 [$-$0.06, 0.32] \\
 \middlehline
 Northeast Asia & ECMWF & 0.59 [0.42, 0.72] & 0.03 [$-$0.12, 0.18] & 0.57 [0.33, 0.76] \\
  & CNRM & 0.46 [0.26, 0.62] & 0.18 [0.03, 0.33] & 0.28 [0.06, 0.46] \\
@@ -142,8 +142,8 @@ Over Northeast Asia, this skill forms a plateau from January to mid-March rather
 
 In spring, skill over Northeast Asia falls to 0.03 for ECMWF, 0.18 for CNRM and 0.22 for HMCR (Table~\ref{tab:skill}). The drop is significant for ECMWF and CNRM, but not for HMCR. For HMCR it also depends on the treatment of the trend: when the trend is kept, skill is 0.38 in both seasons (Fig.~S2).
 
-% The medians come from TEST_C3/normal.py (not yet in SCRIPTS/ARTICLE)
-Low skill in spring is not specific to Northeast Asia. For land regions of the same size in Eurasia, the median spring skill is 0.16 for ECMWF, 0.15 for CNRM and 0.16 for HMCR, and Northeast Asia does not differ significantly from it. We therefore treat spring as the ordinary state, and ask what makes Northeast Asia predictable in winter.
+% Medians: regions_meme_taille_<model>.txt
+Low skill in spring is not specific to Northeast Asia. For land regions of the same size in Eurasia, the median spring skill is 0.17 for ECMWF, 0.15 for CNRM and 0.16 for HMCR, and Northeast Asia does not differ significantly from it. The drop from winter to spring is also close to the median for CNRM and HMCR. Only for ECMWF is it larger, by 0.21 [0.02, 0.37]. We therefore treat spring as the ordinary state, and ask what makes Northeast Asia predictable in winter.
 
 \subsection{Where does the winter signal come from?}
 \label{sec:res_origin}
@@ -158,8 +158,8 @@ We first search for the origin of the signal in ERA5, without selecting a source
 
 In winter, the strongest correlations are not found within Northeast Asia but to its northwest, and extend over western Siberia (Fig.~\ref{fig:precursors}a). The correlation between the western Siberian mean and later temperature in Northeast Asia is 0.53 [0.43, 0.62]. This is at least as much as for Northeast Asia itself at days 12--18 (0.45 [0.34, 0.54]). More importantly, western Siberia adds information to local persistence: given the temperature of Northeast Asia at days 12--18, its partial correlation is 0.44 [0.34, 0.52].
 
-% These three tests come from TEST_C2/c2.py (not yet in SCRIPTS/ARTICLE)
-The western Siberian box was drawn from maps of this kind, so its correlation is likely to be somewhat overestimated. Three further tests, made with weekly start dates, support a link that is specific to the upstream region. First, western Siberia outperforms 99\,\% of 114 boxes of the same size that lie outside the target region. Second, the partial correlation remains significant when five days separate precursor and target (0.30 [0.20, 0.39]). Third, the link has a direction: given the temperature of western Siberia, Northeast Asia carries no significant information on western Siberia at weeks 3+4 (0.05 [$-$0.05, 0.14]). In addition, the analysis of forecasts in Sect.~\ref{sec:res_link} uses model output that played no part in the choice of the box.
+% These three tests: precurseur_controles_era5.txt
+The western Siberian box was drawn from maps of this kind, so its correlation is likely to be somewhat overestimated. Three further tests, made with weekly start dates, support a link that is specific to the upstream region. First, western Siberia outperforms 99\,\% of 114 boxes of the same size that lie outside the target region. The exact limits are not critical: boxes shifted eastward by 10 to 30\degree, which partly overlap the target, give similar or slightly higher correlations (0.60 to 0.62, against 0.55 in this sample). Second, the partial correlation remains significant when five days separate precursor and target (0.30 [0.20, 0.39]). Third, the link has a direction: given the temperature of western Siberia, Northeast Asia carries no significant information on western Siberia at weeks 3+4 (0.05 [$-$0.05, 0.14]). In addition, the analysis of forecasts in Sect.~\ref{sec:res_link} uses model output that played no part in the choice of the box.
 
 In spring, this precursor is much weaker (Fig.~\ref{fig:precursors}b): the correlation with western Siberia is 0.11 [$-$0.01, 0.23].
 
@@ -208,8 +208,8 @@ Poorer forecasts of the source do not explain this contrast. In spring, western 
 \label{fig:link}
 \end{figure*}
 
-% The absence of added value beyond Northeast Asia itself comes from TEST_C2/c2.py (not yet in SCRIPTS/ARTICLE)
-Western Siberia accounts for only part of the winter skill. When the part of the Northeast Asian forecast that is linearly related to forecast western Siberia is removed, skill decreases from 0.58 to 0.46 for ECMWF, from 0.45 to 0.24 for CNRM and from 0.35 to 0.11 for HMCR, the last value not being significant. Moreover, western Siberia contributes almost nothing to skill beyond what the forecast anomaly of Northeast Asia itself at days 12--18 already provides. It helps to explain the skill, but does not offer a way to improve the forecasts.
+% Contribution of Siberia beyond Northeast Asia itself: precurseur_controles_<model>.txt
+Western Siberia accounts for only part of the winter skill. When the part of the Northeast Asian forecast that is linearly related to forecast western Siberia is removed, skill decreases from 0.58 to 0.46 for ECMWF, from 0.45 to 0.24 for CNRM and from 0.35 to 0.11 for HMCR, the last value not being significant. Moreover, western Siberia does not contribute significantly to skill beyond Northeast Asia itself at days 12--18. Once the part linked to the latter is removed, removing western Siberia as well changes skill by $-$0.02 [$-$0.12, 0.07] for ECMWF, $-$0.01 [$-$0.11, 0.09] for CNRM and $-$0.09 [$-$0.20, 0.01] for HMCR. It helps to explain the skill, but does not offer a way to improve the forecasts.
 
 It may nevertheless help to recognise the more reliable forecasts. In winter, skill over Northeast Asia is higher when the forecast Siberian anomaly is strong than when it is weak (Fig.~\ref{fig:link}b): 0.68 against 0.44 for ECMWF, 0.57 against 0.25 for CNRM and 0.46 against 0.18 for HMCR. The difference is significant in each system, whereas no significant difference is found in spring. This result needs care, because a stronger signal in the forecast raises the correlation partly by construction.
 
