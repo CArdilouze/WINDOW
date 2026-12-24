@@ -1,4 +1,4 @@
-"""Snow cover and 2 m temperature over Northeast Asia, observations and members (Fig. S7b).
+"""Snow cover and 2 m temperature over East Asia, observations and members (Fig. S7b).
 
 A cell counts as snow-covered above 8 kg/m2, because the lfpw values only exist in steps of
 16 kg/m2. Glacier cells (more than 600 kg/m2 in the forecasts) are left out.

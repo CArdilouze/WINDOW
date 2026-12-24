@@ -1,4 +1,4 @@
-"""Link between western Siberia (days 12-18 after start) and Northeast Asia (days 19-31).
+"""Link between western Siberia (days 12-18 after start) and East Asia (days 19-31).
 
 2 m temperature, ensemble means of the 2025 versions, ERA5 as observations. Winter, spring
 and their difference (paired bootstrap over years).

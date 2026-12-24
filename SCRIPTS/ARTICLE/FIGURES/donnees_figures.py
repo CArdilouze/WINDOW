@@ -89,12 +89,12 @@ def skill_and_potential():
 
 
 def precursor_maps():
-    """Figure 3: where observed t2m at days 12-18 is linked to Northeast Asia at days 19-31.
+    """Figure 3: where observed t2m at days 12-18 is linked to East Asia at days 19-31.
 
-    ERA5 1980-2024, every day of each season used as a start date (the correlation of Northeast
+    ERA5 1980-2024, every day of each season used as a start date (the correlation of East
     Asia with itself changes by up to 0.06 with weekly samples). The bootstrap over years accounts
     for the overlap. Also gives the correlations of the two regional means, and the partial
-    correlation of western Siberia given Northeast Asia at days 12-18.
+    correlation of western Siberia given East Asia at days 12-18.
     """
     z = np.load(DATA + 't2m_3deg.npz')
     dates = pd.DatetimeIndex(z['t'])
@@ -175,7 +175,7 @@ def siberian_anomaly():
 
 
 def siberian_link():
-    """Figure 6: Siberia - Northeast Asia links, and skill by strength of the Siberian anomaly."""
+    """Figure 6: Siberia - East Asia links, and skill by strength of the Siberian anomaly."""
     out = {}
     for model in MODELS:
         observed, forecast, md, samples = load_regional(model)

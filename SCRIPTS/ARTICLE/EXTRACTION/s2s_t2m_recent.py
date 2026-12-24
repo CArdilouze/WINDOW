@@ -33,4 +33,4 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
 t2m = xr.concat(means, 'init').sortby('init')
 assert (t2m.init.values == np.array(sorted(starts_all), dtype='datetime64[ns]')).all()
 t2m.astype('float32').to_dataset(name='t2m').to_netcdf(f'{DATA}s2s_t2m_{model}_v2025.nc')
-print('ok', dict(t2m.sizes), f'NE Asia mean {float(region_mean(t2m, NE_ASIA).mean()):.1f} K')
+print('ok', dict(t2m.sizes), f'East Asia mean {float(region_mean(t2m, NE_ASIA).mean()):.1f} K')

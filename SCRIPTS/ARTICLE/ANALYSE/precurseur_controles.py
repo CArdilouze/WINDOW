@@ -1,13 +1,13 @@
-"""Is western Siberia more than large-scale persistence for Northeast Asia? Control tests.
+"""Is western Siberia more than large-scale persistence for East Asia? Control tests.
 
-Target: 2 m temperature of Northeast Asia at days 19-31, winter and spring start dates.
+Target: 2 m temperature of East Asia at days 19-31, winter and spring start dates.
 * era5: weekly start dates, 1980-2024.
-  - Partial correlation of western Siberia given Northeast Asia in the same window, for three
+  - Partial correlation of western Siberia given East Asia in the same window, for three
     windows (days 12-18, 9-15 and 7-13; the last leaves five days before the target).
-  - Reverse link: Northeast Asia -> later western Siberia, given western Siberia.
+  - Reverse link: East Asia -> later western Siberia, given western Siberia.
   - Comparison with 15 x 40 degree boxes slid over 20-80N, 0-200E.
 * <model>: ensemble mean of the 2025 version. Skill once the part linked to western Siberia,
-  to Northeast Asia itself (days 12-18), or to both, is removed from forecast and
+  to East Asia itself (days 12-18), or to both, is removed from forecast and
   observation (regressions fitted without the year they are applied to).
 
 ERA5 comes from the 3 degree blocks, so correlations differ slightly from lien_siberie_boite.py.

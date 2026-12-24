@@ -99,7 +99,7 @@ def compare(ax, models, variants, width=.11):
     ax.set(xticks=range(len(models)), xticklabels=[NAMES[m] for m in models], xlim=(-.5, len(models) - .5))
 
 
-REGIONS = (('Eurasie', 'Northern Eurasia'), ('boite', 'Northeast Asia'))
+REGIONS = (('Eurasie', 'Extratropical Asia'), ('boite', 'East Asia'))
 
 
 def figure_s1():
@@ -113,18 +113,18 @@ def figure_s1():
     axes[0].set(ylim=(-.45, 1), ylabel='Correlation')
     axes[1].set(ylim=(-.05, .5), ylabel='K day$^{-1}$ per s.d.')
     axes[2].set(ylim=(-.45, 1), ylabel='Correlation')
-    for ax, title in zip(axes, ('(a) Skill, Northeast Asia', '(b) Mean-wind advection',
-                                '(c) Forecast Siberia →\nobserved Northeast Asia')):
+    for ax, title in zip(axes, ('(a) Skill, East Asia', '(b) Mean-wind advection',
+                                '(c) Forecast Siberia →\nobserved East Asia')):
         ax.set_title(title)
     legend(fig, markers=(('o', 'common period 2005–2020'), ('D', 'full period')))
     gap = {m: (advection(m, 'hiver', 'mod', common)[0], advection(m, 'hiver', 'era', common)[0]) for m in MODELS}
     save(fig, 'S1', (
         'Main results on the common period 2005–2020 (16 years; circles) and on the full period of each system '
-        '(diamonds), in winter (filled) and spring (open). (a) Weeks 3+4 skill over Northeast Asia (mean of 10 '
-        'members, as in Fig. 2). (b) Warming of Northeast Asia by the mean wind around a western Siberian warm anomaly '
+        '(diamonds), in winter (filled) and spring (open). (a) Weeks 3+4 skill over mid-latitude East Asia (mean of 10 '
+        'members, as in Fig. 2). (b) Warming of East Asia by the mean wind around a western Siberian warm anomaly '
         '(as in Fig. 5). ERA5 at the same start dates gives, on the common period in winter, '
         + ', '.join(f'{gap[m][1]:.2f} against {gap[m][0]:.2f} for {NAMES[m]}' for m in MODELS)
-        + ' (K per day). (c) Correlation between forecast western Siberia at days 12–18 and observed Northeast Asia at '
+        + ' (K per day). (c) Correlation between forecast western Siberia at days 12–18 and observed East Asia at '
         'days 19–31 (as in Fig. 6). Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
@@ -137,9 +137,9 @@ def figure_s2():
     axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
     legend(fig, markers=(('o', 'linear trend removed'), ('D', 'trend kept')))
     save(fig, 'S2', (
-        'Effect of the linear trend on weeks 3+4 skill, in winter (filled) and spring (open), for (a) northern Eurasia '
-        'and (b) Northeast Asia. Circles: trend removed, as in the main text; diamonds: trend kept. Keeping the trend '
-        'raises the correlations, and the drop from winter to spring then disappears for HMCR over Northeast Asia. '
+        'Effect of the linear trend on weeks 3+4 skill, in winter (filled) and spring (open), for (a) extratropical Asia '
+        'and (b) mid-latitude East Asia. Circles: trend removed, as in the main text; diamonds: trend kept. Keeping the trend '
+        'raises the correlations, and the drop from winter to spring then disappears for HMCR over East Asia. '
         'Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
@@ -154,13 +154,13 @@ def figure_s3():
     legend(fig, markers=(('D', 'former version, 1996–2013'), ('o', '2025 version, full period')))
     save(fig, 'S3', (
         'Weeks 3+4 skill of the former versions (1996–2013; diamonds) and of the 2025 versions (full period of each '
-        'system; circles), in winter (filled) and spring (open), for (a) northern Eurasia and (b) Northeast Asia. BoM '
+        'system; circles), in winter (filled) and spring (open), for (a) extratropical Asia and (b) mid-latitude East Asia. BoM '
         'is only available in its former version. Periods differ, so the gaps mix the effects of the version and of the '
         'years. Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
 def figure_s4():
-    continents = (('Eurasie', 'Northern\nEurasia'), ('Europe', 'Europe'), ('Am.Nord', 'North\nAmerica'))
+    continents = (('Eurasie', 'Extratropical\nAsia'), ('Europe', 'Europe'), ('Am.Nord', 'North\nAmerica'))
     fig, axes = new_figure(3)
     for ax, letter, model in zip(axes, 'abc', MODELS):
         for k, (name, _) in enumerate(continents):
@@ -172,9 +172,9 @@ def figure_s4():
     axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
     legend(fig)
     save(fig, 'S4', (
-        'Weeks 3+4 skill of the mean 2 m temperature over land in northern Eurasia (35–70°N, 40–146°E), Europe '
+        'Weeks 3+4 skill of the mean 2 m temperature over land in extratropical Asia (35–70°N, 40–146°E), Europe '
         '(36–70°N, 10°W–40°E) and North America (30–70°N, 168–55°W), in winter (filled) and spring (open). In winter, '
-        'northern Eurasia does not differ significantly from Europe in any system. In spring, skill vanishes over '
+        'extratropical Asia does not differ significantly from Europe in any system. In spring, skill vanishes over '
         'Europe but not over North America. Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
@@ -199,10 +199,10 @@ def figure_s5():
     legend(fig, markers=(('o', 'all signal'), ('D', 'initial mode removed')), seasons=False)
     save(fig, 'S5', (
         'Share of the winter skill linked to the initial state. Weeks 3+4 skill before (circles) and after (diamonds) '
-        'removing the leading mode that links observed 2 m temperature in the week before the start to Eurasian '
+        'removing the leading mode that links observed 2 m temperature in the week before the start to extratropical Asian '
         'temperature at weeks 3+4 (maximum covariance analysis, ERA5 1980–2024). This mode combines a positive Arctic '
-        'Oscillation and an already warm Eurasia. 95 % confidence interval of the change, (a) northern Eurasia: '
-        + ', '.join(changes['Eurasie', m] for m in MODELS) + '; (b) Northeast Asia: '
+        'Oscillation and an already warm Eurasia. 95 % confidence interval of the change, (a) extratropical Asia: '
+        + ', '.join(changes['Eurasie', m] for m in MODELS) + '; (b) mid-latitude East Asia: '
         + ', '.join(changes['boite', m] for m in MODELS) + '.'))
 
 
@@ -216,8 +216,8 @@ def figure_s6():
     legend(fig, markers=(('o', 'actual skill'), ('D', 'potential predictability')))
     save(fig, 'S6', (
         'Actual skill (circles) and potential predictability (diamonds) at weeks 3+4 in winter (filled) and spring '
-        '(open), for (a) northern Eurasia and (b) Northeast Asia. Each member is withheld in turn: the mean of the other '
-        '10 is compared with ERA5 (actual) or with the withheld member (potential). Over Northeast Asia in spring, '
+        '(open), for (a) extratropical Asia and (b) mid-latitude East Asia. Each member is withheld in turn: the mean of the other '
+        '10 is compared with ERA5 (actual) or with the withheld member (potential). Over East Asia in spring, '
         'actual skill is significantly below potential predictability in the three systems. Vertical lines: 95 % '
         'confidence interval (bootstrap over years).'))
 
@@ -226,7 +226,7 @@ def figure_s7():
     fig, axes = new_figure(2, ratios=(1.5, 1))
 
     def circulation(model, season):
-        """Siberia -> 500 hPa height over Northeast Asia: observed (with interval) and members."""
+        """Siberia -> 500 hPa height over East Asia: observed (with interval) and members."""
         values = find(f'circulation_boite_{model}.txt',
                       rf'Siberie -> z500 boite: obs {VALUE_CI} \| membres {NUMBER}', after=rf' {season}\n')
         return values[:3], values[3:]
@@ -245,16 +245,16 @@ def figure_s7():
     compare(axes[0], MODELS, [('D', lambda m, s: circulation(m, s)[0]), ('o', lambda m, s: circulation(m, s)[1])])
     compare(axes[1], ('ecmf', 'lfpw'), [('D', lambda m, s: snow(m, s)[0]), ('o', lambda m, s: snow(m, s)[1])])
     axes[0].set(ylim=(-.7, .6), ylabel='Correlation')
-    axes[0].set_title('(a) Western Siberia → 500 hPa height\nover Northeast Asia')
-    axes[1].set_title('(b) Snow cover → 2 m temperature,\nNortheast Asia')
+    axes[0].set_title('(a) Western Siberia → 500 hPa height\nover East Asia')
+    axes[1].set_title('(b) Snow cover → 2 m temperature,\nEast Asia')
     legend(fig, markers=(('D', 'observed'), ('o', 'individual members')))
     save(fig, 'S7', (
-        'Two candidate explanations of the low spring skill over Northeast Asia, in observations (diamonds; at the start '
+        'Two candidate explanations of the low spring skill over mid-latitude East Asia, in observations (diamonds; at the start '
         'dates and years of each system) and in individual members (circles), in winter (filled) and spring (open). (a) '
-        'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over Northeast Asia at '
+        'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over East Asia at '
         'days 19–31. In spring, the systems miss the observed downstream trough (negative correlation), but correcting '
         'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '
-        '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over Northeast Asia; '
+        '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over East Asia; '
         'observed snow cover from the NOAA climate data record. The link is realistic in both systems. HMCR is not '
         'shown because its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '
         'available for the members in (a).'))

@@ -1,7 +1,7 @@
 """Share of the weeks 3+4 skill linked to the initial state of the atmosphere (Fig. S5).
 
 Maximum covariance analysis (ERA5, 1980-2024, weekly start dates) between an initial field
-(20-90N, before the start date) and 2 m temperature over northern Eurasia at weeks 3+4. The
+(20-90N, before the start date) and 2 m temperature over extratropical Asia at weeks 3+4. The
 leading mode is removed by regression (each year left out in turn) from the observations and
 from the ensemble-mean forecasts, and the skill is computed again.
 

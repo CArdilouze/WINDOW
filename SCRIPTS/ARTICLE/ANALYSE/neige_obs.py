@@ -1,4 +1,4 @@
-"""Observed snow over Northeast Asia, on the land cells of the NOAA snow cover record.
+"""Observed snow over East Asia, on the land cells of the NOAA snow cover record.
 
 * NOAA/Rutgers climate data record (weekly snow cover, 0 or 1), downloaded by hand to
   /hpcperm/tow/OBS_NEIGE/NOAA_CDR/ (file nhsce_v01r01_*.nc).

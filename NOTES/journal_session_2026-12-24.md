@@ -17,3 +17,18 @@
 - **Effet (skill hiver / printemps, versions 2025) :** ecmf 0,58 / 0,43 ; lfpw 0,51 / 0,21 ; rums 0,42 / 0,28. Écarts de 0,03 au plus. Seul changement de statut cité dans l'article : lfpw au printemps devient tout juste significatif [0,01 0,39].
 - **Inchangé à l'identique :** séries de l'Asie du Nord-Est et de la Sibérie occidentale, donc transport et lien entre les deux.
 - **Refait :** figures 1 et 2, tableau 2, supplément. Les journaux et la storyline du 23/12 gardent les anciens chiffres. Anciens résultats dans `/perm/tow/AVANT_BOITE_EURASIE/`.
+
+## Introduction et discussion rédigées
+- **Introduction :** commitée (9da00f7). Titre encore à choisir.
+- **Discussion :** ce que le transport explique, autres sources, printemps, autres régions, limites.
+- **ENSO refait sur les versions 2025 (`enso.py`) :** retirer l'ENSO change le skill de la boîte de 0,02 au plus, dans les trois modèles et les deux saisons.
+- **Référence trouvée** pour l'affaiblissement de la mousson d'hiver dès fin février : LinHo et al. (2008), J. Climate (résumé lu).
+- **Reste :** conclusions, résumé, disponibilité des données et des codes, coauteurs et affiliations.
+
+## Régions renommées (décision du 24/12)
+- **35-70N, 40-146E :** « extratropical Asia » (ancien nom : northern Eurasia). « Eurasia » était trompeur, l'Europe étant exclue.
+- **35-58N, 105-146E :** « East Asia », ou « mid-latitude East Asia » dans le titre, l'introduction et les légendes (ancien nom : Northeast Asia). Défini en section 2, sans le sud de la Chine.
+- « western Siberia » inchangé. « Eurasia » reste pour les travaux cités. Les clés des fichiers de résultats (`boite`, `Eurasie`) ne changent pas.
+- **Titre provisoire :** « Winter transport of Siberian temperature anomalies contributes to subseasonal forecast skill in mid-latitude East Asia ».
+- Plan et anciennes notes gardent les anciens noms.
+- **Prochaine étape :** conclusions, résumé.

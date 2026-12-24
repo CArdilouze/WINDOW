@@ -1,7 +1,7 @@
-"""Weeks 3+4 skill over Eurasia, Northeast Asia, Europe and North America (land only).
+"""Weeks 3+4 skill over Eurasia, East Asia, Europe and North America (land only).
 
 Three measures: correlation of the regional mean, median correlation of the 3 degree grid
-cells, and median correlation of all 23 x 41 degree regions (the size of the Northeast Asia
+cells, and median correlation of all 23 x 41 degree regions (the size of the East Asia
 box) that fit in each continent with at least 60 % of land.
 
 Usage: continents.py <model> [YYYY-YYYY]

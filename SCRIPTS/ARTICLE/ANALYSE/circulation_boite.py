@@ -1,6 +1,6 @@
-"""Role of the 500 hPa circulation in the link from western Siberia to Northeast Asia (Fig. S7a).
+"""Role of the 500 hPa circulation in the link from western Siberia to East Asia (Fig. S7a).
 
-* Correlation between western Siberian t2m (days 12-18) and, over Northeast Asia at days 19-31,
+* Correlation between western Siberian t2m (days 12-18) and, over East Asia at days 19-31,
   the mean 500 hPa height and the part of t2m explained by the height field: ERA5 and members.
 * That part comes from a regression of t2m on the 10 leading principal components of the height
   (30-80N, 40-180E), learnt on ERA5 1980-2024 for the same season (verified year left out).
@@ -57,7 +57,7 @@ for season, limits in SEASONS.items():
     long_siberia = long_table(region_at('SibOcc', long_starts, 12, 18))
 
     def operator(left_out=None):
-        """Regression map (lat, lon) from height to Northeast Asian t2m."""
+        """Regression map (lat, lon) from height to East Asian t2m."""
         keep = ERA5_YEARS != left_out
         x = (long_height[keep] * eof_weights).reshape(-1, len(lat) * len(lon))
         u, s, v = np.linalg.svd(x, full_matrices=False)

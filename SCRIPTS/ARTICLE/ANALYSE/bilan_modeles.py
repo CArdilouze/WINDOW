@@ -1,4 +1,4 @@
-"""850 hPa temperature advection over Northeast Asia in the re-forecasts, against ERA5.
+"""850 hPa temperature advection over East Asia in the re-forecasts, against ERA5.
 
 Same method as bilan_era5.py, applied to each member, with ERA5 at the same start dates and
 years. The index is the 2 m temperature of western Siberia at days 12-18 after the start

@@ -34,7 +34,7 @@ INDEX_SEASONS = {'hiver': ('0125', '0325'), 'printemps': ('0416', '0604')}
 # (lat min, lat max, lon min, lon max)
 NE_ASIA = (35, 58, 105, 146)
 W_SIBERIA = (50, 65, 60, 100)
-EURASIA = (35, 70, 40, 146)                       # same southern and eastern limits as Northeast Asia
+EURASIA = (35, 70, 40, 146)                       # same southern and eastern limits as East Asia
 
 MAX_OROGRAPHY = 1300.                              # m; higher points cut the 850 hPa level
 

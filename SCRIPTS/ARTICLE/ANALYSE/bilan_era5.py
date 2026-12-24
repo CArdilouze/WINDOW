@@ -1,4 +1,4 @@
-"""850 hPa temperature budget over Northeast Asia in ERA5, 1979-2024.
+"""850 hPa temperature budget over East Asia in ERA5, 1979-2024.
 
 With [ ] the smoothed daily climatology and ' the anomaly:
 

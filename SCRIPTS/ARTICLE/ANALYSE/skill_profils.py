@@ -1,4 +1,4 @@
-"""Weeks 3+4 skill (anomaly correlation) over Northeast Asia and Eurasia, recent and former versions.
+"""Weeks 3+4 skill (anomaly correlation) over East Asia and Eurasia, recent and former versions.
 
 Prints: 1. winter and spring skill and its drop; 2. the same with trends kept;
 3. former against recent versions on common years, and recent versions on new years;

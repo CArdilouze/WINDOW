@@ -1,7 +1,7 @@
-"""Weeks 3+4 skill of Northeast Asia against all Eurasian regions of the same size.
+"""Weeks 3+4 skill of East Asia against all Eurasian regions of the same size.
 
 Regions of 23 x 41 degrees, slid over 26-74N, 0-196E, with at least 60 % of land. Means include
-sea points, as for the Northeast Asia box. Regions overlap widely: ranks are only indicative.
+sea points, as for the East Asia box. Regions overlap widely: ranks are only indicative.
 Ensemble means of the 2025 versions; anomalies in kelvin, trends removed.
 
 Usage: regions_meme_taille.py <model>
@@ -24,7 +24,7 @@ keep_lat, keep_lon = (lat >= 23) & (lat <= 77), (lon >= 1) & (lon <= 196)
 era5, lat, lon = era5[:, keep_lat][:, :, keep_lon], lat[keep_lat], lon[keep_lon]
 land = load_land_mask().sortby('latitude').interp(latitude=lat, longitude=lon, method='nearest').values > .5
 
-# --- Weights of each region (point, region); Northeast Asia comes first
+# --- Weights of each region (point, region); East Asia comes first
 area = np.cos(np.deg2rad(lat))[:, None]
 corners = [(NE_ASIA[0], NE_ASIA[2])] + [(a, b) for a in range(26, 54, 3) for b in range(0, 156, 5)
                                         if (a, b) != (NE_ASIA[0], NE_ASIA[2])]
