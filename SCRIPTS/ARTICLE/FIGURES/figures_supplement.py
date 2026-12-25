@@ -1,7 +1,8 @@
 """Supplementary figures S1 to S7 with their captions, drawn from the text results.
 
 Usage: figures_supplement.py    (after ANALYSE/analyser.sh)
-Output: PLOTS/ARTICLE/figures_supplement.pdf and figureS<N>.png
+Output: PLOTS/ARTICLE/figures_supplement.pdf, figureS<N>.png and .pdf, and the captions in LaTeX
+        (ARTICLE/supplement_captions.tex, read by ARTICLE/supplement.tex)
 """
 import re
 import sys
@@ -11,9 +12,12 @@ from matplotlib.lines import Line2D
 
 sys.path[:0] = ['/home/tow/WINDOW/SCRIPTS/ARTICLE', '/home/tow/WINDOW/SCRIPTS/ARTICLE/FIGURES']
 from article_tools import MODELS, RESULTS
-from figures_article import COLOURS, GREY, INK, NAMES, PAGE_WIDTH, make_pdf, save, zero_line_and_grid
+import figures_article
+from figures_article import COLOURS, GREY, INK, NAMES, PAGE_WIDTH, PLOTS, make_pdf, zero_line_and_grid
 
 SEASONS = ('hiver', 'printemps')
+CAPTIONS_TEX = '/home/tow/WINDOW/ARTICLE/supplement_captions.tex'
+captions = {}
 NAMES, COLOURS = {**NAMES, 'ammc': 'BoM'}, {**COLOURS, 'ammc': '#6a4ce2'}
 NUMBER = r'([+-]?\d+\.\d+)'
 VALUE_CI = rf'{NUMBER} \[{NUMBER} {NUMBER}\]'
@@ -52,6 +56,24 @@ def advection(model, season, source, suffix=''):
     values = find(f'bilan_modeles_{model}_{season}{suffix}.txt',
                   rf'adv vent moyen +\| -3\.\.\+3 mod {VALUE_CI} era {VALUE_CI}')
     return values[:3] if source == 'mod' else values[3:]
+
+
+def save(fig, number, caption):
+    """Vector figure for the LaTeX supplement, then the usual PNG and PDF page."""
+    captions[number] = caption
+    fig.savefig(f'{PLOTS}figure{number}.pdf', facecolor='w', bbox_inches='tight')
+    figures_article.save(fig, number, caption)
+
+
+def write_captions():
+    """One macro per figure, used as \\supplementcaption{S1}."""
+    with open(CAPTIONS_TEX, 'w') as f:
+        f.write('% Written by SCRIPTS/ARTICLE/FIGURES/figures_supplement.py: do not edit by hand.\n')
+        for number, text in captions.items():
+            text = re.sub(r'(\d) (%|m |hPa)', r'\1\\,\2', text)
+            for old, new in (('%', r'\%'), ('°', r'\textdegree '), ('–', '--'), ('−', '$-$')):
+                text = text.replace(old, new)
+            f.write(rf'\expandafter\def\csname caption:{number}\endcsname{{{text}}}' + '\n')
 
 
 # --- Drawing -----------------------------------------------------------------
@@ -223,7 +245,7 @@ def figure_s6():
 
 
 def figure_s7():
-    fig, axes = new_figure(2, ratios=(1.5, 1))
+    fig, axes = new_figure(2, ratios=(1, 1))
 
     def circulation(model, season):
         """Siberia -> 500 hPa height over East Asia: observed (with interval) and members."""
@@ -243,7 +265,8 @@ def figure_s7():
         return f'{NAMES[model]} {before:.2f} to {after:.2f}'
 
     compare(axes[0], MODELS, [('D', lambda m, s: circulation(m, s)[0]), ('o', lambda m, s: circulation(m, s)[1])])
-    compare(axes[1], ('ecmf', 'lfpw'), [('D', lambda m, s: snow(m, s)[0]), ('o', lambda m, s: snow(m, s)[1])])
+    compare(axes[1], MODELS, [('D', lambda m, s: snow(m, s)[0]),
+                              ('o', lambda m, s: None if m == 'rums' else snow(m, s)[1])])
     axes[0].set(ylim=(-.7, .6), ylabel='Correlation')
     axes[0].set_title('(a) Western Siberia → 500 hPa height\nover East Asia')
     axes[1].set_title('(b) Snow cover → 2 m temperature,\nEast Asia')
@@ -255,11 +278,13 @@ def figure_s7():
         'days 19–31. In spring, the systems miss the observed downstream trough (negative correlation), but correcting '
         'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '
         '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over East Asia; '
-        'observed snow cover from the NOAA climate data record. The link is realistic in both systems. HMCR is not '
-        'shown because its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '
+        'observed snow cover from the NOAA/Rutgers record. In spring, the observed link is significant over the ECMWF '
+        'and CNRM years only, and the members of both systems reproduce it. The members of HMCR are not shown because '
+        'its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '
         'available for the members in (a).'))
 
 
 if __name__ == '__main__':
     make_pdf('figures_supplement.pdf',
              (figure_s1, figure_s2, figure_s3, figure_s4, figure_s5, figure_s6, figure_s7))
+    write_captions()

@@ -1,0 +1,70 @@
+% Supplement of article.tex, submitted as a separate PDF.
+% Compile: module load texlive/2026, then pdflatex twice.
+% Figures and captions are written by SCRIPTS/ARTICLE/FIGURES/figures_supplement.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx,textcomp,graphicx,amsmath}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../PLOTS/ARTICLE/}}
+\DeclareUnicodeCharacter{2192}{$\rightarrow$}
+\input{supplement_captions}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thepage}{S\arabic{page}}
+\newcommand{\supplementfigure}[1]{%
+  \begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{figure#1.pdf}
+  \caption{\csname caption:#1\endcsname}
+  \label{fig:#1}
+  \end{figure}}
+\newcommand{\supplementtext}[2]{\section*{Text #1. #2}}
+
+\begin{document}
+
+\begin{center}
+{\large Supplement of}\\[1.5ex]
+% TODO: keep the same title and authors as in article.tex
+{\Large\bfseries Winter transport of Siberian temperature anomalies contributes to subseasonal forecast skill in mid-latitude East Asia\par}
+\vspace{1.5ex}
+Constantin Ardilouze % TODO: co-authors, correspondence address
+\end{center}
+\vspace{2ex}
+
+This supplement gives the methods of three exploratory analyses cited in the discussion (Texts S1 to S3), and Figures S1 to S7. Figure numbers without the letter S refer to the main article. Regions, seasons, anomalies, skill and confidence intervals are defined in Sect.~2 of the article.
+
+\supplementtext{S1}{Skill linked to the initial state (Fig.~\ref{fig:S5})}
+
+We search in ERA5 for the initial temperature pattern that is most closely linked to temperature over extratropical Asia at weeks 3+4. The method is a maximum covariance analysis, over 1980--2024, with weekly start dates from 14 January to 11 March. The first field is 2\,m temperature north of 20\textdegree N, averaged over the seven days before the start date. The second is 2\,m temperature over extratropical Asia at days 19--31. Only the leading mode is kept.
+
+The score of this mode, i.e.\ its amplitude at each start date, has a correlation of 0.68 with the Arctic Oscillation index and of 0.72 with the mean temperature of extratropical Asia, both over the same seven days. Its correlation with temperature at weeks 3+4 is 0.39 over extratropical Asia and 0.32 over East Asia. These two values are not cross-validated.
+
+To measure the share of the skill linked to this mode, we compute its score at the start dates of each system from ERA5. The part of the temperature at weeks 3+4 that is linearly related to the score is then removed, separately from the observations and from the ensemble mean. The regression coefficients applied to a given year are estimated from the other years. The pattern of the mode itself is estimated from all years. Skill is computed again on what remains.
+
+\supplementtext{S2}{Circulation at 500\,hPa and the link with western Siberia (Fig.~\ref{fig:S7}a)}
+
+We correlate 2\,m temperature over western Siberia at days 12--18 with the mean 500\,hPa height over East Asia at days 19--31, in ERA5 and in each member. The value given for a system is the average of the correlations of its 11 members.
+
+We then test whether the missing spring trough lowers the skill. The part of East Asian temperature related to the circulation is estimated by regression on the ten leading principal components of 500\,hPa height over 30--80\textdegree N, 40--180\textdegree E, in ERA5 over 1980--2024. The slope between western Siberian temperature and this part is computed in ERA5 and in the members, and the ensemble-mean forecast is corrected for the difference between the two slopes. The year being corrected is left out of the ERA5 estimate. In spring, this correction does not change the skill significantly in any system.
+
+\supplementtext{S3}{Snow cover (Fig.~\ref{fig:S7}b)}
+
+Observed snow cover comes from the NOAA/Rutgers climate data record (weekly, each cell being either snow-covered or snow-free). It is interpolated to daily values by taking the nearest week. Forecast snow is taken at the points nearest to the cells of this record. A cell is counted as snow-covered when its snow water equivalent exceeds 8\,kg\,m$^{-2}$, because the values of CNRM are only available in steps of 16\,kg\,m$^{-2}$. Grid points with more than 600\,kg\,m$^{-2}$, typical of glaciers, are excluded: this removes one cell over East Asia, for ECMWF only. The index is the share of the land area of East Asia covered by snow.
+
+Snow cover at days 12--18 is then correlated with 2\,m temperature over East Asia at days 19--31, both observed, or both taken from the same member. The correlation measures an association: a cold anomaly that persists lowers the temperature and maintains the snow at the same time.
+
+Snow is predicted with some skill in spring: at days 12--18, the correlation between the ensemble-mean and the observed snow cover is 0.83 for ECMWF, 0.54 for CNRM and 0.45 for HMCR. The members of HMCR are not used, because its snow already differs from the reanalysis at the start of the forecast. On the first day of forecasts started in March, the correlation of its year-to-year snow anomalies over East Asia with ERA5 is 0.40 over 2005--2020, against 0.88 for ECMWF and 0.99 for CNRM.
+
+\clearpage
+\supplementfigure{S1}
+\supplementfigure{S2}
+\supplementfigure{S3}
+\supplementfigure{S4}
+\supplementfigure{S5}
+\supplementfigure{S6}
+\supplementfigure{S7}
+
+\end{document}

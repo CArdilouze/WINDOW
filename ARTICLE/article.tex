@@ -1,6 +1,6 @@
 % Draft for Weather and Climate Dynamics (Copernicus class 7.16).
-% The introduction and Sections 2 to 4 are drafted; the conclusions and abstract are still to be written.
-% Compile: tectonic article.tex (or pdflatex + bibtex). Figures are read from PLOTS/ARTICLE/.
+% All sections are drafted. Still to do: co-authors, affiliations, code archive, acknowledgements.
+% Compile: module load texlive/2026, then pdflatex, bibtex, pdflatex twice. Figures are read from PLOTS/ARTICLE/.
 % Intervals are written "value [low, high]" everywhere: verifier_chiffres.py relies on it.
 \documentclass[wcd, manuscript]{copernicus}
 \graphicspath{{../PLOTS/ARTICLE/}}
@@ -8,7 +8,6 @@
 \begin{document}
 
 \title{Winter transport of Siberian temperature anomalies contributes to subseasonal forecast skill in mid-latitude East Asia}
-% TODO: working title; put skill and the winter-spring contrast forward
 
 \Author[1]{Constantin}{Ardilouze}
 % TODO: co-authors, affiliation, correspondence address
@@ -20,8 +19,14 @@
 \maketitle
 
 \begin{abstract}
-TODO (written last).
+Sub-seasonal forecasts show skill for near-surface temperature over parts of Asia, but the origin of this skill is often unknown. We examine 2\,m temperature at weeks 3+4 (days 19--31) in recent re-forecasts from three systems (ECMWF, CNRM and HMCR), over extratropical Asia and over mid-latitude East Asia. For forecasts started in winter (10 January to 10 March), skill is significant over both regions in the three systems, with correlations of 0.35 to 0.59 over East Asia. For forecasts started in spring (1 April to 20 May), it falls to between 0.03 and 0.22 over East Asia, a significant drop for ECMWF and CNRM. In the ERA5 reanalysis, East Asian temperature in winter is linked to earlier temperature anomalies over western Siberia. A temperature budget at 850\,hPa shows that advection of these anomalies by the mean northwesterly wind is the main process that warms East Asia after a warm western Siberia. The three systems reproduce this transport, and its near absence in spring. In winter, their forecasts of western Siberia at days 12--18 are correlated with observed East Asian temperature at days 19--31 (0.35 to 0.40); in spring this correlation is close to zero. The transport explains only part of the winter skill, and adds no significant information beyond the forecast of East Asia itself at days 12--18. Skill is nevertheless higher when the forecast Siberian anomaly is strong, which could help to identify the more reliable winter forecasts. Whether low skill in spring is a natural limit remains open.
 \end{abstract}
+
+% Short summary required by WCD at submission (500 characters at most, plain language):
+% Forecasts of temperature three to four weeks ahead are more reliable in some seasons than in others. We show that
+% in winter, the prevailing winds carry warm or cold air from western Siberia to East Asia, and that three forecast
+% systems reproduce this transport. It explains part of their success in winter. In spring these winds weaken, the
+% Siberian signal no longer reaches East Asia, and forecasts there are much less reliable.
 
 \introduction
 \label{sec:intro}
@@ -71,7 +76,7 @@ HMCR & October 2024 & 0.9\degree\,$\times$\,0.72\degree, 96 levels & 1991--2020 
 \subsection{Reanalysis}
 \label{sec:era5}
 
-The ERA5 reanalysis \citep{Hersbach2020} serves as the reference, for forecast verification and for the diagnosis of transport. We use daily means of 2\,m temperature, of wind, vertical velocity and temperature at 850\,hPa, and of temperature at 700 and 925\,hPa, from 1979 to 2024.
+The ERA5 reanalysis \citep{Hersbach2020} serves as the reference, for forecast verification and for the diagnosis of transport. We use daily means of 2\,m temperature, of wind, vertical velocity and temperature at 850\,hPa, and of temperature at 700 and 925\,hPa, from 1979 to 2024. Observed snow cover, used only in the discussion of spring, comes from the weekly NOAA/Rutgers satellite record (Text~S3 in the Supplement).
 
 \subsection{Regions, seasons and forecast windows}
 \label{sec:regions}
@@ -113,7 +118,7 @@ The same calculation is applied to each member of the re-forecasts, with the ind
 \subsection{Main and exploratory tests}
 \label{sec:tests}
 
-Three results carry the conclusions of this study: the skill in winter and spring, the warming of East Asia by the mean wind, and the correlation between forecast western Siberia and observed East Asia. The other tests are exploratory. No correction for multiple testing is applied, and maps of local significance should be read with this in mind.
+Three results carry the conclusions of this study: the skill in winter and spring, the warming of East Asia by the mean wind, and the correlation between forecast western Siberia and observed East Asia. The other tests are exploratory. At the 95\,\% level, about one test in twenty appears significant by chance when there is no real link. Among many tests, such as the grid cells of a map, some significant results are therefore expected by chance alone. We did not apply a stricter threshold to compensate for this (no correction for multiple testing). An isolated dot on a map is thus weak evidence, whereas a wide coherent area found in the three systems is more convincing.
 
 %=====================================================================
 \section{Results}
@@ -254,7 +259,7 @@ Mean-wind transport is also not the only possible process. Surface temperature a
 
 Transport from western Siberia explains only part of the winter skill. Another part, of comparable size, comes from the persistence of temperature anomalies that are already predicted over the target region. When the part linked to East Asia itself at days 12--18 is removed from forecasts and observations, skill decreases from 0.59 to 0.45 for ECMWF, from 0.46 to 0.25 for CNRM and from 0.36 to 0.21 for HMCR. The two sources overlap, since some of the local anomaly at days 12--18 has itself come from the west.
 
-At the scale of extratropical Asia, the initial state also matters. A mode that combines a positive Arctic Oscillation and an already warm Eurasia in the week before the start date is followed by warm conditions at weeks 3+4 (Fig.~S5). Removing it lowers the winter skill over extratropical Asia from 0.58 to 0.46 for ECMWF, from 0.51 to 0.37 for CNRM and from 0.42 to 0.31 for HMCR, and these decreases are significant. Over East Asia the decrease is smaller and not significant. This is in line with \citet{Xiang2019}, who linked winter skill at weeks 3 to 5 to a few large-scale modes. By contrast, ENSO plays no detectable role over East Asia: removing it changes skill by 0.02 at most in all systems and both seasons.
+At the scale of extratropical Asia, the initial state also matters. A mode that combines a positive Arctic Oscillation and an already warm Eurasia in the week before the start date is followed by warm conditions at weeks 3+4 (Fig.~S5, Text~S1). Removing it lowers the winter skill over extratropical Asia from 0.58 to 0.46 for ECMWF, from 0.51 to 0.37 for CNRM and from 0.42 to 0.31 for HMCR, and these decreases are significant. Over East Asia the decrease is smaller and not significant. This is in line with \citet{Xiang2019}, who linked winter skill at weeks 3 to 5 to a few large-scale modes. By contrast, ENSO plays no detectable role over East Asia: removing it changes skill by 0.02 at most in all systems and both seasons.
 
 Forecast strength appears to be useful information. \citet{Cui2021} found that the skill for intraseasonal temperature depends little on the amplitude of the anomaly at the start of the forecast, but strongly on its amplitude at the target time, which is unknown to the forecaster. The amplitude of the \emph{forecast} Siberian anomaly, used in Sect.~\ref{sec:res_link}, is known in advance. This makes it a possible indicator of confidence, although it would need to be tested on independent forecasts, and with a method that is not affected by the size of the signal.
 
@@ -263,9 +268,9 @@ Forecast strength appears to be useful information. \citet{Cui2021} found that t
 
 Our results explain why western Siberia no longer helps in spring: the northwesterly flow weakens, the anomaly no longer reaches East Asia, and the correlation between forecast Siberia and observed East Asia falls close to zero. This timing agrees with the end of the East Asian winter monsoon, which begins in late February with the weakening of the Siberian High and the Aleutian Low \citep{LinHo2008}. Skill over East Asia decreases later, for forecasts started from late March onwards, whose target begins in mid-April.
 
-They do not show whether low skill in spring is a natural limit. Potential predictability remains well above actual skill in the three systems. This gap has two possible readings: the systems may be overconfident, or they may miss a source of skill that exists in reality. Two results favour overconfidence. First, in spring the individual members link western Siberia to East Asia more strongly than ERA5 does over the same years. This difference is less clear for ECMWF and CNRM when ERA5 is taken over 1980--2024, where the correlation is 0.13 [0.02, 0.25] for the same start dates, against 0.19 and 0.23 in the members. Second, in ERA5 a warm western Siberia is followed in spring by lower 500\,hPa heights over East Asia ($-$0.17 [$-$0.28, $-$0.06]), which offsets part of the warming, and none of the three systems reproduces this link (Fig.~S7a). Correcting it in the forecasts does not raise the skill, however, so it cannot be the main cause. Sampling errors are also large for such comparisons, even with long re-forecasts \citep{Roberts2026}.
+They do not show whether low skill in spring is a natural limit. Potential predictability remains well above actual skill in the three systems. This gap has two possible readings: the systems may be overconfident, or they may miss a source of skill that exists in reality. Two results favour overconfidence. First, in spring the individual members link western Siberia to East Asia more strongly than ERA5 does over the same years. This difference is less clear for ECMWF and CNRM when ERA5 is taken over 1980--2024, where the correlation is 0.13 [0.02, 0.25] for the same start dates, against 0.19 and 0.23 in the members. Second, in ERA5 a warm western Siberia is followed in spring by lower 500\,hPa heights over East Asia ($-$0.17 [$-$0.28, $-$0.06]), which offsets part of the warming, and none of the three systems reproduces this link (Fig.~S7a, Text~S2). Correcting it in the forecasts does not raise the skill, however, so it cannot be the main cause. Sampling errors are also large for such comparisons, even with long re-forecasts \citep{Roberts2026}.
 
-Snow is another candidate, as spring is the melting season. The link between snow cover at days 12--18 and temperature at weeks 3+4 over East Asia is realistic for ECMWF ($-$0.30, against $-$0.28 with observed snow cover) and CNRM ($-$0.34 against $-$0.23) (Fig.~S7b), so it does not point to a common error. The snow of HMCR is not reliable enough for this test. Soil moisture and surface fluxes were not examined, and remain to be studied.
+Snow is another candidate, as spring is the melting season. In observations, more extensive snow cover over East Asia at days 12--18 is followed by lower temperature at weeks 3+4 (Fig.~S7b). In spring, the correlation is $-$0.28 [$-$0.48, $-$0.02] over the ECMWF years and $-$0.23 [$-$0.40, $-$0.03] over the CNRM years, but only $-$0.13 [$-$0.31, 0.07] over the longer HMCR period. The link is thus modest and depends on the period. It is not stronger than in winter ($-$0.27 to $-$0.33), and part of it may simply reflect the persistence of cold conditions, which also maintain the snow. The members of ECMWF and CNRM reproduce it in spring, with correlations of $-$0.30 [$-$0.38, $-$0.19] and $-$0.34 [$-$0.44, $-$0.23] that do not differ significantly from the observed ones. Snow therefore does not point to an error common to the systems that would explain the low skill in spring. The snow of HMCR is not reliable enough for this test (Text~S3). Soil moisture and surface fluxes were not examined, and remain to be studied.
 
 \subsection{Comparison with other regions}
 \label{sec:disc_regions}
@@ -280,9 +285,20 @@ This study started from the skill reported by \citet{Materia2020} over northeast
 Four limits should be kept in mind. First, 20 to 30 years are a small sample, and confidence intervals are wide. The re-forecast periods also differ between systems, so differences between systems should not be over-interpreted, although the main results hold over the common period (Fig.~S1). Second, only start dates from January to May were analysed. We compare winter with spring, and make no statement on the rest of the year. Third, the temperature budget is only partly closed, and a regression describes an association: the budget supports a physical interpretation of the link, but does not prove a cause. Fourth, the western Siberian box was chosen from the observations. The control tests of Sect.~\ref{sec:res_origin} and the results of the forecasts reduce this concern, but an independent period would be needed to remove it.
 
 \conclusions
-TODO.
+\label{sec:conclusions}
 
-\codedataavailability{TODO.}
+We examined the skill of three recent S2S systems for 2\,m temperature at weeks 3+4 over extratropical Asia and mid-latitude East Asia, and one possible source of this skill: the transport of temperature anomalies from western Siberia by the mean wind. The answers to our three questions are as follows.
+
+\begin{enumerate}
+\item In winter, skill is significant over both regions in the three systems, with correlations of 0.42 to 0.58 over extratropical Asia and 0.35 to 0.59 over East Asia. It forms a plateau from January to mid-March, not a peak in early March. In spring, skill over East Asia falls to between 0.03 and 0.22. The drop is significant for ECMWF and CNRM, but not for HMCR.
+\item The transport contributes to the winter skill. In ERA5, advection by the mean northwesterly wind is the main process that warms East Asia after a warm western Siberia, and the three systems reproduce it. Their forecasts of western Siberia at days 12--18 are correlated with observed East Asian temperature at days 19--31. This source accounts for only part of the skill, and overlaps with the persistence of anomalies already present over East Asia.
+\item In spring, the northwesterly flow weakens, Siberian anomalies are smaller and mostly decay before they reach East Asia, and forecast western Siberia no longer gives significant information on observed East Asia. This explains why one source of skill is lost, but not why the systems remain well below their own potential predictability. Overconfidence is a likely reason, but a source of skill missed by the systems cannot be excluded.
+\end{enumerate}
+
+Transport by the mean wind was already known from reanalyses. Our results show that it is also present in S2S forecasts, and that it is relevant to their skill at weeks 3+4. In practice, a strong anomaly forecast over western Siberia at days 12--18 may indicate a more reliable winter forecast for East Asia. This should be tested on independent forecasts before any operational use. More generally, looking at upstream anomalies together with the mean flow that can carry them may help to explain where and when sub-seasonal skill is found in other regions.
+
+% TODO: archive the code (SCRIPTS/ARTICLE) with a DOI, e.g. on Zenodo, and cite it here.
+\codedataavailability{The S2S re-forecasts are available from the S2S database hosted by ECMWF (\url{https://apps.ecmwf.int/datasets/data/s2s/}). ERA5 is available from the Copernicus Climate Data Store (\url{https://doi.org/10.24381/cds.adbb2d47} for single levels and \url{https://doi.org/10.24381/cds.bd0915c6} for pressure levels). The NOAA/Rutgers record of Northern Hemisphere snow cover extent is available from the NOAA National Centers for Environmental Information (\url{https://doi.org/10.7289/V5N014G9}). The analysis and figure scripts will be archived with a DOI (TODO).}
 \authorcontribution{TODO.}
 \competinginterests{TODO.}
 
