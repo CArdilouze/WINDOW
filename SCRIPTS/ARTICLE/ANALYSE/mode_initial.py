@@ -25,7 +25,8 @@ PERIODS = {'hiver': ('0114', '0311', SEASONS['hiver']), 'transition': ('0315', '
 # Period, initial field, first day of the averaging window (which ends on the day before the start)
 CASES = (('hiver', 't2m', -7), ('hiver', 't2m', -30), ('hiver', 'z500', -7), ('hiver', 'z50', -30),
          ('transition', 'z50', -30))
-REGIONS = ('Eurasie', 'boite')
+# Regions and windows (days after the start date) whose skill is tested
+TARGETS = (('Eurasie', 19, 31), ('boite', 19, 31), ('SibOcc', 12, 18))
 
 rng = np.random.default_rng(0)
 fields = {name: load_era5_3deg(name) for name in ('t2m', 'z500', 'z50')}
@@ -97,9 +98,9 @@ for period, name, d0 in CASES:
             return x / x.std(0)
 
         z = standardised(field_mean(name, inits, d0, -1) @ weights)
-        for region in REGIONS:
-            o = standardised(region_mean_at(region, inits, 19, 31))
-            p = standardised(forecast[region].sel(day=slice(20, 32)).mean('day').values)
+        for region, d1, d2 in TARGETS:
+            o = standardised(region_mean_at(region, inits, d1, d2))
+            p = standardised(forecast[region].sel(day=slice(d1 + 1, d2 + 1)).mean('day').values)
             o1, p1 = without_mode(o, z), without_mode(p, z)
             change = pooled_corr(o1, p1, sample) - pooled_corr(o, p, sample)
             print(f'  {model} {region}: r obs {pooled_corr(z, o):+.2f} previ {pooled_corr(z, p):+.2f} '
