@@ -107,6 +107,10 @@ for season, limits in SEASONS.items():
                  'sans propre': (without_cv(target, local), without_cv(predicted, local_fc)),
                  'sans les deux': (without_cv(target, local, siberia), without_cv(predicted, local_fc, siberia_fc))}
         print('  ' + ' | '.join(f'{name} {show(*p)}' for name, p in pairs.items()))
+        for name in ('sans SO', 'sans propre'):
+            a, b = pairs[name], pairs['skill']
+            print(f'  effet du retrait, {name} : {pooled_corr(*a) - pooled_corr(*b):+.2f} '
+                  f'{fmt_ci(pooled_corr(*a, samples) - pooled_corr(*b, samples))}')
         a, b = pairs['sans les deux'], pairs['sans propre']
         print(f'  effet du retrait de SO, une fois propre retiree : {pooled_corr(*a) - pooled_corr(*b):+.2f} '
               f'{fmt_ci(pooled_corr(*a, samples) - pooled_corr(*b, samples))}')

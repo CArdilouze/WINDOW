@@ -11,3 +11,5 @@
 - **Neige :** le lien observé est maintenant décrit dans la discussion. Printemps : -0,28 et -0,23 (années ecmf et lfpw, significatif), mais -0,13 [-0,31 0,07] sur les années rums. Observations de rums ajoutées à la figure S7b, données de neige citées en section 2.
 - **71 intervalles contrôlés**, aucun absent.
 - **Titre approuvé** par l'utilisateur le 25/12.
+- **Nouvelle section 2.6 « Contribution of a source to the skill »** : méthode du retrait d'un signal par régression (Sibérie, Asie de l'Est elle-même, mode initial, ENSO), absente jusque-là. Le budget passe en 2.7, les tests en 2.8.
+- **Retrait de la Sibérie harmonisé :** retirée des prévisions **et** des observations, comme les autres sources. Skill d'hiver 0,59 -> 0,49 (ecmf), 0,46 -> 0,30 (lfpw), 0,36 -> 0,13 (rums). **Baisse non significative pour ecmf** : -0,09 [-0,22 0,05]. Intervalles ajoutés dans `precurseur_controles.py`.

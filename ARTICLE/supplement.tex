@@ -42,7 +42,7 @@ We search in ERA5 for the initial temperature pattern that is most closely linke
 
 The score of this mode, i.e.\ its amplitude at each start date, has a correlation of 0.68 with the Arctic Oscillation index and of 0.72 with the mean temperature of extratropical Asia, both over the same seven days. Its correlation with temperature at weeks 3+4 is 0.39 over extratropical Asia and 0.32 over East Asia. These two values are not cross-validated.
 
-To measure the share of the skill linked to this mode, we compute its score at the start dates of each system from ERA5. The part of the temperature at weeks 3+4 that is linearly related to the score is then removed, separately from the observations and from the ensemble mean. The regression coefficients applied to a given year are estimated from the other years. The pattern of the mode itself is estimated from all years. Skill is computed again on what remains.
+To measure the share of the skill linked to this mode, we compute its score at the start dates of each system from ERA5. This score is the index $x$ of Eq.~(1) of the article, and its signal is removed as described there. The regression coefficients applied to a given year are estimated from the other years, but the pattern of the mode itself is estimated from all years.
 
 \supplementtext{S2}{Circulation at 500\,hPa and the link with western Siberia (Fig.~\ref{fig:S7}a)}
 
