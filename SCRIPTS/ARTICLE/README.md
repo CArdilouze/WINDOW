@@ -33,7 +33,8 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
 `enso.py` (no figure) checks that ENSO does not explain the skill over East Asia. `previsibilite_siberie.py` (no figure) compares
-the skill over western Siberia at days 12-18 with persistence and potential predictability.
+the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Text S3) tests
+the link between initial snow over extratropical Asia and later East Asian temperature.
 
 All supplementary figures are drawn from the text results; S1 to S4 and S6 use the analyses of the main figures.
 
