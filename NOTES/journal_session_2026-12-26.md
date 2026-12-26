@@ -27,3 +27,5 @@
 - **Figures 1 à 6 en PDF** (cartes rastérisées à 300 dpi) et insérées dans le texte (`[t]` au lieu de `[p]`, qui repoussait tout à la fin), comme WCD le demande. Archives : `overleaf_article_2026-12-26_v5.zip`, `figures_article_2026-12-26_v3.zip`.
 - **Supplément :** figures insérées aussi dans le texte (S1 à S4 en tête, S5 avec S1, S7 avec S2), numérotation inchangée.
 - **Lien Sibérie -> z500 au printemps (-0,17, 3 % de la variance) :** jugé trop faible pour être un argument ; ramené à une remarque secondaire en 4.3, « trough » remplacé par « lower heights » (S2, S7), « weak » ajouté en 4.1.
+- **Coauteur :** Stefano Materia (BSC) ; affiliations ajoutées (CNRM, BSC). Affiliation CNRM vérifiée : « Météo-France, CNRS, Univ. Toulouse, CNRM ». Correspondance, contributions, intérêts et remerciements (LEFE, projet SOAP 2025-2027) ajoutés.
+- **Conclusion 3 :** surconfiance « possible » et non plus « likely ». Archive à jour : `overleaf_article_2026-12-26_v6.zip` (figures : `_v3`).
