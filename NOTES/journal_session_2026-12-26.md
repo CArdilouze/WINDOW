@@ -29,3 +29,4 @@
 - **Lien Sibérie -> z500 au printemps (-0,17, 3 % de la variance) :** jugé trop faible pour être un argument ; ramené à une remarque secondaire en 4.3, « trough » remplacé par « lower heights » (S2, S7), « weak » ajouté en 4.1.
 - **Coauteur :** Stefano Materia (BSC) ; affiliations ajoutées (CNRM, BSC). Affiliation CNRM vérifiée : « Météo-France, CNRS, Univ. Toulouse, CNRM ». Correspondance, contributions, intérêts et remerciements (LEFE, projet SOAP 2025-2027) ajoutés.
 - **Conclusion 3 :** surconfiance « possible » et non plus « likely ». Archive à jour : `overleaf_article_2026-12-26_v6.zip` (figures : `_v3`).
+- **Résumé :** nouvelle accroche (contraste hiver / printemps), quelques coupes.
