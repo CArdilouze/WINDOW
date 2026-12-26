@@ -24,3 +24,5 @@
 - **Texte S2 :** test du creux de printemps réécrit en trois étapes, avec l'équation et le rôle du domaine 30-80N, 40-180E.
 - **Légendes S1 et S7 :** pourquoi les valeurs observées diffèrent d'un système à l'autre (années surtout ; dates de départ pour rums seulement).
 - **Légende de la figure 6 :** même précision (années différentes selon les systèmes).
+- **Figures 1 à 6 en PDF** (cartes rastérisées à 300 dpi) et insérées dans le texte (`[t]` au lieu de `[p]`, qui repoussait tout à la fin), comme WCD le demande. Archives : `overleaf_article_2026-12-26_v5.zip`, `figures_article_2026-12-26_v3.zip`.
+- **Supplément :** figures insérées aussi dans le texte (S1 à S4 en tête, S5 avec S1, S7 avec S2), numérotation inchangée.

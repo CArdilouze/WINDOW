@@ -15,13 +15,14 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thepage}{S\arabic{page}}
 \newcommand{\supplementfigure}[1]{%
-  \begin{figure}[p]
+  \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figure#1.pdf}
   \caption{\csname caption:#1\endcsname}
   \label{fig:#1}
   \end{figure}}
 \newcommand{\supplementtext}[2]{\section*{Text #1. #2}}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.8}
 
 \begin{document}
 
@@ -34,7 +35,12 @@ Constantin Ardilouze % TODO: co-authors, correspondence address
 \end{center}
 \vspace{2ex}
 
-This supplement gives the methods of three exploratory analyses cited in the discussion (Texts S1 to S3), and Figures S1 to S7. Figure numbers without the letter S refer to the main article. Regions, seasons, anomalies, skill and confidence intervals are defined in Sect.~2 of the article.
+This supplement first shows additional results on skill (Figs.~\ref{fig:S1} to \ref{fig:S4}). It then gives the methods of three exploratory analyses cited in the discussion (Texts S1 to S3), with the related figures (Figs.~\ref{fig:S5} and \ref{fig:S7}). Potential predictability is shown in Fig.~\ref{fig:S6}. Figure numbers without the letter S refer to the main article. Regions, seasons, anomalies, skill and confidence intervals are defined in Sect.~2 of the article.
+
+\supplementfigure{S1}
+\supplementfigure{S2}
+\supplementfigure{S3}
+\supplementfigure{S4}
 
 \supplementtext{S1}{Skill linked to the initial state (Fig.~\ref{fig:S5})}
 
@@ -45,6 +51,9 @@ The score of this mode, i.e.\ its amplitude at each start date, has a correlatio
 To measure the share of the skill linked to this mode, we compute its score at the start dates of each system from ERA5. This score is the index $x$ of Eq.~(1) of the article, and its signal is removed as described there. For each year, both the pattern of the mode and the regression coefficients are estimated from the other years.
 
 The mode is chosen for extratropical Asia as a whole. As a check, we repeated the analysis with East Asia as the target. The mode is almost the same (correlation of 0.92 between the initial patterns and 0.95 between the scores), and removing it does not change the skill over East Asia significantly in any system. The small role of the initial mode over East Asia is therefore not due to the choice of the target.
+
+\supplementfigure{S5}
+\supplementfigure{S6}
 
 \supplementtext{S2}{Circulation at 500\,hPa and the link with western Siberia (Fig.~\ref{fig:S7}a)}
 
@@ -62,6 +71,8 @@ T^{*}_\mathrm{fc} = T_\mathrm{fc} + (a_\mathrm{obs} - a_\mathrm{fc})\,S_\mathrm{
 \end{equation*}
 where $S_\mathrm{fc}$ is the ensemble-mean forecast of western Siberian temperature at days 12--18. For each year, $a_\mathrm{obs}$ is estimated from the other years. In spring, this correction does not change the skill significantly in any system (Fig.~\ref{fig:S7}).
 
+\supplementfigure{S7}
+
 \supplementtext{S3}{Snow cover (Fig.~\ref{fig:S7}b)}
 
 Observed snow cover comes from the NOAA/Rutgers climate data record (weekly, each cell being either snow-covered or snow-free). It is interpolated to daily values by taking the nearest week. Forecast snow is taken at the points nearest to the cells of this record. A cell is counted as snow-covered when its snow water equivalent exceeds 8\,kg\,m$^{-2}$, because the values of CNRM are only available in steps of 16\,kg\,m$^{-2}$. No cell of East Asia is affected by glaciers in the forecasts: snow melts completely in each of them in some forecasts. The index is the share of the land area of East Asia covered by snow.
@@ -73,14 +84,5 @@ Snow is predicted with some skill in spring: at days 12--18, the correlation bet
 The link with initial snow was also examined over the whole of extratropical Asia, in ERA5 over 1980--2024, with weekly start dates. Snow is averaged over the three days ending on the start date, and is correlated with 2\,m temperature over East Asia at days 19--31. Glaciers need a special treatment here. They are represented by a very deep permanent snow layer (up to 10\,000\,kg\,m$^{-2}$ in ERA5), so that a grid point partly covered by a glacier has an artificially large snow amount. We exclude the ERA5 grid points where the multi-year mean snow water equivalent exceeds 600\,kg\,m$^{-2}$ on at least one day between January and May. This limit is empirical. It removes five points in the Pamir and Karakoram mountains, and the results are nearly the same with a limit of 300 or 1000\,kg\,m$^{-2}$, or with no limit. In spring, the area with significant correlations is no larger than expected by chance (permutation of the years), for the snow water equivalent and the snow cover of ERA5 and for the NOAA/Rutgers snow cover. In winter, the same holds at the 95\,\% level for snow cover, but not for snow water equivalent: 17\,\% of the area is significant, against 4\,\% expected by chance ($p = 0.001$), mostly over central Siberia. For the mean over 55--70\textdegree N, 90--130\textdegree E, the correlation is 0.31 [0.12, 0.47].
 
 We do not regard this winter signal as a robust source of predictability, for three reasons. First, it is not stable: the correlation is 0.13 over 1980--2001 and 0.49 over 2002--2024, and an index built from the correlation map of one period has no significant link with East Asian temperature in the other. Second, its sign is opposite to the cooling expected from snow, since more snow precedes a warmer East Asia. Heavier snow follows mild conditions over extratropical Asia and a positive Arctic Oscillation in the previous 30 days (correlations of 0.57 and 0.38), and thus partly reflects the initial mode of Text~S1. Once the Arctic Oscillation and the previous temperature are removed by regression, a weaker correlation remains (0.21 [0.06, 0.35], over 1980--2022). Third, the snow of ERA5 is not homogeneous in time, with a change in its bias around 2004, and the satellite record cannot confirm the signal, because it only gives snow cover and this region is almost always covered in winter.
-
-\clearpage
-\supplementfigure{S1}
-\supplementfigure{S2}
-\supplementfigure{S3}
-\supplementfigure{S4}
-\supplementfigure{S5}
-\supplementfigure{S6}
-\supplementfigure{S7}
 
 \end{document}

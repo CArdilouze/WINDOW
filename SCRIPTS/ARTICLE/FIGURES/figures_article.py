@@ -1,7 +1,7 @@
-"""The six article figures with their captions: one PDF (one page each) and one PNG per figure.
+"""The six article figures with their captions: one PDF (one page each), and one PDF and one PNG per figure.
 
 Usage: figures_article.py    (after donnees_figures.sh and ANALYSE/analyser.sh)
-Output: PLOTS/ARTICLE/figures_article.pdf and figure<N>.png
+Output: PLOTS/ARTICLE/figures_article.pdf, figure<N>.pdf (used by article.tex) and figure<N>.png
 """
 import os
 import re
@@ -70,7 +70,8 @@ def zero_line_and_grid(ax):
 
 
 def save(fig, number, caption):
-    """PNG without caption, then PDF page with the caption at the bottom."""
+    """Vector figure for LaTeX and PNG, without caption, then PDF page with the caption at the bottom."""
+    fig.savefig(f'{PLOTS}figure{number}.pdf', dpi=300, facecolor='w', bbox_inches='tight')
     fig.savefig(f'{PLOTS}figure{number}.png', dpi=200, facecolor='w', bbox_inches='tight')
     lines = textwrap.wrap(f'Figure {number}. {caption}', int(fig.get_size_inches()[0] * 14.6), break_on_hyphens=False)
     fig.text(.06, .015, '\n'.join(lines), fontsize=8, va='bottom', ha='left', linespacing=1.35, color=INK)

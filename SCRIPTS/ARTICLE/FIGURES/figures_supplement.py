@@ -64,9 +64,8 @@ def advection(model, season, source, suffix=''):
 
 
 def save(fig, number, caption):
-    """Vector figure for the LaTeX supplement, then the usual PNG and PDF page."""
+    """Usual figure files, and the caption for the LaTeX supplement."""
     captions[number] = caption
-    fig.savefig(f'{PLOTS}figure{number}.pdf', facecolor='w', bbox_inches='tight')
     figures_article.save(fig, number, caption)
 
 
