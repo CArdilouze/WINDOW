@@ -323,7 +323,7 @@ def figure_s7():
         'to another, although the observations are the same: the years differ (ECMWF 2005–2024, CNRM 1999–2024, HMCR '
         '1991–2020), and so do the start dates of HMCR. Each system should be compared with its own observed value. (a) '
         'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over East Asia at '
-        'days 19–31. In spring, the systems miss the observed downstream trough (negative correlation), but correcting '
+        'days 19–31. In spring, the systems miss the weak negative link found in observations, but correcting '
         'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '
         '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over East Asia; '
         'observed snow cover from the NOAA/Rutgers record. In spring, the observed link is significant over the ECMWF '
