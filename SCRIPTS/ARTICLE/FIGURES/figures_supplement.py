@@ -7,13 +7,18 @@ Output: PLOTS/ARTICLE/figures_supplement.pdf, figureS<N>.png and .pdf, and the c
 import re
 import sys
 
+import cartopy.crs as ccrs
+import matplotlib.path as mpath
 import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import BoundaryNorm
 from matplotlib.lines import Line2D
 
 sys.path[:0] = ['/home/tow/WINDOW/SCRIPTS/ARTICLE', '/home/tow/WINDOW/SCRIPTS/ARTICLE/FIGURES']
-from article_tools import MODELS, RESULTS
+from article_tools import DATA, EURASIA, MODELS, NE_ASIA, RESULTS, W_SIBERIA
 import figures_article
-from figures_article import COLOURS, GREY, INK, NAMES, PAGE_WIDTH, PLOTS, make_pdf, zero_line_and_grid
+from figures_article import (COLOURS, DASHED, DIVERGING, EURASIA_COLOUR, GREY, INK, LATLON, MAP, NAMES, PAGE_WIDTH, PLOTS,
+                             decorate_map, draw_box, horizontal_colourbar, make_pdf, zero_line_and_grid)
 
 SEASONS = ('hiver', 'printemps')
 CAPTIONS_TEX = '/home/tow/WINDOW/ARTICLE/supplement_captions.tex'
@@ -201,30 +206,69 @@ def figure_s4():
 
 
 def figure_s5():
-    fig, axes = new_figure(2)
+    fig = plt.figure(figsize=(PAGE_WIDTH, 7.6))
+
+    # Pair of patterns of the mode
+    z = np.load(DATA + 'mode_initial_cartes.npz')
+    polar = fig.add_axes([.06, .605, .36, .33], projection=ccrs.NorthPolarStereo(central_longitude=90))
+    edge = abs(polar.projection.transform_point(90, 20, LATLON)[1])                # 20N on the projected plane
+    polar.set(xlim=(-edge, edge), ylim=(-edge, edge))
+    angle = np.linspace(0, 2 * np.pi, 200)
+    polar.set_boundary(mpath.Path(np.c_[np.sin(angle), np.cos(angle)] * .5 + .5), transform=polar.transAxes)
+    polar.coastlines(lw=.4, color='#555555')
+    polar.gridlines(lw=.3, color='#cccccc', xlocs=range(-180, 181, 30), ylocs=range(20, 81, 20))
+    polar.spines['geo'].set(lw=.5, color='#9c9c9c')
+    asia = fig.add_axes([.5, .62, .47, .29], projection=MAP)
+    for ax, name, limit, bar, title in (
+            (polar, 'initial', 5, [.12, .565, .24, .012], '(a) Initial temperature, days −7 to −1'),
+            (asia, 'later', 1.5, [.61, .565, .24, .012], '(b) Temperature at weeks 3+4')):
+        mesh = ax.pcolormesh(z['lon'], z['lat'], z[name], cmap=DIVERGING, transform=LATLON, rasterized=True,
+                             norm=BoundaryNorm(np.linspace(-limit, limit, 21), 256, extend='both'))
+        horizontal_colourbar(fig, mesh, bar, 'K per standard deviation of the score', ticks=np.linspace(-limit, limit, 5))
+        ax.set_title(title)
+    draw = lambda box, style, colour: polar.plot(
+        *np.concatenate([np.linspace(a, b, 40) for a, b in zip(corners(box)[:-1], corners(box)[1:])]).T,
+        color=colour, lw=1.3, ls=style, transform=LATLON, zorder=5)
+    corners = lambda b: np.array([(b[2], b[0]), (b[3], b[0]), (b[3], b[1]), (b[2], b[1]), (b[2], b[0])], float)
+    for box, style, colour in ((EURASIA, '-', EURASIA_COLOUR), (NE_ASIA, '-', INK), (W_SIBERIA, DASHED, INK)):
+        draw(box, style, colour)
+    draw_box(asia, EURASIA, colour=EURASIA_COLOUR)
+    decorate_map(asia, (20, 180, 21, 78), left_labels=True, bottom_labels=True)
+
+    # Skill without the mode
     changes = {}
-    for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
+    for k_ax, (letter, (region, title)) in enumerate(zip('cd', REGIONS)):
+        ax = fig.add_axes([.08 + .46 * k_ax, .25, .43, .2])
+        zero_line_and_grid(ax)
         for k, model in enumerate(MODELS):
-            before, after, low, high = find(
-                'mode_initial.txt',
-                rf'{model} {region}: r obs \S+ previ \S+ skill {NUMBER} -> {NUMBER} d\[{NUMBER} {NUMBER}\]',
-                after=r'== hiver, mode 1 de t2m J-7\.\.J-1')
-            changes[region, model] = f'{NAMES[model]} [{low:+.2f}, {high:+.2f}]'.replace('-', '−')
+            before, after, change, low, high = find(
+                'mode_initial.txt', rf'{model} {region}: r obs \S+ previ \S+ skill {NUMBER} -> {NUMBER} effet {VALUE_CI}',
+                after=r'== hiver, mode 1 de t2m J-7\.\.J-1, cible Eurasie')
+            changes[region, model] = f'{NAMES[model]} {change:.2f} [{low:.2f}, {high:.2f}]'.replace('-', '−')
             ax.plot([k - .12, k + .12], [before, after], color=COLOURS[model], lw=1.5, zorder=2)
             point(ax, k - .12, [before], COLOURS[model], 'hiver', 'o')
             point(ax, k + .12, [after], COLOURS[model], 'hiver', 'D')
             for x, value, side in ((k - .12, before, 'right'), (k + .12, after, 'left')):
                 ax.text(x + (-.09 if side == 'right' else .09), value, f'{value:.2f}', ha=side, va='center', size=7.5)
         ax.set(xticks=range(3), xticklabels=[NAMES[m] for m in MODELS], xlim=(-.55, 2.55), ylim=(-.05, .8),
-               title=f'({letter}) {title}')
-    axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
-    legend(fig, markers=(('o', 'all signal'), ('D', 'initial mode removed')), seasons=False)
+               title=f'({letter}) Skill, {title}')
+        ax.tick_params(axis='x', length=0, labelcolor=INK)
+        if k_ax:
+            ax.set_yticklabels([])
+        else:
+            ax.set_ylabel('Correlation')
+    fig.legend(handles=[Line2D([], [], color=GREY, lw=0, marker=m, ms=6, label=t)
+                        for m, t in (('o', 'all signal'), ('D', 'initial mode removed'))],
+               loc='center', bbox_to_anchor=(.525, .5), ncol=2, frameon=False, fontsize=7.5)
     save(fig, 'S5', (
-        'Share of the winter skill linked to the initial state. Weeks 3+4 skill before (circles) and after (diamonds) '
-        'removing the leading mode that links observed 2 m temperature in the week before the start to extratropical Asian '
-        'temperature at weeks 3+4 (maximum covariance analysis, ERA5 1980–2024). This mode combines a positive Arctic '
-        'Oscillation and an already warm Eurasia. 95 % confidence interval of the change, (a) extratropical Asia: '
-        + ', '.join(changes['Eurasie', m] for m in MODELS) + '; (b) mid-latitude East Asia: '
+        'Leading initial mode in winter, and share of the skill linked to it. (a, b) The pair of patterns that forms the '
+        'mode (maximum covariance analysis, ERA5 1980–2024): 2 m temperature regressed on the score of the mode, (a) in '
+        'the seven days before the start date and (b) at days 19–31. The maps describe the mode and are not a test: the '
+        'score is computed from the field shown in (a). Colour scales differ. Boxes: extratropical Asia (purple), '
+        'western Siberia (dashed) and mid-latitude East Asia (solid black). (c, d) Weeks 3+4 skill before (circles) and '
+        'after (diamonds) removing the mode, whose pattern is estimated here without the year considered. Change in '
+        'skill with its 95 % confidence interval, (c) extratropical Asia: '
+        + ', '.join(changes['Eurasie', m] for m in MODELS) + '; (d) mid-latitude East Asia: '
         + ', '.join(changes['boite', m] for m in MODELS) + '.'))
 
 

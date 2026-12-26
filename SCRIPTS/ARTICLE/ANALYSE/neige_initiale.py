@@ -26,7 +26,8 @@ N_PERM, N_BOOT = 1000, 3000
 YEARS = np.arange(1980, 2025)
 HALVES = (YEARS <= 2001, YEARS >= 2002)
 AO_FILE = '/home/tow/WINDOW/DATA/RAW/NOAA_INDICES/NOAA_AO_index_1950_2023.txt'
-SNOW_COVERED, GLACIER = 8., 600.                                    # kg/m2, as in neige_boite.py
+SNOW_COVERED = 8.                                                   # kg/m2, as in neige_boite.py
+GLACIER = 600.                                                      # kg/m2, empirical (ERA5 glaciers: up to 10 000)
 BLOCK = 3                                                           # degrees
 PERIODS = {'hiver': ('01-10', '03-10'), 'printemps': ('04-01', '05-20')}
 CENTRAL_SIBERIA = (55, 70, 90, 130)

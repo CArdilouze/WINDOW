@@ -1,7 +1,7 @@
 """Snow cover and 2 m temperature over East Asia, observations and members (Fig. S7b).
 
 A cell counts as snow-covered above 8 kg/m2, because the lfpw values only exist in steps of
-16 kg/m2. Glacier cells (more than 600 kg/m2 in the forecasts) are left out.
+16 kg/m2. No glacier mask is needed: in every cell of the box, snow melts completely in some forecasts.
 
 Usage: neige_boite.py <model>    (after neige_obs.py and previsibilite_potentielle.py)
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
 from article_tools import DATA, SEASONS, anomalies, by_year, fmt_ci, in_season, load_era5_regions, load_members, mmdd, pooled_corr, window_mean
 
 N_BOOT, N_MEMBERS = 3000, 11
-THRESHOLD, GLACIER = 8., 600.                                       # kg/m2
+THRESHOLD = 8.                                                      # kg/m2
 WINDOWS = {'ini': (0, 2), 'prec': (12, 18), 'cible': (19, 31)}      # days after the start date
 PERIODS = {'hiver': SEASONS['hiver'], 'transition': ('0311', '0410'), 'printemps': SEASONS['printemps']}
 model = sys.argv[1]
@@ -34,8 +34,8 @@ snow = load_members('sd', model, lambda ds: ds.sd.sel(**points, method='nearest'
 snow = snow.transpose('init', 'number', 'day', 'p')
 assert (snow.init.values == members.init.values).all()
 snow = snow.values
-land = ~np.isnan(snow).any((0, 1, 2))
-cells = land & (np.nan_to_num(snow).max((0, 1, 2)) < GLACIER)
+cells = ~np.isnan(snow).any((0, 1, 2))
+assert (snow[..., cells].min((0, 1, 2)) < THRESHOLD).all()          # no permanent snow
 area = obs['area'][cells] / obs['area'][cells].sum()
 
 # --- Snow-covered share of the box for each window
@@ -50,8 +50,7 @@ regions, region_dates = load_era5_regions()
 t2m_obs = window_mean(regions['boite'].values, region_dates, starts, 19, 31)
 t2m_fc = members.boite.sel(day=slice(20, 32)).mean('day').values
 
-print(f'== {model} {years[0]}-{years[-1]} n={len(years)} ; {cells.sum()}/{len(cells)} mailles, '
-      f'dont {land.sum() - cells.sum()} retirees pour glacier')
+print(f'== {model} {years[0]}-{years[-1]} n={len(years)} ; {cells.sum()}/{len(cells)} mailles')
 for period, limits in PERIODS.items():
     inits = in_season(md, limits)
     table = lambda v: anomalies(by_year(v, starts, years)[:, inits], years)

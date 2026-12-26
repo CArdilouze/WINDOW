@@ -29,7 +29,7 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py`, `vitesse_anomalie.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to East Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
-| S5 | Share of the skill linked to the initial state | `mode_initial.py` |
+| S5 | Initial mode (maps) and share of the skill linked to it | `mode_initial.py` |
 | S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
 `enso.py` (no figure) checks that ENSO does not explain the skill over East Asia. `previsibilite_siberie.py` (no figure) compares
