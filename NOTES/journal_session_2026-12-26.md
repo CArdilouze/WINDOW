@@ -21,3 +21,6 @@
 ## Glaciers et seuil de 600 kg/m2 (remarque de l'utilisateur)
 - La maille d'East Asia retirée pour ecmf (54,4N 134,9E, max 632) n'est **pas** un glacier : sa neige fond entièrement. Masque supprimé dans `neige_boite.py` ; effet de 0,01 au plus sur les corrélations d'ecmf, nul pour les autres.
 - `neige_initiale.py` : seuil gardé, décrit comme empirique. Il retire 5 points ERA5 (Pamir, Karakoram ; jusqu'à 10 000 kg/m2). Résultats quasi identiques à 300, 1000 ou sans seuil.
+- **Texte S2 :** test du creux de printemps réécrit en trois étapes, avec l'équation et le rôle du domaine 30-80N, 40-180E.
+- **Légendes S1 et S7 :** pourquoi les valeurs observées diffèrent d'un système à l'autre (années surtout ; dates de départ pour rums seulement).
+- **Légende de la figure 6 :** même précision (années différentes selon les systèmes).

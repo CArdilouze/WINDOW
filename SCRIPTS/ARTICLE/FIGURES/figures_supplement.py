@@ -149,9 +149,11 @@ def figure_s1():
         'Main results on the common period 2005–2020 (16 years; circles) and on the full period of each system '
         '(diamonds), in winter (filled) and spring (open). (a) Weeks 3+4 skill over mid-latitude East Asia (mean of 10 '
         'members, as in Fig. 2). (b) Warming of East Asia by the mean wind around a western Siberian warm anomaly '
-        '(as in Fig. 5). ERA5 at the same start dates gives, on the common period in winter, '
-        + ', '.join(f'{gap[m][1]:.2f} against {gap[m][0]:.2f} for {NAMES[m]}' for m in MODELS)
-        + ' (K per day). (c) Correlation between forecast western Siberia at days 12–18 and observed East Asia at '
+        '(as in Fig. 5). On the common period in winter, the systems give '
+        + ', '.join(f'{gap[m][0]:.2f} ({NAMES[m]})' for m in MODELS) + ' and ERA5 at the same start dates '
+        + ', '.join(f'{gap[m][1]:.2f}' for m in MODELS)
+        + ' K per day, in the same order. The ERA5 value differs for HMCR because its start dates are not those of '
+        'ECMWF and CNRM. (c) Correlation between forecast western Siberia at days 12–18 and observed East Asia at '
         'days 19–31 (as in Fig. 6). Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
@@ -316,8 +318,11 @@ def figure_s7():
     axes[1].set_title('(b) Snow cover → 2 m temperature,\nEast Asia')
     legend(fig, markers=(('D', 'observed'), ('o', 'individual members')))
     save(fig, 'S7', (
-        'Two candidate explanations of the low spring skill over mid-latitude East Asia, in observations (diamonds; at the start '
-        'dates and years of each system) and in individual members (circles), in winter (filled) and spring (open). (a) '
+        'Two candidate explanations of the low spring skill over mid-latitude East Asia, in observations (diamonds) '
+        'and in individual members (circles), in winter (filled) and spring (open). For each system, the observed value is '
+        'computed over the same years and start dates as its re-forecasts. Observed values therefore differ from one system '
+        'to another, although the observations are the same: the years differ (ECMWF 2005–2024, CNRM 1999–2024, HMCR '
+        '1991–2020), and so do the start dates of HMCR. Each system should be compared with its own observed value. (a) '
         'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over East Asia at '
         'days 19–31. In spring, the systems miss the observed downstream trough (negative correlation), but correcting '
         'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '

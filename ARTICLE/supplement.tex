@@ -50,7 +50,17 @@ The mode is chosen for extratropical Asia as a whole. As a check, we repeated th
 
 We correlate 2\,m temperature over western Siberia at days 12--18 with the mean 500\,hPa height over East Asia at days 19--31, in ERA5 and in each member. The value given for a system is the average of the correlations of its 11 members. In ERA5 in spring, the correlation is negative: a warm western Siberia is followed by lower heights, i.e.\ a trough, over East Asia. This trough favours cold conditions there, and thus offsets part of the warming expected from a warm western Siberia. The three systems do not reproduce it (Sect.~4.3 of the article).
 
-We then test whether the absence of this spring trough in the forecasts lowers their skill. The part of East Asian temperature related to the circulation is estimated by regression on the ten leading principal components of 500\,hPa height over 30--80\textdegree N, 40--180\textdegree E, in ERA5 over 1980--2024. The slope between western Siberian temperature and this part is computed in ERA5 and in the members, and the ensemble-mean forecast is corrected for the difference between the two slopes. The year being corrected is left out of the ERA5 estimate. In spring, this correction does not change the skill significantly in any system.
+We then test whether the absence of this spring trough in the forecasts lowers their skill, in three steps.
+
+First, we estimate the part of East Asian temperature that is related to the circulation, $T_\mathrm{circ}$. In ERA5 (1980--2024), East Asian temperature at days 19--31 is regressed on the 500\,hPa height field of the same days, summarised by its ten leading principal components. The height field covers Asia and the western North Pacific (30--80\textdegree N, 40--180\textdegree E). This domain is larger than East Asia, because temperature there depends on circulation patterns that extend beyond the region. The same relation is applied to the height fields of ERA5 and of each member.
+
+Second, $T_\mathrm{circ}$ is regressed on western Siberian temperature at days 12--18, once in ERA5 (slope $a_\mathrm{obs}$) and once in the members (slope $a_\mathrm{fc}$). In spring, $a_\mathrm{obs}$ is negative, because of the trough, whereas $a_\mathrm{fc}$ is close to zero.
+
+Third, the ensemble-mean forecast of East Asian temperature, $T_\mathrm{fc}$, is given the observed link:
+\begin{equation*}
+T^{*}_\mathrm{fc} = T_\mathrm{fc} + (a_\mathrm{obs} - a_\mathrm{fc})\,S_\mathrm{fc}\,,
+\end{equation*}
+where $S_\mathrm{fc}$ is the ensemble-mean forecast of western Siberian temperature at days 12--18. For each year, $a_\mathrm{obs}$ is estimated from the other years. In spring, this correction does not change the skill significantly in any system (Fig.~\ref{fig:S7}).
 
 \supplementtext{S3}{Snow cover (Fig.~\ref{fig:S7}b)}
 
