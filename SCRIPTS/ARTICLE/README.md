@@ -32,7 +32,8 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | S5 | Initial mode (maps) and share of the skill linked to it | `mode_initial.py` |
 | S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
-`enso.py` (no figure) checks that ENSO does not explain the skill over East Asia. `previsibilite_siberie.py` (no figure) compares
+`enso.py` (no figure) checks that ENSO does not explain the skill over East Asia, and
+`stratosphere.py` (no figure) does the same for the polar vortex (50 hPa). `previsibilite_siberie.py` (no figure) compares
 the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Text S3) tests
 the link between initial snow over extratropical Asia and later East Asian temperature.
 
