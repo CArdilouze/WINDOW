@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
-from article_tools import INDEX_SEASONS, MAX_OROGRAPHY, NE_ASIA, SECONDS_PER_DAY, Gradient, box_weights, era5_region_by_day, in_box, load_era5_850, load_orography, smooth_climatology, ci95
+from article_tools import INDEX_SEASONS, MAX_OROGRAPHY, NE_ASIA, SECONDS_PER_DAY, Gradient, box_weights, era5_region_by_day, in_box, load_era5_850, load_orography, smooth_climatology, ci95_np
 
 rng = np.random.default_rng(0)
 years = np.arange(1979, 2025)
@@ -48,7 +48,7 @@ for anomaly in patterns:
     num, den = patterns[anomaly]['num'], patterns[anomaly]['den']
 
     def show(x):
-        low, high = ci95(x[samples].sum(1) / den[samples].sum(1))
+        low, high = ci95_np(x[samples].sum(1) / den[samples].sum(1))
         return f'{x.sum() / den.sum():+.2f} [{low:+.2f} {high:+.2f}]'
 
     for wind in patterns:

@@ -43,7 +43,124 @@ EARTH_RADIUS = 6.371e6                             # m
 SECONDS_PER_DAY = 86400.
 
 
-# --- Statistics --------------------------------------------------------------
+# --- Statistics (xarray) -----------------------------------------------------
+def split_years(da, dim='init'):
+    """Reshape a DataArray along a date dimension (`init` or `time`) into (year, n, ...).
+
+    `n` numbers the dates within each year (0, 1, 2, ...), in date order.
+    Every year must have the same number of dates. The dates themselves may
+    differ slightly from year to year (former lfpw version).
+    """
+    year = da[dim].dt.year.values
+    n = pd.Series(year).groupby(year).cumcount().values
+    da = da.assign_coords(year=(dim, year), n=(dim, n))
+    return da.set_index({dim: ['year', 'n']}).unstack(dim)
+
+
+def start_dates(dates):
+    """DataArray of start dates (dimension and coordinate `init`), from a list of dates."""
+    dates = pd.DatetimeIndex(dates)
+    return xr.DataArray(dates, coords={'init': dates}, dims='init')
+
+
+def window_means(daily, starts, d0, d1):
+    """Mean of a daily DataArray from each start date + d0 to + d1 (both included).
+
+    The running mean over d1 - d0 + 1 days, read on the last day of the window
+    (start date + d1), is the mean from start date + d0 to + d1.
+    `starts` is a DataArray of dates (dimension `init`); the result has dimension `init`.
+    """
+    assert (daily.time.diff('time') == np.timedelta64(1, 'D')).all()   # no missing day
+    running = daily.astype('f8').rolling(time=d1 - d0 + 1).mean()
+    return running.sel(time=starts + np.timedelta64(d1, 'D')).drop_vars('time')
+
+
+def detrend(da, dim='year'):
+    """Remove the mean and the linear trend along `dim` (separately at each start date)."""
+    fit = da.polyfit(dim, deg=1).polyfit_coefficients
+    return da - xr.polyval(da[dim], fit)
+
+
+def _sum_by_year(products, dims, sample):
+    """Sum each product over `dims`, with the years resampled by `sample` if given.
+
+    The products are first summed year by year, then over the (resampled)
+    years: same result as resampling the inputs, with much less memory.
+    A missing value makes the result missing (no silent skipping).
+    """
+    other = [d for d in dims if d != 'year']
+    by_year = xr.Dataset({k: v.sum(other, skipna=False) for k, v in products.items()})
+    if sample is not None:
+        by_year = by_year.isel(year=sample)          # adds the dimension `boot`
+    return by_year.sum('year', skipna=False)
+
+
+def acc(obs, fc, dims, sample=None):
+    """Anomaly correlation coefficient, pooled over the dimensions `dims` (must include `year`).
+
+    The inputs are already anomalies, so they are not centred again
+    (standard ACC definition): sum(o*f) / sqrt(sum(o*o) * sum(f*f)).
+    With `sample` (from resample_years), one value per bootstrap sample.
+    A dimension missing from one input is filled by repeating it (e.g. one
+    observation for all members). Shared coordinates must be identical.
+    """
+    obs, fc = xr.broadcast(*xr.align(obs, fc, join='exact'))
+    s = _sum_by_year({'of': obs * fc, 'oo': obs ** 2, 'ff': fc ** 2}, dims, sample)
+    return s.of / np.sqrt(s.oo * s.ff)
+
+
+def regression(index, field, dims, sample=None):
+    """Regression coefficient of `field` on `index`, pooled over `dims` (must include `year`).
+
+    The inputs are anomalies: sum(index * field) / sum(index * index).
+    With `sample` (from resample_years), one value per bootstrap sample.
+    """
+    index, field = xr.broadcast(*xr.align(index, field, join='exact'))
+    s = _sum_by_year({'xy': index * field, 'xx': index ** 2}, dims, sample)
+    return s.xy / s.xx
+
+
+def resample_years(n_year, n_boot, rng):
+    """Bootstrap indices: n_boot draws of n_year years, with replacement.
+
+    Returns a (boot, year) DataArray, to be used as da.isel(year=indices).
+    """
+    return xr.DataArray(rng.integers(0, n_year, (n_boot, n_year)), dims=('boot', 'year'))
+
+
+def ci95(boot):
+    """95 % confidence interval of a bootstrap DataArray (dimension `boot`): (2, ...) array."""
+    return boot.quantile([0.025, 0.975], 'boot').values
+
+
+def ci95_text(boot):
+    """95 % confidence interval of a bootstrap DataArray (dimension `boot`), as text."""
+    return '[%+.2f %+.2f]' % tuple(ci95(boot))
+
+
+def with_ci(value, boot):
+    """[value, low, high] for a single statistic and its bootstrap samples."""
+    return [float(value), *ci95(boot)]
+
+
+def smooth(da, dim, window):
+    """Centred running mean along `dim`, with shorter windows at both ends."""
+    return da.rolling({dim: window}, center=True, min_periods=1).mean()
+
+
+# --- Gradients (xarray) ------------------------------------------------------
+def d_dx(da):
+    """Eastward derivative (per metre) of a field on a lat/lon grid in degrees."""
+    metres_per_degree = EARTH_RADIUS * np.deg2rad(1.) * np.cos(np.deg2rad(da.lat))
+    return da.differentiate('lon') / metres_per_degree
+
+
+def d_dy(da):
+    """Northward derivative (per metre) of a field on a lat/lon grid in degrees."""
+    return da.differentiate('lat') / (EARTH_RADIUS * np.deg2rad(1.))
+
+
+# --- Statistics (numpy; for the scripts not yet rewritten with xarray) --------
 def anomalies(x, years):
     """Remove the mean and the linear trend along axis 0 (years)."""
     x = x - x.mean(0)
@@ -73,12 +190,12 @@ def pooled_corr(x, y, sample=None):
     return corr_from_sums(s)
 
 
-def ci95(boot, axis=0):
+def ci95_np(boot, axis=0):
     return np.nanpercentile(boot, [2.5, 97.5], axis)
 
 
 def fmt_ci(boot):
-    return '[%+.2f %+.2f]' % tuple(ci95(boot))
+    return '[%+.2f %+.2f]' % tuple(ci95_np(boot))
 
 
 # --- Dates -------------------------------------------------------------------
@@ -178,6 +295,21 @@ def load_era5_3deg(name):
     """Daily ERA5 field on 3 degree blocks: values (time, lat, lon), dates, lat, lon."""
     with np.load(f'{DATA}{name}_3deg.npz') as z:
         return z['F'], pd.DatetimeIndex(z['t']), z['lat'], z['lon']
+
+
+def era5_3deg(name):
+    """Daily ERA5 field on 3 degree blocks, as a DataArray (time, lat, lon)."""
+    values, dates, lat, lon = load_era5_3deg(name)
+    return xr.DataArray(values, coords=dict(time=dates, lat=lat, lon=lon), dims=('time', 'lat', 'lon'), name=name)
+
+
+def open_era5_850(names, years, **selection):
+    """Daily ERA5 fields of the 850 hPa budget (time, lat, lon), January-June of the given years."""
+    parts = []
+    for y in years:
+        with xr.open_dataset(f'{ERA5_850}bilan850_{y}.nc') as ds:
+            parts.append(ds[list(names)].sel(**selection).load())
+    return xr.concat(parts, 'time')
 
 
 def load_members(prefix, model, prepare):
