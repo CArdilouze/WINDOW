@@ -256,21 +256,25 @@ class Gradient:
     """Horizontal gradients (per metre) on a regular 1.5 degree grid, latitude decreasing."""
 
     def __init__(self, lat, step=1.5):
-        spacing = EARTH_RADIUS * np.deg2rad(step)
-        self.dx = (spacing * np.cos(np.deg2rad(lat))[:, None]).astype('f4')
+        spacing = EARTH_RADIUS * np.deg2rad(step)                      # metres per grid step along a meridian
+        self.dx = (spacing * np.cos(np.deg2rad(lat))[:, None]).astype('f4')   # along a circle of latitude
         self.dy = np.float32(spacing)
 
     def x(self, field):
+        # Centred differences along longitude (last axis), one-sided at the edges
         return np.gradient(field, axis=-1) / self.dx
 
     def y(self, field):
+        # Latitude decreases along axis -2: the minus sign gives the northward derivative
         return -np.gradient(field, axis=-2) / self.dy
 
 
 def smooth_climatology(mean_by_day, window=31):
     """Running mean along axis 0 (calendar days), with shorter windows at the ends."""
     kernel = np.ones(window)
+    # Number of days inside the window: `window` in the middle, fewer near the ends
     count = np.convolve(np.ones(len(mean_by_day)), kernel, 'same')
+    # Sum over the window at each grid point, then divided by the number of days
     smooth = np.apply_along_axis(lambda s: np.convolve(s, kernel, 'same'), 0, mean_by_day)
     return (smooth / count[:, None, None]).astype('f4')
 
