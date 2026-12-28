@@ -25,7 +25,7 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 |---|---|---|
 | 1 | Skill maps | `continents.py`, `regions_meme_taille.py` |
 | 2 | Skill and potential predictability, January to May | `skill_profils.py`, `previsibilite_potentielle.py` |
-| 3 | Observed precursors of East Asian temperature (ERA5) | computed in `donnees_figures.py`; control tests: `precurseur_controles.py` |
+| 3 | Observed precursors of East Asian temperature (ERA5) | computed in `donnees_figures.py`; control tests: `precurseur_controles.py`; earlier windows (choice of days 12-18): `fenetres_precurseur.py` |
 | 4 | Path of the Siberian anomaly in ERA5 | `bilan_era5.py`, `echange_vents.py`, `vitesse_anomalie.py` |
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to East Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
