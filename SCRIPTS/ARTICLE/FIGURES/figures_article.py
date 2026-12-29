@@ -105,7 +105,7 @@ def figure1():
     horizontal_colourbar(fig, mesh, [.3, .215, .42, .014], 'Anomaly correlation (weeks 3+4)',
                          ticks=np.arange(-.8, .81, .4))
     save(fig, 1, (
-        'Skill of 2 m temperature re-forecasts at weeks 3+4 (days 19–31) over land. Anomaly correlation between the '
+        'Skill of 2 m temperature re-forecasts at weeks 3+4 (days 19–32) over land. Anomaly correlation between the '
         '11-member ensemble mean and ERA5 for forecasts started in winter (10 January–10 March; a, c, e) and spring '
         '(1 April–20 May; b, d, f), for ECMWF (2005–2024), CNRM (1999–2024) and HMCR (1991–2020), on 3° grid cells. '
         'Linear trends are removed. Dots: 95 % confidence interval (bootstrap over years) excludes zero, without '
@@ -174,7 +174,7 @@ def figure3():
         ax.scatter(lon2d[significant], lat2d[significant], s=1.2, c=INK, lw=0, transform=LATLON)
         decorate_map(ax, (0, 180, 21, 78), left_labels=j == 0, bottom_labels=True)
         ax.set_title(f'({"ab"[j]}) {SEASON_NAMES[season]}')
-    horizontal_colourbar(fig, mesh, [.3, .43, .42, .022], 'Correlation with East Asia at days 19–31',
+    horizontal_colourbar(fig, mesh, [.3, .43, .42, .022], 'Correlation with East Asia at days 19–32',
                          ticks=np.arange(-.6, .61, .3))
 
     def text(season, region):
@@ -183,7 +183,7 @@ def figure3():
 
     save(fig, 3, (
         'Observed precursors of mid-latitude East Asian temperature (ERA5, 1980–2024). Correlation between 2 m temperature '
-        'at each grid cell at days 12–18 and the mean over East Asia (solid box) at days 19–31, for all '
+        'at each grid cell at days 12–18 and the mean over East Asia (solid box) at days 19–32, for all '
         'start dates in (a) winter and (b) spring. Dots: 95 % confidence interval (bootstrap over years) excludes zero, without '
         'correction for multiple testing. The western Siberian box (dashed) was chosen from maps of this kind; its '
         'mean gives a correlation of ' + text('hiver', 'SibOcc') + ' in winter and ' + text('printemps', 'SibOcc')
@@ -207,8 +207,9 @@ def figure4():
         ax = fig.add_subplot(grid[0, j])
         filled = ax.contourf(lon, lags, z[season + '_H'], levels, cmap=DIVERGING, extend='both')
         low, high = z[season + '_Hic']
-        ax.contourf(lon, lags, ((low > 0) | (high < 0)).astype(float), [-.5, .5, 1.5], colors=['w', 'w'], alpha=0,
-                    hatches=['', '..'])
+        significant = (low > 0) | (high < 0)
+        dot_lag, dot_lon = np.where(significant[::2, ::2])
+        ax.scatter(lon[::2][dot_lon], lags[::2][dot_lag], s=1.2, color=INK, lw=0)
         ax.axhline(0, color=GREY, lw=.6)
         for box, label, style in ((W_SIBERIA, 'W Siberia', DASHED), (NE_ASIA, 'East Asia', '-')):
             for edge in box[2:]:
@@ -240,7 +241,7 @@ def figure4():
     save(fig, 4, (
         'Eastward progression of the western Siberian temperature anomaly in ERA5 (1979–2024). Daily 850 hPa '
         'temperature anomalies are regressed on the standardised 7-day mean 2 m temperature of western Siberia, '
-        'centred on lag 0, for index dates from 25 January to 25 March (winter) and 16 April to 4 June (spring). '
+        'centred on lag 0, for index dates from 24 January to 24 March (winter) and 15 April to 3 June (spring). '
         '(a, b) Mean over 40–60°N as a function of longitude and lag; dots: 95 % confidence interval (bootstrap over '
         'years) excludes zero; solid and dashed vertical lines: longitudes of mid-latitude East Asia and western Siberia. '
         '(c–f) Maps averaged over two lag windows, with the climatological 850 hPa wind (arrows, not shown above '
@@ -248,12 +249,17 @@ def figure4():
 
 
 # --- Figure 5 ----------------------------------------------------------------
-def read_budget(source, season):
-    """{term: (value, low, high)} for lags -3 to +3, from the text output of the budget scripts."""
+def read_budget(source, season, matched=False):
+    """{term: (value, low, high)} for lags -3 to +3, from the text output of the budget scripts.
+
+    matched=True: ERA5 at the start dates and years of the system `source`.
+    """
     if source == 'era':
         path, start = f'{RESULTS}bilan_era5_{season}.txt', r'-3\.\.\+3: '
     else:
         path, start = f'{RESULTS}bilan_modeles_{source}_{season}.txt', r'-3\.\.\+3 mod '
+        if matched:
+            start = r'-3\.\.\+3 mod [^|]*?era '
     number = r'([+-][\d.]+)'
     terms = {}
     with open(path) as f:
@@ -286,21 +292,29 @@ def figure5():
                 x = t + (k - 1.5) * .18
                 ax.bar(x, value, .155, color=COLOURS[source])
                 ax.plot([x, x], [low, high], color=AXIS if source == 'era' else INK, lw=1.1)
+                top = high
+                if source != 'era':
+                    matched = read_budget(source, season, matched=True)[model_name][0]
+                    ax.plot(x, matched, 'D', ms=4.5, mfc='w', mec=INK, mew=1, zorder=4)
+                    top = max(high, matched + .015)
                 if t == 0:
-                    ax.text(x, high + .02, f'{value:.2f}', ha='center', size=7.5)
+                    ax.text(x, top + .02, f'{value:.2f}', ha='center', size=7.5)
         ax.set(ylim=(-.32, .56), xticks=range(len(terms)), xticklabels=[t[2] for t in terms])
         ax.tick_params(axis='x', length=0, labelbottom=True, labelcolor=INK)
         ax.set_ylabel('K day$^{-1}$ per s.d.')
         ax.set_title(f'({"ab"[i]}) {SEASON_NAMES[season]}')
-    fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COLOURS[s], label=NAMES[s]) for s in sources],
-               loc='upper center', ncol=4, frameon=False, fontsize=8)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=COLOURS[s], label=NAMES[s]) for s in sources]
+    handles.append(Line2D([], [], color=INK, lw=0, marker='D', ms=4.5, mfc='w', label='ERA5 at the dates of the system'))
+    fig.legend(handles=handles,
+               loc='upper center', ncol=5, frameon=False, fontsize=8)
     save(fig, 5, (
         '850 hPa temperature budget over mid-latitude East Asia around the time of a western Siberian warm anomaly (lags −3 '
         'to +3 days), in ERA5 (1979–2024) and in the individual members of the three re-forecast systems, in (a) '
         'winter and (b) spring. Terms are regressed on the standardised western Siberian index, which is centred on '
-        'forecast day 15 in the re-forecasts. Bars: regression coefficient; vertical lines: 95 % confidence interval '
+        'forecast day 15 in the re-forecasts. Bars: regression coefficient; diamonds: ERA5 at the start dates '
+        'and years of each system; vertical lines: 95 % confidence interval '
         '(bootstrap over years). Grid points above 1300 m are excluded. Vertical and residual terms are not shown, as '
-        'they are available for ERA5 only (winter: 0.00 and −0.07 K per day). ERA5 uses daily means, the re-forecasts '
+        'they are available for ERA5 only (winter: 0.00 and −0.08 K per day). ERA5 uses daily means, the re-forecasts '
         '00 UTC fields.'))
 
 
@@ -330,7 +344,7 @@ def figure6():
     left.set(xticks=range(3), ylim=(-.45, 1), ylabel='Correlation',
              xticklabels=['Observed Siberia →\nobserved East Asia', 'Forecast Siberia →\nforecast East Asia',
                           'Forecast Siberia →\nobserved East Asia'])
-    left.set_title('(a) Link from western Siberia (days 12–18)\nto East Asia (days 19–31)')
+    left.set_title('(a) Link from western Siberia (days 12–18)\nto East Asia (days 19–32)')
     right.set(xticks=[-.23, .23, .77, 1.23], xticklabels=['strong', 'weak', 'strong', 'weak'])
     right.set_title('(b) Skill over East Asia, by strength of\nthe forecast Siberian anomaly')
     handles = [Line2D([], [], color=COLOURS[m], lw=1.6, marker='o', ms=6.5, label=NAMES[m]) for m in MODELS]
@@ -344,7 +358,7 @@ def figure6():
         differences.append(f'{NAMES[model]} {value:+.2f} [{low:+.2f}, {high:+.2f}]'.replace('-', '−'))
     save(fig, 6, (
         'Western Siberia as a source of winter predictability for mid-latitude East Asia. (a) Correlation between 2 m '
-        'temperature anomalies over western Siberia at days 12–18 and over East Asia at days 19–31: both '
+        'temperature anomalies over western Siberia at days 12–18 and over East Asia at days 19–32: both '
         'observed (ERA5, at the start dates and years of each system), both forecast, and forecast Siberia against '
         'observed East Asia. The observed values differ between systems, mainly because the years differ. '
         '(b) Weeks 3+4 skill over East Asia when the forecast Siberian anomaly is '

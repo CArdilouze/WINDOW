@@ -2,11 +2,11 @@
 
 15 x 40 degree boxes (50-65N) are shifted in longitude, from 40-80E to 105-145E.
 * era5: weekly start dates, 1980-2024 (as in precurseur_controles.py). For precursors at days
-  12-18 and 7-13: share of the box inside East Asia, correlation with East Asia at days 19-31,
+  12-18 and 7-13: share of the box inside East Asia, correlation with East Asia at days 19-32,
   with East Asia in the same window, partial correlation given East Asia in the same window,
   and differences from western Siberia (60-100E).
 * <model>: correlation of the box forecast for days 12-18 (ensemble mean, 2025 version) with
-  East Asia observed at days 19-31.
+  East Asia observed at days 19-32.
 
 Series are standardised for each start date, so values differ slightly from lien_siberie_boite.py.
 Usage: boites_decalees.py <era5|model>
@@ -22,7 +22,7 @@ from article_tools import (DATA, NE_ASIA, SEASONS, anomalies, box_weights, by_ye
                            mmdd, pooled_corr, window_mean)
 
 N_BOOT = 3000
-TARGET, WINDOWS = (19, 31), ((12, 18), (7, 13))
+TARGET, WINDOWS = (18, 31), ((11, 17), (6, 12))                       # days after the start date
 BOXES = [(50, 65, west, west + 40) for west in (40, 50, 60, 70, 80, 90, 105)]
 REFERENCE = BOXES[2]                                                                # western Siberia
 source = sys.argv[1]
@@ -65,7 +65,7 @@ for season, limits in SEASONS.items():
         predicted = forecast.sel(day=slice(WINDOWS[0][0] + 1, WINDOWS[0][1] + 1)).mean('day').values
         for box in BOXES:
             x = index(predicted, forecast.lat.values, forecast.lon.values, box, inits)
-            print(f'  {box[2]}-{box[3]}E : prevue J+12-18 -> cible obs {pooled_corr(x, target):+.2f} '
+            print(f'  {box[2]}-{box[3]}E : prevue J12-18 -> cible obs {pooled_corr(x, target):+.2f} '
                   f'{fmt_ci(pooled_corr(x, target, samples))}')
         continue
 
@@ -79,6 +79,6 @@ for season, limits in SEASONS.items():
         r0, b0, p0, q0, _ = stats[REFERENCE]
         for box, (r, b, p, q, same) in stats.items():
             weights = box_weights(lat, lon, box, True)
-            print(f'  J+{w[0]}-{w[1]} {box[2]}-{box[3]}E : dans la cible {weights[in_target].sum() / weights.sum():.0%}'
+            print(f'  J{w[0] + 1}-{w[1] + 1} {box[2]}-{box[3]}E : dans la cible {weights[in_target].sum() / weights.sum():.0%}'
                   f' | r {r:+.2f} {fmt_ci(b)} | avec la cible, meme fenetre {same:+.2f} | sachant la cible {p:+.2f} {fmt_ci(q)}'
                   f' | ecart a SO : r {r - r0:+.2f} {fmt_ci(b - b0)}, partiel {p - p0:+.2f} {fmt_ci(q - q0)}')

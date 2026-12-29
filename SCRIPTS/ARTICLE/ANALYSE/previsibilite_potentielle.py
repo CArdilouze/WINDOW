@@ -65,7 +65,7 @@ def analyse(years, region):
 
     for label, limits in (('plateau', SEASONS['hiver']), ('printemps', SEASONS['printemps'])):
         inits = in_season(md, limits)
-        o, p = prepare(observed(region, 19, 31), inits), prepare(forecast(region, 19, 31), inits)
+        o, p = prepare(observed(region, 18, 31), inits), prepare(forecast(region, 18, 31), inits)
         o_std, p_std = o.std(0), member_std(p)
         o, p = o / o_std, p / p_std[None, :, None]
         others = (p.sum(2, keepdims=True) - p) / (N_MEMBERS - 1)        # mean without member m
@@ -86,7 +86,7 @@ def analyse(years, region):
 
         # Links between a precursor at days 12-18 and the target
         for name, source in (('SibOcc J12-18', 'SibOcc'), ('propre J12-18', region)):
-            x, xp = prepare(observed(source, 12, 18), inits), prepare(forecast(source, 12, 18), inits)
+            x, xp = prepare(observed(source, 11, 17), inits), prepare(forecast(source, 11, 17), inits)
             x, xp = x / x.std(0), xp / member_std(xp)[None, :, None]
             each = np.array([pooled_corr(xp[..., m], p[..., m]) for m in range(N_MEMBERS)])
             gap = pooled_corr(xp, p, samples) - pooled_corr(x, o, samples)

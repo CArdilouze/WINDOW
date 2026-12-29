@@ -52,8 +52,8 @@ for model in MODELS:
                 return (x / x.std(0))[:, inits]
 
             obs = lambda d0, d1: prepare(window_mean(era5[region].values, era5_dates, starts, d0, d1))
-            target, initial = obs(12, 18), obs(-7, -1)
-            each = members[region].sel(day=slice(13, 19)).mean('day').values
+            target, initial = obs(11, 17), obs(-7, -1)
+            each = members[region].sel(day=slice(12, 18)).mean('day').values
             mean = prepare(each.mean(1))
             corr = lambda x, y: np.r_[pooled_corr(x, y), pooled_corr(x, y, samples)]
             skill, persistence = corr(mean, target), corr(initial, target)
@@ -66,7 +66,7 @@ for model in MODELS:
             actual, potential = np.mean(actual, 0), np.mean(potential, 0)
             kept[season] = skill
             text = lambda c: show(c[0], c[1:])
-            print(f'{model} {region} J+12-18 {season:9s} : skill {text(skill)} | persistance {text(persistence)} '
+            print(f'{model} {region} J12-18 {season:9s} : skill {text(skill)} | persistance {text(persistence)} '
                   f'| skill - persistance {text(skill - persistence)} | sans etat initial {text(rest)} '
                   f'effet {text(rest - skill)} | 10 membres {text(actual)} potentiel {text(potential)} '
                   f'reel - potentiel {text(actual - potential)}')

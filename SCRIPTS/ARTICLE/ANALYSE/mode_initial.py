@@ -31,7 +31,7 @@ CASES = (('hiver', 't2m', -7, 'Eurasie'), ('hiver', 't2m', -7, 'boite'), ('hiver
          ('hiver', 'z500', -7, 'Eurasie'), ('hiver', 'z50', -30, 'Eurasie'), ('transition', 'z50', -30, 'Eurasie'))
 BOXES = {'Eurasie': EURASIA, 'boite': NE_ASIA}
 # Regions and windows (days after the start date) whose skill is tested
-TARGETS = (('Eurasie', 19, 31), ('boite', 19, 31), ('SibOcc', 12, 18))
+TARGETS = (('Eurasie', 18, 31), ('boite', 18, 31), ('SibOcc', 11, 17))
 DIMS = ('year', 'n')                                                # correlations pool years and start dates
 
 rng = np.random.default_rng(0)
@@ -99,8 +99,8 @@ for period, name, d0, target in CASES:
     prepare = lambda v: detrend(split_years(v))                    # anomalies (year, n, ...)
 
     x = prepare(field_points(name, starts, d0, -1))
-    y = prepare(field_points('t2m', starts, 19, 31, BOXES[target]))
-    later = {region: prepare(window_means(regions[region], starts, 19, 31)) for region in BOXES}
+    y = prepare(field_points('t2m', starts, 18, 31, BOXES[target]))
+    later = {region: prepare(window_means(regions[region], starts, 18, 31)) for region in BOXES}
     weights = leading_mode(x, y, later[target])
     weights_cv = modes_without_each_year(x, y, later[target])
     score = xr.dot(x, weights, dims='point')
@@ -113,7 +113,7 @@ for period, name, d0, target in CASES:
           f'{float(acc(ao_before, score.sel(year=AO_YEARS), DIMS)):+.2f} | t2m Eurasie J-7..J-1 '
           f'{float(acc(eurasia_before, score, DIMS)):+.2f}')
     for region, observed in later.items():
-        print(f'  score -> {region} J+19..J+31 : {float(acc(score, observed, DIMS)):+.2f} | validation croisee '
+        print(f'  score -> {region} J19..J32 : {float(acc(score, observed, DIMS)):+.2f} | validation croisee '
               f'{float(acc(score_cv, observed, DIMS)):+.2f} {ci95_text(acc(score_cv, observed, DIMS, sample))}')
 
     if (period, name, d0) == ('hiver', 't2m', -7):
@@ -121,7 +121,7 @@ for period, name, d0, target in CASES:
             reference, unit = weights, score / score.std()
             t2m = fields['t2m']
             maps = [((unit * prepare(window_means(t2m, starts, *w))).sum(DIMS) / unit.size).transpose('lat', 'lon').values
-                    for w in ((-7, -1), (19, 31))]
+                    for w in ((-7, -1), (18, 31))]
             np.savez(DATA + 'mode_initial_cartes.npz', lat=t2m.lat.values, lon=t2m.lon.values,
                      initial=maps[0], later=maps[1])
         else:

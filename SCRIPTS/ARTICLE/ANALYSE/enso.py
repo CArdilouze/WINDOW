@@ -45,8 +45,8 @@ for model in MODELS:
 
     for season, limits in SEASONS.items():
         inits = in_season(md, limits)
-        o = prepare(window_mean(era5.boite.values, era5_dates, starts, 19, 31), inits)
-        p = prepare(forecast.sel(day=slice(20, 32)).mean('day').values, inits)
+        o = prepare(window_mean(era5.boite.values, era5_dates, starts, 18, 31), inits)
+        p = prepare(forecast.sel(day=slice(19, 32)).mean('day').values, inits)
         x = prepare(index, inits)
         o2, p2 = without(o, x), without(p, x)
         show = lambda a, b: f'{pooled_corr(a, b):+.2f} {fmt_ci(pooled_corr(a, b, samples))}'

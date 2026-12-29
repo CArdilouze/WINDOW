@@ -16,7 +16,7 @@ from article_tools import DATA, SEASONS, anomalies, by_year, fmt_ci, in_season, 
 
 N_BOOT, N_MEMBERS = 3000, 11
 THRESHOLD = 8.                                                      # kg/m2
-WINDOWS = {'ini': (0, 2), 'prec': (12, 18), 'cible': (19, 31)}      # days after the start date
+WINDOWS = {'ini': (0, 2), 'prec': (11, 17), 'cible': (18, 31)}      # days after the start date
 PERIODS = {'hiver': SEASONS['hiver'], 'transition': ('0311', '0410'), 'printemps': SEASONS['printemps']}
 model = sys.argv[1]
 rng = np.random.default_rng(0)
@@ -47,8 +47,8 @@ forecast = (snow[..., cells] > THRESHOLD) @ area
 assert np.isfinite(window_mean(cdr, days, starts, 0, 31)).all()
 
 regions, region_dates = load_era5_regions()
-t2m_obs = window_mean(regions['boite'].values, region_dates, starts, 19, 31)
-t2m_fc = members.boite.sel(day=slice(20, 32)).mean('day').values
+t2m_obs = window_mean(regions['boite'].values, region_dates, starts, 18, 31)
+t2m_fc = members.boite.sel(day=slice(19, 32)).mean('day').values
 
 print(f'== {model} {years[0]}-{years[-1]} n={len(years)} ; {cells.sum()}/{len(cells)} mailles')
 for period, limits in PERIODS.items():

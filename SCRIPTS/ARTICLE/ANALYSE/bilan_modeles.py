@@ -2,7 +2,7 @@
 
 Same method as bilan_era5.py, applied to each member, with ERA5 at the same start dates and
 years. The index is the 2 m temperature of western Siberia at days 12-18 after the start
-(centre: +15 days), so lag = days after start - 15. Regressions pool members, years and
+(centre: day 15), so lag = day - 15. Regressions pool members, years and
 start dates. Without vertical velocity, only the horizontal terms and the tendency are given.
 
 Usage: bilan_modeles.py <model> <hiver|printemps> [YYYY-YYYY]
@@ -23,14 +23,14 @@ model, season = sys.argv[1:3]
 first_year, last_year = map(int, sys.argv[3].split('-')) if len(sys.argv) > 3 else (0, 9999)
 rng = np.random.default_rng(0)
 DOMAIN = dict(lat=slice(72, 31), lon=slice(40, 162))
-WINDOWS = ((-3, 3), (4, 10), (11, 16), (-3, 10))       # lag windows of the regressions
-INDEX_LAGS = slice(-3, 3)                              # days +12 to +18 after the start
-TARGET_LAGS = slice(4, 16)                             # days +19 to +31 (weeks 3+4)
+WINDOWS = ((-3, 3), (4, 10), (11, 17), (-3, 10))       # lag windows of the regressions
+INDEX_LAGS = slice(-3, 3)                              # days 12 to 18
+TARGET_LAGS = slice(4, 17)                             # days 19 to 32 (weeks 3+4)
 
 
 # --- Forecast data (year, n, number, lag, lat, lon) ---------------------------
 def load_members(prefix, **selection):
-    """Members of one variable for the chosen season and years, days +1 to +31 after the start."""
+    """Members of one variable for the chosen season and years, days 2 to 32."""
     parts = []
     for path in sorted(glob.glob(f'{MEMBERS}{prefix}_{model}_v2025_*.nc')):
         with xr.open_dataset(path) as ds:
@@ -39,8 +39,7 @@ def load_members(prefix, **selection):
             if keep.any():
                 parts.append(ds.isel(init=np.where(keep)[0]).sel(day=slice(2, 32), **selection).load())
     ds = xr.concat(parts, 'init').sortby('init')
-    # Forecast day d is valid at start + d - 1, so lag = (d - 1) - 15
-    return ds.assign_coords(lag=ds.day - 16).swap_dims(day='lag').drop_vars('day')
+    return ds.assign_coords(lag=ds.day - 15).swap_dims(day='lag').drop_vars('day')
 
 
 uvt = load_members('uvt850', **DOMAIN)
@@ -123,11 +122,11 @@ era5 = era5.assign_coords(lat=lat, lon=lon)
 no_feb29 = era5.isel(time=mmdd(era5.time.values) != '0229')
 era5_clim = smooth(no_feb29.groupby(no_feb29.time.dt.strftime('%m%d').rename('md')).mean(), 'md', 31)
 
-# Dates (year, n, lag): days +1 to +31 after each start date
-lags = xr.DataArray(np.arange(1, 32) - 15, dims='lag')
+# Dates (year, n, lag) of forecast days 2 to 32
+lags = xr.DataArray(np.arange(2, 33) - 15, dims='lag')
 start_grid = xr.DataArray(np.array([[np.datetime64(f'{y}-{m[:2]}-{m[2:]}') for m in start_md] for y in years]),
                           coords=dict(year=years), dims=('year', 'n'))
-days = (start_grid + (lags + 15) * np.timedelta64(1, 'D')).assign_coords(lag=lags)
+days = (start_grid + (lags + 14) * np.timedelta64(1, 'D')).assign_coords(lag=lags)
 # 29 February uses the climatology of 28 February
 days_md = xr.DataArray(mmdd(days.values.ravel()).reshape(days.shape), dims=days.dims)
 days_md = days_md.where(days_md != '0229', '0228')
@@ -208,7 +207,7 @@ sib_fc, sib_obs = window_mean(model_siberia, INDEX_LAGS), window_mean(era5_siber
 corr = lambda x, y: float(xr.corr(x, y))                # Pearson correlation over all years and start dates
 dims = ('year', 'n')
 print(f'  ACC boite sem. 3+4 {float(acc(box_fc, box_obs, dims)):+.2f} {ci95_text(acc(box_fc, box_obs, dims, sample))} ; '
-      f'ACC SO J+12-18 {corr(sib_fc, sib_obs):+.2f} ; r(SO prevu, boite prevue) {corr(sib_fc, box_fc):+.2f} ; '
+      f'ACC SO J12-18 {corr(sib_fc, sib_obs):+.2f} ; r(SO prevu, boite prevue) {corr(sib_fc, box_fc):+.2f} ; '
       f'r(SO prevu, boite observee) {corr(sib_fc, box_obs):+.2f} ; r(SO obs, boite obs) {corr(sib_obs, box_obs):+.2f}')
 for label, siberia in (('|SO prevu|', sib_fc), ('|SO observe|', sib_obs)):
     # Strong: above the median magnitude of each start date. A 0/1 factor selects the cases.

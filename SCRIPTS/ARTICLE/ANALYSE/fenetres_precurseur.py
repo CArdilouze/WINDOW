@@ -1,8 +1,8 @@
 """Why the precursor window is days 12-18: link of earlier windows with East Asia at weeks 3+4 (Sect. 3.2).
 
 ERA5 1980-2024, every day of each season used as a start date (as for Fig. 3). For 7-day
-windows from the week before the start (days -7 to -1) to days 12-18, prints the correlation
-with East Asia at days 19-31 of: 1. the highest grid cell of the Fig. 3 map; 2. East Asia
+windows from the week before the start to days 12-18, prints the correlation
+with East Asia at days 19-32 of: 1. the highest grid cell of the Fig. 3 map; 2. East Asia
 itself, western Siberia, and western Siberia given East Asia (partial correlation).
 
 Usage: fenetres_precurseur.py
@@ -17,7 +17,7 @@ from article_tools import (SEASONS, acc, ci95_text, detrend, era5_3deg, load_era
                            split_years, start_dates, window_means)
 
 YEARS = np.arange(1980, 2025)
-WINDOWS = ((-7, -1), (0, 6), (6, 12), (12, 18))
+WINDOWS = ((-7, -1), (0, 6), (4, 10), (11, 17))        # days after the start date: week before, days 1-7, 5-11, 12-18
 DIMS = ('year', 'n')
 sample = resample_years(len(YEARS), 2000, np.random.default_rng(0))
 regional, _ = load_era5_regions()
@@ -33,8 +33,8 @@ for season, limits in SEASONS.items():
         x = detrend(split_years(window_means(daily, starts, d0, d1)))
         return x / x.std('year')
 
-    target = window(regional.boite, 19, 31)
-    print(f'== {season} : correlation avec la boite a J+19..J+31')
+    target = window(regional.boite, 18, 31)
+    print(f'== {season} : correlation avec la boite a J19..J32')
     for d0, d1 in WINDOWS:
         # 1. Highest grid cell of the map
         r = acc(window(t2m, d0, d1), target, DIMS)

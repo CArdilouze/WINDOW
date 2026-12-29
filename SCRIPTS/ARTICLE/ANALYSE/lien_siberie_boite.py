@@ -1,4 +1,4 @@
-"""Link between western Siberia (days 12-18 after start) and East Asia (days 19-31).
+"""Link between western Siberia (days 12-18 after start) and East Asia (days 19-32).
 
 2 m temperature, ensemble means of the 2025 versions, ERA5 as observations. Winter, spring
 and their difference (paired bootstrap over years).
@@ -42,10 +42,10 @@ def observed(name, d0, d1):
     return np.stack([era5[name].values[i + d0:i + d1 + 1].mean() for i in rows])
 
 
-series = {'siberia_fc': forecast.siberia.sel(day=slice(13, 19)).mean('day').values,
-          'ne_asia_fc': forecast.ne_asia.sel(day=slice(20, 32)).mean('day').values,
-          'siberia_obs': observed('SibOcc', 12, 18),
-          'ne_asia_obs': observed('boite', 19, 31)}
+series = {'siberia_fc': forecast.siberia.sel(day=slice(12, 18)).mean('day').values,
+          'ne_asia_fc': forecast.ne_asia.sel(day=slice(19, 32)).mean('day').values,
+          'siberia_obs': observed('SibOcc', 11, 17),
+          'ne_asia_obs': observed('boite', 18, 31)}
 
 
 def season_anomalies(limits):
@@ -64,7 +64,7 @@ def statistics(a, sample):
             pooled_corr(b_without_siberia, b_obs), pooled_corr(s_obs, b_obs)]
 
 
-LABELS = ('ACC Siberie J+12-18', 'ACC boite J+19-31', 'Siberie prevue / boite observee',
+LABELS = ('ACC Siberie J12-18', 'ACC boite J19-32', 'Siberie prevue / boite observee',
           'boite prevue sans la part Siberie / boite observee', 'Siberie observee / boite observee')
 # First row: all years; other rows: bootstrap samples, shared by the two seasons
 samples = [np.arange(n_years)] + list(rng.integers(0, n_years, (4000, n_years)))

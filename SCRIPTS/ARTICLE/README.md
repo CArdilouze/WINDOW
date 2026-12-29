@@ -10,7 +10,7 @@ Python: `/perm/tow/conda/window/bin/python`.
 | 3. All analyses | `ANALYSE/` | `sbatch --dependency=afterok:<job of step 2> analyser.sh` |
 | 4. Data for the figures | `FIGURES/` | `sbatch donnees_figures.sh` (after step 3) |
 | 5. PDF of the six figures with captions | `FIGURES/` | `figures_article.py` |
-| 6. PDF of the seven supplementary figures | `FIGURES/` | `figures_supplement.py` (after step 3) |
+| 6. PDF of the eight supplementary figures | `FIGURES/` | `figures_supplement.py` (after step 3) |
 
 **Shared code:** `article_tools.py` (paths, seasons, regions, statistics, 850 hPa budget) and
 `EXTRACTION/s2s_tools.py` (start dates and MARS requests).
@@ -30,17 +30,19 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to East Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
 | S5 | Initial mode (maps) and share of the skill linked to it | `mode_initial.py` |
+| S8 | Other definitions of winter and spring | `decoupage_saisons.py` |
 | S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
 `enso.py` (no figure) checks that ENSO does not explain the skill over East Asia, and
-`stratosphere.py` (no figure) does the same for the polar vortex (50 hPa). `previsibilite_siberie.py` (no figure) compares
+`stratosphere.py` (no figure) does the same for the polar vortex (50 hPa), `mjo.py` (no figure) for the MJO (OMI index, downloaded from
+NOAA PSL to `DATA/RAW/NOAA_INDICES/`). `previsibilite_siberie.py` (no figure) compares
 the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Text S3) tests
 the link between initial snow over extratropical Asia and later East Asian temperature.
 
 All supplementary figures are drawn from the text results; S1 to S4 and S6 use the analyses of the main figures.
 
 **Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
-1 April to 20 May; weeks 3+4 = start date +19 to +31; 95 % confidence intervals from a bootstrap over years; linear
+1 April to 20 May; days are counted from the start date (day 1); weeks 3+4 = days 19 to 32, precursor = days 12 to 18; 95 % confidence intervals from a bootstrap over years; linear
 trends removed.
 
 **Names in the text results (in French):** boite = East Asia box, SO or SibOcc = western Siberia, hiver = winter,

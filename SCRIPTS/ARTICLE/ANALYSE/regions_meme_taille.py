@@ -36,13 +36,13 @@ for a, b in corners:
 weights = np.array(weights).T
 
 # --- Regional means of forecasts and observations (year, init, region)
-forecast = xr.open_dataset(f'{DATA}s2s_t2m_{model}_v2025.nc').t2m.sel(day=slice(20, 32)).mean('day').sortby('init')
+forecast = xr.open_dataset(f'{DATA}s2s_t2m_{model}_v2025.nc').t2m.sel(day=slice(19, 32)).mean('day').sortby('init')
 starts = pd.DatetimeIndex(forecast.init.values)
 forecast = forecast.interp(lat=lat, lon=lon).transpose('init', 'lat', 'lon').values
 years = np.unique(starts.year)
 md = mmdd(starts[starts.year == years[1]])
 prepare = lambda x: anomalies(by_year(x.reshape(len(starts), -1).astype('f8') @ weights, starts, years), years)
-p, o = prepare(forecast), prepare(window_mean(era5, era5_dates, starts, 19, 31))
+p, o = prepare(forecast), prepare(window_mean(era5, era5_dates, starts, 18, 31))
 assert np.isfinite(p).all() and np.isfinite(o).all()
 
 samples = rng.integers(0, len(years), (N_BOOT, len(years)))

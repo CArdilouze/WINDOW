@@ -153,7 +153,7 @@ def figure_s1():
         + ', '.join(f'{gap[m][1]:.2f}' for m in MODELS)
         + ' K per day, in the same order. The ERA5 value differs for HMCR because its start dates are not those of '
         'ECMWF and CNRM. (c) Correlation between forecast western Siberia at days 12–18 and observed East Asia at '
-        'days 19–31 (as in Fig. 6). Vertical lines: 95 % confidence interval (bootstrap over years).'))
+        'days 19–32 (as in Fig. 6). Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
 def figure_s2():
@@ -264,7 +264,7 @@ def figure_s5():
     save(fig, 'S5', (
         'Leading initial mode in winter, and share of the skill linked to it. (a, b) The pair of patterns that forms the '
         'mode (maximum covariance analysis, ERA5 1980–2024): 2 m temperature regressed on the score of the mode, (a) in '
-        'the seven days before the start date and (b) at days 19–31. The maps describe the mode and are not a test: the '
+        'the seven days before the start date and (b) at days 19–32. The maps describe the mode and are not a test: the '
         'score is computed from the field shown in (a). Colour scales differ. Boxes: extratropical Asia (purple), '
         'western Siberia (dashed) and mid-latitude East Asia (solid black). (c, d) Weeks 3+4 skill before (circles) and '
         'after (diamonds) removing the mode, whose pattern is estimated here without the year considered. Change in '
@@ -299,7 +299,7 @@ def figure_s7():
         return values[:3], values[3:]
 
     def snow(model, season):
-        """Snow cover at days 12-18 -> t2m at days 19-31: members, satellite observations."""
+        """Snow cover at days 12-18 -> t2m at days 19-32: members, satellite observations."""
         values = find(f'neige_boite_{model}.txt',
                       rf'neige prec +-> t2m cible : membres {VALUE_CI} .*?\| CDR {VALUE_CI}', after=rf'-- {season}\n')
         return values[3:], values[:3]
@@ -323,16 +323,39 @@ def figure_s7():
         'to another, although the observations are the same: the years differ (ECMWF 2005–2024, CNRM 1999–2024, HMCR '
         '1991–2020), and so do the start dates of HMCR. Each system should be compared with its own observed value. (a) '
         'Correlation between western Siberian 2 m temperature at days 12–18 and 500 hPa height over East Asia at '
-        'days 19–31. In spring, the systems miss the weak negative link found in observations, but correcting '
+        'days 19–32. In spring, the systems miss the weak negative link found in observations, but correcting '
         'this link in the forecasts does not raise the skill (' + ', '.join(corrected(m) for m in MODELS) + '). '
-        '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–31 over East Asia; '
+        '(b) Correlation between snow cover at days 12–18 and 2 m temperature at days 19–32 over East Asia; '
         'observed snow cover from the NOAA/Rutgers record. In spring, the observed link is significant over the ECMWF '
         'and CNRM years only, and the members of both systems reproduce it. The members of HMCR are not shown because '
         'its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '
         'available for the members in (a).'))
 
 
+def figure_s8():
+    fig, axes = new_figure(2)
+    divisions = (('o', 'article'), ('s', 'moities'), ('D', 'calendrier'))
+    panels = (('skill boite', '(a) Skill, East Asia'),
+              ('Siberie prevue / boite observee', '(b) Forecast Siberia → observed East Asia'))
+
+    def value(name, division, model, season):
+        return find(f'decoupage_saisons_{model}.txt', rf'{name} .*?{season} {VALUE_CI}', after=f'== {model} {division} ')
+
+    for ax, (name, title) in zip(axes, panels):
+        compare(ax, MODELS, [(marker, lambda m, s, d=division: value(name, d, m, s)) for marker, division in divisions],
+                width=.1)
+        ax.set(ylim=(-.3, 1), title=title)
+    axes[0].set_ylabel('Correlation')
+    legend(fig, markers=(('o', 'article'), ('s', 'two halves'), ('D', 'calendar')))
+    save(fig, 'S8', (
+        'Effect of the definition of winter (filled) and spring (open). Circles: start dates of the article (10 January–10 '
+        'March and 1 April–20 May). Squares: two halves of the start dates from January to May (1 January–15 March and 16 '
+        'March–31 May). Diamonds: calendar months (January–March and April–May). (a) Weeks 3+4 skill over mid-latitude '
+        'East Asia. (b) Correlation between forecast western Siberia at days 12–18 and observed East Asia at days 19–32. '
+        'Vertical lines: 95 % confidence interval (bootstrap over years).'))
+
+
 if __name__ == '__main__':
     make_pdf('figures_supplement.pdf',
-             (figure_s1, figure_s2, figure_s3, figure_s4, figure_s5, figure_s6, figure_s7))
+             (figure_s1, figure_s2, figure_s3, figure_s4, figure_s5, figure_s6, figure_s7, figure_s8))
     write_captions()

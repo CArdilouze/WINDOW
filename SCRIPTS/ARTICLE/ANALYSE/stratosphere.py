@@ -53,8 +53,8 @@ for region in ('boite', 'Eurasie'):
 
         for period, limits in PERIODS.items():
             inits = in_season(md, limits)
-            o = prepare(window_mean(era5[region].values, era5_dates, starts, 19, 31), inits)
-            p = prepare(forecast.sel(day=slice(20, 32)).mean('day').values, inits)
+            o = prepare(window_mean(era5[region].values, era5_dates, starts, 18, 31), inits)
+            p = prepare(forecast.sel(day=slice(19, 32)).mean('day').values, inits)
             x = prepare(window_mean(cap.values, cap.index, starts, -30, -1), inits)
             o2, p2 = without(o, x), without(p, x)
             show = lambda a, b: f'{pooled_corr(a, b):+.2f} {fmt_ci(pooled_corr(a, b, samples))}'

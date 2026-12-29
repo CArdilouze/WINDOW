@@ -2,9 +2,11 @@
 
 Conventions
 -----------
-* Forecast `day` d is the daily mean (or 00 UTC field) valid at start date + d - 1.
-* Weeks 3+4 = start date +19 to +31 = days 20 to 32.
-* Precursor window = start date +12 to +18 = days 13 to 19.
+* Days are counted as in the forecast files and in Vitart (2014): the start date is day 1, so `day` d is the
+  daily mean (or 00 UTC field) valid at start date + d - 1.
+* Weeks 3+4 = days 19 to 32 = start date +18 to +31.
+* Precursor window (week 2) = days 12 to 18 = start date +11 to +17.
+* Functions with arguments d0, d1 count from the start date (first day = 0).
 * Anomalies are taken across years, separately for each start date, and the
   linear trend is removed.
 * Confidence intervals (95 %) come from a bootstrap over years.
@@ -28,8 +30,8 @@ MODELS = ('ecmf', 'lfpw', 'rums')
 
 # Forecast start dates (MMDD) of each season
 SEASONS = {'hiver': ('0110', '0310'), 'printemps': ('0401', '0520')}
-# Matching ERA5 dates for the Siberian index: start dates + 15 days
-INDEX_SEASONS = {'hiver': ('0125', '0325'), 'printemps': ('0416', '0604')}
+# Matching ERA5 dates for the Siberian index: forecast day 15 (start dates + 14 days)
+INDEX_SEASONS = {'hiver': ('0124', '0324'), 'printemps': ('0415', '0603')}
 
 # (lat min, lat max, lon min, lon max)
 NE_ASIA = (35, 58, 105, 146)

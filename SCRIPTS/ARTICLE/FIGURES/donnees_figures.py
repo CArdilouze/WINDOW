@@ -31,10 +31,10 @@ def skill_maps():
                                                        method='nearest').values > .5
     out = dict(lat=era5.lat.values, lon=era5.lon.values, terre=land)
     for model in MODELS:
-        # Ensemble mean at weeks 3+4 (days 20 to 32 = start date + 19 to + 31), on the 3 degree blocks
-        t2m = xr.open_dataset(f'{DATA}s2s_t2m_{model}_v2025.nc').t2m.sel(day=slice(20, 32)).mean('day').sortby('init')
+        # Ensemble mean at weeks 3+4 (days 19 to 32), on the 3 degree blocks
+        t2m = xr.open_dataset(f'{DATA}s2s_t2m_{model}_v2025.nc').t2m.sel(day=slice(19, 32)).mean('day').sortby('init')
         forecast = t2m.interp(lat=era5.lat, lon=era5.lon).load()
-        observed = window_means(era5, forecast.init, 19, 31)
+        observed = window_means(era5, forecast.init, 18, 31)
         # Anomalies (year, n, lat, lon): mean and trend removed at each start date
         p, o = detrend(split_years(forecast.astype('f8'))), detrend(split_years(observed))
         starts = pd.DatetimeIndex(forecast.init.values)
@@ -83,7 +83,7 @@ def skill_and_potential():
         observed, forecast, md, sample = load_regional(model)
         out[f'{model}_md'] = md[1:-1].astype('U4')
         for region in ('Eurasie', 'boite'):
-            obs, fc = observed(region, 19, 31), forecast(region, 19, 31)
+            obs, fc = observed(region, 18, 31), forecast(region, 18, 31)
             # Standardised at each start date: ERA5 over the years, members over years and members
             obs = obs / obs.std('year')
             fc = fc / np.sqrt((fc ** 2).mean(('year', 'number')))
@@ -101,7 +101,7 @@ def skill_and_potential():
 
 
 def precursor_maps():
-    """Figure 3: where observed t2m at days 12-18 is linked to East Asia at days 19-31.
+    """Figure 3: where observed t2m at days 12-18 is linked to East Asia at days 19-32.
 
     ERA5 1980-2024, every day of each season used as a start date (the correlation of East
     Asia with itself changes by up to 0.06 with weekly samples). The bootstrap over years accounts
@@ -123,11 +123,11 @@ def precursor_maps():
             x = detrend(split_years(window_means(daily, starts, d0, d1)))
             return x / x.std('year')
 
-        target = window(regional.boite, 19, 31)
-        field = window(era5, 12, 18)
+        target = window(regional.boite, 18, 31)
+        field = window(era5, 11, 17)
         out[season] = acc(field, target, dims).transpose('lat', 'lon').values
         out[season + '_ic'] = ci95(acc(field, target, dims, sample).transpose('boot', 'lat', 'lon'))
-        siberia, local = window(regional.SibOcc, 12, 18), window(regional.boite, 12, 18)
+        siberia, local = window(regional.SibOcc, 11, 17), window(regional.boite, 11, 17)
         out[f'{season}_SibOcc'] = np.array(with_ci(acc(siberia, target, dims), acc(siberia, target, dims, sample)))
         out[f'{season}_boite'] = np.array(with_ci(acc(local, target, dims), acc(local, target, dims, sample)))
 
@@ -202,8 +202,8 @@ def siberian_link():
     dims = ('year', 'n')
     for model in MODELS:
         observed, forecast, md, sample = load_regional(model)
-        series = (forecast('SibOcc', 12, 18).mean('number'), forecast('boite', 19, 31).mean('number'),
-                  observed('SibOcc', 12, 18), observed('boite', 19, 31))
+        series = (forecast('SibOcc', 11, 17).mean('number'), forecast('boite', 18, 31).mean('number'),
+                  observed('SibOcc', 11, 17), observed('boite', 18, 31))
         for season, limits in SEASONS.items():
             sib_fc, box_fc, sib_obs, box_obs = (x.isel(n=in_season(md, limits)) for x in series)
             links = ((sib_obs, box_obs), (sib_fc, box_fc), (sib_fc, box_obs))

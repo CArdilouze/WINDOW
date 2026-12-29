@@ -30,10 +30,10 @@ def load(name):
     their date (MMDD), taken from the second year.
     """
     ds = xr.open_dataset(f'{DATA}reg_{name}.nc')
-    # Forecast: mean of days 20 to 32 (start date + 19 to + 31)
-    forecast = ds[REGIONS].sel(day=slice(20, 32)).mean('day').to_array('region')
+    # Forecast: mean of days 19 to 32
+    forecast = ds[REGIONS].sel(day=slice(19, 32)).mean('day').to_array('region')
     # Observed: ERA5 mean from start date + 19 to + 31
-    observed = window_means(era5[REGIONS].to_array('region'), ds.init, 19, 31)
+    observed = window_means(era5[REGIONS].to_array('region'), ds.init, 18, 31)
     data = split_years(xr.Dataset({'obs': observed, 'fc': forecast}))
     starts = pd.DatetimeIndex(ds.init.values)
     md = mmdd(starts[starts.year == data.year.values[1]])

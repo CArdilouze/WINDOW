@@ -5,7 +5,7 @@
 # Output: DATA/ARTICLE/RESULTATS/<script>[_arguments].txt
 #SBATCH --job-name=ana_art
 #SBATCH --qos=nf
-#SBATCH --array=0-54
+#SBATCH --array=0-58
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=40G
 #SBATCH --time=01:00:00
@@ -36,6 +36,10 @@ commands+=(enso previsibilite_siberie neige_initiale stratosphere fenetres_precu
 for source in era5 ecmf lfpw rums; do
     commands+=("boites_decalees $source")
 done
+for model in ecmf lfpw rums; do
+    commands+=("decoupage_saisons $model")
+done
+commands+=(mjo)
 
 command=${commands[$SLURM_ARRAY_TASK_ID]}
 set -- $command

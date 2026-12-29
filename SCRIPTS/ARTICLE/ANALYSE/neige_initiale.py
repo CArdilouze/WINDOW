@@ -1,7 +1,7 @@
 """Initial snow over extratropical Asia and later temperature over East Asia, ERA5 (Text S3).
 
 Snow is averaged over the three days ending on the start date, and correlated with 2 m
-temperature over East Asia at days 19-31 (1980-2024, weekly start dates).
+temperature over East Asia at days 19-32 (1980-2024, weekly start dates).
 * Maps: ERA5 snow water equivalent and snow cover (3 degree blocks), NOAA/Rutgers snow cover.
   The share of significant area is compared with that of permuted years. Each map is also
   computed over two halves of the period; an index built from the map of one half (its
@@ -115,7 +115,7 @@ for period, limits in PERIODS.items():
     start_md = pd.date_range(*(f'2001-{x}' for x in limits), freq='7D').strftime('%m-%d')
     starts = pd.DatetimeIndex([f'{y}-{d}' for y in YEARS for d in start_md])
     table = lambda v: by_year(v, starts, YEARS)
-    t2m_target = table(window_mean(regions['boite'].values, region_dates, starts, 19, 31))
+    t2m_target = table(window_mean(regions['boite'].values, region_dates, starts, 18, 31))
     target = standardise(anomalies(t2m_target, YEARS))
     target_half = lambda h: standardise(anomalies(t2m_target[h], YEARS[h]))
     samples = rng.integers(0, len(YEARS), (N_BOOT, len(YEARS)))

@@ -1,6 +1,6 @@
 """Is western Siberia more than large-scale persistence for East Asia? Control tests.
 
-Target: 2 m temperature of East Asia at days 19-31, winter and spring start dates.
+Target: 2 m temperature of East Asia at days 19-32, winter and spring start dates.
 * era5: weekly start dates, 1980-2024.
   - Partial correlation of western Siberia given East Asia in the same window, for three
     windows (days 12-18, 9-15 and 7-13; the last leaves five days before the target).
@@ -23,7 +23,7 @@ sys.path.insert(0, '/home/tow/WINDOW/SCRIPTS/ARTICLE')
 from article_tools import DATA, NE_ASIA, SEASONS, W_SIBERIA, anomalies, box_weights, by_year, fmt_ci, in_season, load_era5_3deg, mmdd, pooled_corr, window_mean
 
 N_BOOT = 3000
-TARGET, WINDOWS = (19, 31), ((12, 18), (9, 15), (7, 13))
+TARGET, WINDOWS = (18, 31), ((11, 17), (8, 14), (6, 12))              # days after the start date
 CONTROLS = [(a, a + 15, b, b + 40) for a in range(20, 66, 5) for b in range(0, 161, 10)]
 source = sys.argv[1]
 rng = np.random.default_rng(0)
@@ -85,7 +85,7 @@ for season, limits in SEASONS.items():
         siberia_later = obs(TARGET, W_SIBERIA)
         for w in WINDOWS:
             siberia, local = obs(w, W_SIBERIA), obs(w, NE_ASIA)
-            print(f'  J+{w[0]}-{w[1]} : SO {show(siberia, target)} | propre {show(local, target)}'
+            print(f'  J{w[0] + 1}-{w[1] + 1} : SO {show(siberia, target)} | propre {show(local, target)}'
                   f' | SO sachant propre {show(without(siberia, local), without(target, local))}'
                   f' | sens inverse, boite sachant SO {show(without(local, siberia), without(siberia_later, siberia))}')
         r = np.array([abs(pooled_corr(obs(WINDOWS[0], box), target)) for box in CONTROLS])

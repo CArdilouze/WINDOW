@@ -1,6 +1,6 @@
 """Role of the 500 hPa circulation in the link from western Siberia to East Asia (Fig. S7a).
 
-* Correlation between western Siberian t2m (days 12-18) and, over East Asia at days 19-31,
+* Correlation between western Siberian t2m (days 12-18) and, over East Asia at days 19-32,
   the mean 500 hPa height and the part of t2m explained by the height field: ERA5 and members.
 * That part comes from a regression of t2m on the 10 leading principal components of the height
   (30-80N, 40-180E), learnt on ERA5 1980-2024 for the same season (verified year left out).
@@ -36,7 +36,7 @@ members = xr.open_dataset(f'{DATA}mem_{model}.nc').load()
 starts = pd.DatetimeIndex(members.init.values)
 years = np.unique(starts.year)
 md = mmdd(starts[starts.year == years[0]])
-height_fc = load_members('z500', model, lambda ds: ds.z500.sel(day=slice(20, 32)).mean('day').interp(lat=lat, lon=lon))
+height_fc = load_members('z500', model, lambda ds: ds.z500.sel(day=slice(19, 32)).mean('day').interp(lat=lat, lon=lon))
 height_fc = height_fc.transpose('init', 'number', 'lat', 'lon')
 assert (height_fc.init.values == members.init.values).all() and not bool(height_fc.isnull().any())
 samples = rng.integers(0, len(years), (N_BOOT, len(years)))
@@ -52,9 +52,9 @@ for season, limits in SEASONS.items():
     days = pd.date_range(f'2001{limits[0]}', f'2001{limits[1]}', freq='7D').strftime('%m-%d')
     long_starts = pd.DatetimeIndex([f'{y}-{d}' for y in ERA5_YEARS for d in days])
     long_table = lambda v: anomalies(v.reshape((len(ERA5_YEARS), len(days)) + v.shape[1:]), ERA5_YEARS)
-    long_height = long_table(window_mean(height, dates, long_starts, 19, 31))
-    long_t2m = long_table(region_at('boite', long_starts, 19, 31))
-    long_siberia = long_table(region_at('SibOcc', long_starts, 12, 18))
+    long_height = long_table(window_mean(height, dates, long_starts, 18, 31))
+    long_t2m = long_table(region_at('boite', long_starts, 18, 31))
+    long_siberia = long_table(region_at('SibOcc', long_starts, 11, 17))
 
     def operator(left_out=None):
         """Regression map (lat, lon) from height to East Asian t2m."""
@@ -71,10 +71,10 @@ for season, limits in SEASONS.items():
     # Same dates as the forecasts: (year, start) for ERA5, (year, start, member) for the forecasts
     inits = in_season(md, limits)
     table = lambda v: anomalies(by_year(v, starts, years)[:, inits], years)
-    obs = {'siberia': table(region_at('SibOcc', starts, 12, 18)), 't2m': table(region_at('boite', starts, 19, 31))}
-    fc = {'siberia': table(members.SibOcc.sel(day=slice(13, 19)).mean('day').values),
-          't2m': table(members.boite.sel(day=slice(20, 32)).mean('day').values)}
-    h_obs, h_fc = table(window_mean(height, dates, starts, 19, 31)), table(height_fc.values.astype('f8'))
+    obs = {'siberia': table(region_at('SibOcc', starts, 11, 17)), 't2m': table(region_at('boite', starts, 18, 31))}
+    fc = {'siberia': table(members.SibOcc.sel(day=slice(12, 18)).mean('day').values),
+          't2m': table(members.boite.sel(day=slice(19, 32)).mean('day').values)}
+    h_obs, h_fc = table(window_mean(height, dates, starts, 18, 31)), table(height_fc.values.astype('f8'))
     obs['z500'], fc['z500'] = apply(h_obs, box), apply(h_fc, box)
     obs['part'] = np.stack([apply(h_obs[i], maps[y]) for i, y in enumerate(years)])
     fc['part'] = apply(h_fc, operator())

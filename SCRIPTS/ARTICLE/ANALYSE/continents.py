@@ -42,7 +42,7 @@ def load(prefix):
     parts = []
     for path in sorted(glob.glob(f'{MEMBERS}{prefix}_{model}_v2025_*.nc')):
         with xr.open_dataset(path) as ds:
-            parts.append(ds.t2m.sel(day=slice(20, 32)).mean('day').mean('number').load())
+            parts.append(ds.t2m.sel(day=slice(19, 32)).mean('day').mean('number').load())
     return xr.concat(parts, 'init').sortby('init')
 
 
@@ -62,7 +62,7 @@ md = mmdd(starts[starts.year == years[1]])
 
 rows = era5_dates.get_indexer(starts)
 assert (rows >= 0).all()
-observed = np.stack([era5[i + 19:i + 32].mean(0) for i in rows]).astype('f8')
+observed = np.stack([era5[i + 18:i + 32].mean(0) for i in rows]).astype('f8')
 forecast = anomalies(by_year(forecast, starts, years), years)           # (year, init, lat, lon)
 observed = anomalies(by_year(observed, starts, years), years)
 
