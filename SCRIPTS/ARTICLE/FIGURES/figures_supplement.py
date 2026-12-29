@@ -1,4 +1,4 @@
-"""Supplementary figures S1 to S7 with their captions, drawn from the text results.
+"""Supplementary figures S1 to S8 with their captions, drawn from the text results.
 
 Usage: figures_supplement.py    (after ANALYSE/analyser.sh)
 Output: PLOTS/ARTICLE/figures_supplement.pdf, figureS<N>.png and .pdf, and the captions in LaTeX
@@ -158,21 +158,6 @@ def figure_s1():
 
 def figure_s2():
     fig, axes = new_figure(2)
-    for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
-        compare(ax, MODELS, [('o', lambda m, s: skill(f'{m}_v2025', region)[s]),
-                             ('D', lambda m, s: skill(f'{m}_v2025 brut', region)[s])])
-        ax.set(ylim=(-.3, 1), title=f'({letter}) {title}')
-    axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
-    legend(fig, markers=(('o', 'linear trend removed'), ('D', 'trend kept')))
-    save(fig, 'S2', (
-        'Effect of the linear trend on weeks 3+4 skill, in winter (filled) and spring (open), for (a) extratropical Asia '
-        'and (b) mid-latitude East Asia. Circles: trend removed, as in the main text; diamonds: trend kept. Keeping the trend '
-        'raises the correlations, and the drop from winter to spring then disappears for HMCR over East Asia. '
-        'Vertical lines: 95 % confidence interval (bootstrap over years).'))
-
-
-def figure_s3():
-    fig, axes = new_figure(2)
     models = MODELS + ('ammc',)
     for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
         compare(ax, models, [('D', lambda m, s: skill(m, region)[s]),
@@ -180,30 +165,42 @@ def figure_s3():
         ax.set(ylim=(-.5, 1), title=f'({letter}) {title}')
     axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
     legend(fig, markers=(('D', 'former version, 1996–2013'), ('o', '2025 version, full period')))
-    save(fig, 'S3', (
+    save(fig, 'S2', (
         'Weeks 3+4 skill of the former versions (1996–2013; diamonds) and of the 2025 versions (full period of each '
         'system; circles), in winter (filled) and spring (open), for (a) extratropical Asia and (b) mid-latitude East Asia. BoM '
         'is only available in its former version. Periods differ, so the gaps mix the effects of the version and of the '
         'years. Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
-def figure_s4():
-    continents = (('Eurasie', 'Extratropical\nAsia'), ('Europe', 'Europe'), ('Am.Nord', 'North\nAmerica'))
-    fig, axes = new_figure(3)
-    for ax, letter, model in zip(axes, 'abc', MODELS):
-        for k, (name, _) in enumerate(continents):
-            for i, season in enumerate(SEASONS):
-                values = find(f'continents_{model}.txt', rf' {re.escape(name)} moyenne {VALUE_CI}', after=f' {season}\n')
-                point(ax, k + (i - .5) * .3, values, COLOURS[model], season)
-        ax.set(xticks=range(3), xticklabels=[c[1] for c in continents], xlim=(-.5, 2.5), ylim=(-.3, 1),
-               title=f'({letter}) {NAMES[model]}')
+def figure_s3():
+    fig, axes = new_figure(2)
+    for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
+        compare(ax, MODELS, [('o', lambda m, s: skill(f'{m}_v2025', region)[s]),
+                             ('D', lambda m, s: skill(f'{m}_v2025 brut', region)[s])])
+        ax.set(ylim=(-.3, 1), title=f'({letter}) {title}')
     axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
-    legend(fig)
+    legend(fig, markers=(('o', 'linear trend removed'), ('D', 'trend kept')))
+    save(fig, 'S3', (
+        'Effect of the linear trend on weeks 3+4 skill, in winter (filled) and spring (open), for (a) extratropical Asia '
+        'and (b) mid-latitude East Asia. Circles: trend removed, as in the main text; diamonds: trend kept. Keeping the trend '
+        'raises the correlations, and the drop from winter to spring then disappears for HMCR over East Asia. '
+        'Vertical lines: 95 % confidence interval (bootstrap over years).'))
+
+
+def figure_s4():
+    fig, axes = new_figure(2)
+    for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
+        compare(ax, MODELS, [('o', lambda m, s: potential(m, region, s)[0]),
+                             ('D', lambda m, s: potential(m, region, s)[1])])
+        ax.set(ylim=(-.3, 1), title=f'({letter}) {title}')
+    axes[0].set_ylabel('Correlation')
+    legend(fig, markers=(('o', 'actual skill'), ('D', 'potential predictability')))
     save(fig, 'S4', (
-        'Weeks 3+4 skill of the mean 2 m temperature over land in extratropical Asia (35–70°N, 40–146°E), Europe '
-        '(36–70°N, 10°W–40°E) and North America (30–70°N, 168–55°W), in winter (filled) and spring (open). In winter, '
-        'extratropical Asia does not differ significantly from Europe in any system. In spring, skill vanishes over '
-        'Europe but not over North America. Vertical lines: 95 % confidence interval (bootstrap over years).'))
+        'Actual skill (circles) and potential predictability (diamonds) at weeks 3+4 in winter (filled) and spring '
+        '(open), for (a) extratropical Asia and (b) mid-latitude East Asia. Each member is withheld in turn: the mean of the other '
+        '10 is compared with ERA5 (actual) or with the withheld member (potential). Over East Asia in spring, '
+        'actual skill is significantly below potential predictability in the three systems. Vertical lines: 95 % '
+        'confidence interval (bootstrap over years).'))
 
 
 def figure_s5():
@@ -274,22 +271,6 @@ def figure_s5():
 
 
 def figure_s6():
-    fig, axes = new_figure(2)
-    for ax, letter, (region, title) in zip(axes, 'ab', REGIONS):
-        compare(ax, MODELS, [('o', lambda m, s: potential(m, region, s)[0]),
-                             ('D', lambda m, s: potential(m, region, s)[1])])
-        ax.set(ylim=(-.3, 1), title=f'({letter}) {title}')
-    axes[0].set_ylabel('Correlation')
-    legend(fig, markers=(('o', 'actual skill'), ('D', 'potential predictability')))
-    save(fig, 'S6', (
-        'Actual skill (circles) and potential predictability (diamonds) at weeks 3+4 in winter (filled) and spring '
-        '(open), for (a) extratropical Asia and (b) mid-latitude East Asia. Each member is withheld in turn: the mean of the other '
-        '10 is compared with ERA5 (actual) or with the withheld member (potential). Over East Asia in spring, '
-        'actual skill is significantly below potential predictability in the three systems. Vertical lines: 95 % '
-        'confidence interval (bootstrap over years).'))
-
-
-def figure_s7():
     fig, axes = new_figure(2, ratios=(1, 1))
 
     def circulation(model, season):
@@ -316,7 +297,7 @@ def figure_s7():
     axes[0].set_title('(a) Western Siberia → 500 hPa height\nover East Asia')
     axes[1].set_title('(b) Snow cover → 2 m temperature,\nEast Asia')
     legend(fig, markers=(('D', 'observed'), ('o', 'individual members')))
-    save(fig, 'S7', (
+    save(fig, 'S6', (
         'Two candidate explanations of the low spring skill over mid-latitude East Asia, in observations (diamonds) '
         'and in individual members (circles), in winter (filled) and spring (open). For each system, the observed value is '
         'computed over the same years and start dates as its re-forecasts. Observed values therefore differ from one system '
@@ -330,6 +311,25 @@ def figure_s7():
         'and CNRM years only, and the members of both systems reproduce it. The members of HMCR are not shown because '
         'its snow is unreliable. Vertical lines: 95 % confidence interval (bootstrap over years), not '
         'available for the members in (a).'))
+
+
+def figure_s7():
+    continents = (('Eurasie', 'Extratropical\nAsia'), ('Europe', 'Europe'), ('Am.Nord', 'North\nAmerica'))
+    fig, axes = new_figure(3)
+    for ax, letter, model in zip(axes, 'abc', MODELS):
+        for k, (name, _) in enumerate(continents):
+            for i, season in enumerate(SEASONS):
+                values = find(f'continents_{model}.txt', rf' {re.escape(name)} moyenne {VALUE_CI}', after=f' {season}\n')
+                point(ax, k + (i - .5) * .3, values, COLOURS[model], season)
+        ax.set(xticks=range(3), xticklabels=[c[1] for c in continents], xlim=(-.5, 2.5), ylim=(-.3, 1),
+               title=f'({letter}) {NAMES[model]}')
+    axes[0].set_ylabel('Anomaly correlation (weeks 3+4)')
+    legend(fig)
+    save(fig, 'S7', (
+        'Weeks 3+4 skill of the mean 2 m temperature over land in extratropical Asia (35–70°N, 40–146°E), Europe '
+        '(36–70°N, 10°W–40°E) and North America (30–70°N, 168–55°W), in winter (filled) and spring (open). In winter, '
+        'extratropical Asia does not differ significantly from Europe in any system. In spring, skill vanishes over '
+        'Europe but not over North America. Vertical lines: 95 % confidence interval (bootstrap over years).'))
 
 
 def figure_s8():

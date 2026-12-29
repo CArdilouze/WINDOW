@@ -30,8 +30,8 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 | 5 | Temperature budget, ERA5 and re-forecasts | `bilan_era5.py`, `bilan_modeles.py` |
 | 6 | Link from Siberia to East Asia | `lien_siberie_boite.py`, `bilan_modeles.py` |
 | S5 | Initial mode (maps) and share of the skill linked to it | `mode_initial.py` |
+| S6 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 | S8 | Other definitions of winter and spring | `decoupage_saisons.py` |
-| S7 | Spring: 500 hPa circulation and snow | `circulation_boite.py`, `neige_boite.py` (observed snow: `neige_obs.py`) |
 
 `enso.py` (no figure) checks that ENSO does not explain the skill over East Asia, and
 `stratosphere.py` (no figure) does the same for the polar vortex (50 hPa), `mjo.py` (no figure) for the MJO (OMI index, downloaded from
@@ -39,7 +39,7 @@ NOAA PSL to `DATA/RAW/NOAA_INDICES/`). `previsibilite_siberie.py` (no figure) co
 the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Text S3) tests
 the link between initial snow over extratropical Asia and later East Asian temperature.
 
-All supplementary figures are drawn from the text results; S1 to S4 and S6 use the analyses of the main figures.
+All supplementary figures are drawn from the text results; S1 to S4 and S7 use the analyses of the main figures.
 
 **Conventions:** forecast `day` d is valid at start date + d - 1; winter = start dates 10 January to 10 March, spring =
 1 April to 20 May; days are counted from the start date (day 1); weeks 3+4 = days 19 to 32, precursor = days 12 to 18; 95 % confidence intervals from a bootstrap over years; linear
