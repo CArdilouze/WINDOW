@@ -5,7 +5,7 @@
 # Output: DATA/ARTICLE/RESULTATS/<script>[_arguments].txt
 #SBATCH --job-name=ana_art
 #SBATCH --qos=nf
-#SBATCH --array=0-58
+#SBATCH --array=0-62
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=40G
 #SBATCH --time=01:00:00
@@ -40,6 +40,9 @@ for model in ecmf lfpw rums; do
     commands+=("decoupage_saisons $model")
 done
 commands+=(mjo)
+for model in ecmf lfpw rums carte; do
+    commands+=("neige_retrait $model")
+done
 
 command=${commands[$SLURM_ARRAY_TASK_ID]}
 set -- $command
