@@ -36,8 +36,8 @@ record, downloaded by hand to `/hpcperm/tow/OBS_NEIGE/NOAA_CDR/`.
 `enso.py` (no figure) checks that ENSO does not explain the skill over East Asia, and
 `stratosphere.py` (no figure) does the same for the polar vortex (50 hPa), `mjo.py` (no figure) for the MJO (OMI index, downloaded from
 NOAA PSL to `DATA/RAW/NOAA_INDICES/`). `previsibilite_siberie.py` (no figure) compares
-the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Text S2) tests
-the link between initial snow over extratropical Asia and later East Asian temperature, and `neige_retrait.py` (Text S2)
+the skill over western Siberia at days 12-18 with persistence and potential predictability. `neige_initiale.py` (Sect. S3) tests
+the link between initial snow over extratropical Asia and later East Asian temperature, and `neige_retrait.py` (Sect. S3)
 removes initial snow cover (NOAA; regions, modes, map index) from the skill, as `enso.py` does for ENSO.
 The ERA5 snow results of `neige_initiale.py` are not used in the article.
 

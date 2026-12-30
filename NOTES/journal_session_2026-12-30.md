@@ -17,3 +17,4 @@
   - Mode 1 (19 % de la variance) : r = -0,27 [-0,44 -0,08] avec t2m d'East Asia (1980-2024) ; écarts -0,06, -0,07, -0,05, non significatifs, et -0,03 à -0,01 après le contrôle. Indice de carte : -0,04, -0,06, -0,03, non significatif.
   - Printemps : rien de significatif.
 - **Article, texte S2 :** court paragraphe sans chiffres sur le SWE d'ERA5 en Sibérie (accord de l'utilisateur).
+- **Supplément réorganisé :** sections numérotées S1 à S5 (« Sect. S1 » au lieu de « Text S1 ») : S1 skill (figures S1 à S4), S2 état initial, S3 neige, S4 circulation, S5 autres régions et saisons (figures S7, S8). Les anciens textes S1, S2, S3 deviennent S2, S3, S4 ; figures non renumérotées. Chaque figure est placée là où elle est appelée ([H], paquet float).

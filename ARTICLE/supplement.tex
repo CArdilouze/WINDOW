@@ -7,6 +7,7 @@
 \usepackage{mathptmx,textcomp,graphicx,amsmath}
 \usepackage[margin=2.3cm]{geometry}
 \usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{float}   % [H]: figures stay where they are called
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../PLOTS/ARTICLE/}}
 \DeclareUnicodeCharacter{2192}{$\rightarrow$}
@@ -15,13 +16,13 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thepage}{S\arabic{page}}
 \newcommand{\supplementfigure}[1]{%
-  \begin{figure}[!htbp]
+  \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figure#1.pdf}
   \caption{\csname caption:#1\endcsname}
   \label{fig:#1}
   \end{figure}}
-\newcommand{\supplementtext}[2]{\section*{Text #1. #2}}
+\renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.8}
 
 \begin{document}
@@ -36,15 +37,20 @@ Constantin Ardilouze and Stefano Materia\\[.5ex]
 \end{center}
 \vspace{2ex}
 
-This supplement first shows additional results on skill (Figs.~\ref{fig:S1} to \ref{fig:S3}) and potential predictability (Fig.~\ref{fig:S4}). It then gives the methods of three exploratory analyses cited in the discussion (Texts S1 to S3), with the related figures (Figs.~\ref{fig:S5} and \ref{fig:S6}). The last figures compare the skill with that of other regions (Fig.~\ref{fig:S7}) and test the definition of the seasons (Fig.~\ref{fig:S8}). Figure numbers without the letter S refer to the main article. Regions, seasons, anomalies, skill and confidence intervals are defined in Sect.~2 of the article.
+Section~\ref{sec:skill} shows additional results on skill and potential predictability. Sections~\ref{sec:initial} to \ref{sec:circulation} give the methods of three exploratory analyses cited in the discussion of the article. Section~\ref{sec:other} compares the skill with that of other regions and tests the definition of the seasons. Figure numbers without the letter S refer to the main article. Regions, seasons, anomalies, skill and confidence intervals are defined in Sect.~2 of the article.
+
+\section{Additional results on skill and potential predictability}
+\label{sec:skill}
+
+The figures of this section test how the skill depends on the period (Fig.~\ref{fig:S1}), on the version of the systems (Fig.~\ref{fig:S2}) and on the linear trend (Fig.~\ref{fig:S3}), and compare actual skill with potential predictability (Fig.~\ref{fig:S4}).
 
 \supplementfigure{S1}
 \supplementfigure{S2}
 \supplementfigure{S3}
 \supplementfigure{S4}
 
-
-\supplementtext{S1}{Skill linked to the initial state (Fig.~\ref{fig:S5})}
+\section{Skill linked to the initial state}
+\label{sec:initial}
 
 We search in ERA5 for the initial temperature pattern that is most closely linked to later temperature over extratropical Asia. We use a maximum covariance analysis, which relates two fields: a predictor, the 2\,m temperature north of 20\textdegree N averaged over the seven days before the start date, and a target, the 2\,m temperature over extratropical Asia at days 19--32. Each mode is a pair of patterns, one in each field, whose variations in time have the largest covariance. The target serves only to select the initial pattern that matters for weeks 3+4. The analysis covers 1980--2024, with weekly start dates from 14 January to 11 March. Only the leading mode is kept, and its score is computed from the initial field alone.
 
@@ -56,11 +62,12 @@ The mode is chosen for extratropical Asia as a whole. As a check, we repeated th
 
 \supplementfigure{S5}
 
-\supplementtext{S2}{Snow cover (Fig.~\ref{fig:S6}b)}
+\section{Snow cover}
+\label{sec:snow}
 
 Observed snow cover comes from the NOAA/Rutgers climate data record (weekly, each cell being either snow-covered or snow-free). It is interpolated to daily values by taking the nearest week. Forecast snow is taken at the points nearest to the cells of this record. A cell is counted as snow-covered when its snow water equivalent exceeds 8\,kg\,m$^{-2}$, because the values of CNRM are only available in steps of 16\,kg\,m$^{-2}$. No cell of East Asia is affected by glaciers in the forecasts: snow melts completely in each of them in some forecasts. The index is the share of the land area of East Asia covered by snow.
 
-Snow cover at days 12--18 is then correlated with 2\,m temperature over East Asia at days 19--32, both observed, or both taken from the same member. The correlation measures an association: a cold anomaly that persists lowers the temperature and maintains the snow at the same time.
+Snow cover at days 12--18 is then correlated with 2\,m temperature over East Asia at days 19--32, both observed, or both taken from the same member (Fig.~\ref{fig:S6}b). The correlation measures an association: a cold anomaly that persists lowers the temperature and maintains the snow at the same time.
 
 Snow is predicted with some skill in spring: at days 12--18, the correlation between the ensemble-mean and the observed snow cover is 0.84 for ECMWF, 0.55 for CNRM and 0.48 for HMCR. The members of HMCR are not used, because its snow already differs from the reanalysis at the start of the forecast. On the first day of forecasts started in March, the correlation of its year-to-year snow anomalies over East Asia with ERA5 is 0.40 over 2005--2020, against 0.88 for ECMWF and 0.99 for CNRM.
 
@@ -68,13 +75,16 @@ The role of initial snow was also examined over the whole of extratropical Asia,
 
 In winter, snow cover varies only south of about 50\textdegree N, since the regions farther north are almost always covered. Its leading mode, centred on the Caspian Sea and western central Asia, is not correlated with later East Asian temperature (0.01 [$-$0.17, 0.17] over 1980--2024). The area with significant correlations is no larger than expected by chance (permutation of the years), in winter or in spring. An index built from the correlation map, without the year considered, has no significant link with East Asian temperature in the years of any system. Removing the snow signal from observations and forecasts (Sect.~2.4 of the article) changes the winter skill over East Asia by 0.04 at most, for each region, for each of the three leading modes and for the map index, and never significantly lowers it.
 
-Snow cover says nothing about the amount of snow in the regions that are always covered. In ERA5, a larger amount of snow over Siberia in winter tends to be followed by warmer conditions over East Asia. This link largely reflects the previous state of the atmosphere, since a positive Arctic Oscillation and mild conditions over extratropical Asia precede both (see also Text~S1). We therefore do not interpret it as an effect of snow, although a contribution of its own cannot be excluded.
+Snow cover says nothing about the amount of snow in the regions that are always covered. In ERA5, a larger amount of snow over Siberia in winter tends to be followed by warmer conditions over East Asia. This link largely reflects the previous state of the atmosphere, since a positive Arctic Oscillation and mild conditions over extratropical Asia precede both (see also Sect.~\ref{sec:initial}). We therefore do not interpret it as an effect of snow, although a contribution of its own cannot be excluded.
 
 In spring, removing the mean snow cover of East Asia lowers the skill of ECMWF from 0.07 to $-$0.01 ($-$0.08 [$-$0.13, $-$0.03]), but has no significant effect for the two other systems. Local snow may thus contribute to the little skill that ECMWF has in spring, but this does not explain why this skill is low.
 
-\supplementtext{S3}{Circulation at 500\,hPa and the link with western Siberia (Fig.~\ref{fig:S6}a)}
+\supplementfigure{S6}
 
-We correlate 2\,m temperature over western Siberia at days 12--18 with the mean 500\,hPa height over East Asia at days 19--32, in ERA5 and in each member. The value given for a system is the average of the correlations of its 11 members. In ERA5 in spring, the correlation is negative but weak: a warm western Siberia tends to be followed by slightly lower heights over East Asia. Lower heights favour cold conditions there, and would thus offset part of the warming expected from a warm western Siberia. The three systems do not reproduce this tendency (Sect.~4.3 of the article).
+\section{Circulation at 500\,hPa and the link with western Siberia}
+\label{sec:circulation}
+
+We correlate 2\,m temperature over western Siberia at days 12--18 with the mean 500\,hPa height over East Asia at days 19--32, in ERA5 and in each member (Fig.~\ref{fig:S6}a). The value given for a system is the average of the correlations of its 11 members. In ERA5 in spring, the correlation is negative but weak: a warm western Siberia tends to be followed by slightly lower heights over East Asia. Lower heights favour cold conditions there, and would thus offset part of the warming expected from a warm western Siberia. The three systems do not reproduce this tendency (Sect.~4.3 of the article).
 
 We then test whether the absence of this link in the forecasts lowers their skill in spring, in three steps.
 
@@ -86,9 +96,12 @@ Third, the ensemble-mean forecast of East Asian temperature, $T_\mathrm{fc}$, is
 \begin{equation*}
 T^{*}_\mathrm{fc} = T_\mathrm{fc} + (a_\mathrm{obs} - a_\mathrm{fc})\,S_\mathrm{fc}\,,
 \end{equation*}
-where $S_\mathrm{fc}$ is the ensemble-mean forecast of western Siberian temperature at days 12--18. For each year, $a_\mathrm{obs}$ is estimated from the other years. In spring, this correction does not change the skill significantly in any system (Fig.~\ref{fig:S6}).
+where $S_\mathrm{fc}$ is the ensemble-mean forecast of western Siberian temperature at days 12--18. For each year, $a_\mathrm{obs}$ is estimated from the other years. In spring, this correction does not change the skill significantly in any system.
 
-\supplementfigure{S6}
+\section{Other regions and other definitions of the seasons}
+\label{sec:other}
+
+Figure~\ref{fig:S7} compares the skill over extratropical Asia with that over Europe and North America, and Fig.~\ref{fig:S8} tests two other definitions of winter and spring.
 
 \supplementfigure{S7}
 \supplementfigure{S8}

@@ -1,4 +1,4 @@
-"""Initial snow over extratropical Asia and later temperature over East Asia, ERA5 (Text S2).
+"""Initial snow over extratropical Asia and later temperature over East Asia, ERA5 (Sect. S3).
 
 Snow is averaged over the three days ending on the start date, and correlated with 2 m
 temperature over East Asia at days 19-32 (1980-2024, weekly start dates).
